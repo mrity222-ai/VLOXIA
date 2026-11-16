@@ -11,7 +11,7 @@ const solarEnergyData: ServicePageData = {
   heroTitle: "Services to Support Solar Energy Independence",
   heroSubtitle:
     "We present innovative turnkey solar engineering solutions to drastically lower grid tariffs and empower India's homes, commercial campuses, and industries with clean renewable power.",
-  heroImage: "/Industries/Commercial.png",
+  heroImage: "/story/hero-bg.jpg",
   heroImageAlt: "Commercial Solar Rooftop EPC by VLOXIA",
   quoteLink: "/contact?service=solar-energy",
   whyPartnerTitle: "Why Should You Partner?",

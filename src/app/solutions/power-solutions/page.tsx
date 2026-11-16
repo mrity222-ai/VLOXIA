@@ -11,7 +11,7 @@ const powerSolutionsData: ServicePageData = {
   heroTitle: "Services to Support Continuous Power Solutions",
   heroSubtitle:
     "We present advanced power conditioning, hybrid inverter systems, and uninterrupted backup infrastructure engineered to eliminate costly operational downtime.",
-  heroImage: "/Industries/Institutional.png",
+  heroImage: "/vision/hero-control-room.png",
   heroImageAlt: "VLOXIA Critical Power Backup & Inverter Systems",
   quoteLink: "/contact?service=power-solutions",
   whyPartnerTitle: "Why Should You Partner?",

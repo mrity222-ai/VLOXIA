@@ -282,8 +282,8 @@ export default function ShopPage() {
                 {/* Editorial Typography (Image 1 Style) */}
                 <div className="relative z-10 w-full h-full p-8 md:p-14 lg:p-20 flex flex-col justify-center max-w-3xl">
                   {slide.badge && (
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-300 mb-4 drop-shadow">
-                      <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00F2C2] mb-4 drop-shadow">
+                      <Sparkles className="w-3.5 h-3.5 text-[#00F2C2]" />
                       {slide.badge}
                     </span>
                   )}
@@ -380,7 +380,7 @@ export default function ShopPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("all")}
-                  className="text-xs font-semibold text-slate-500 hover:text-blue-600 underline underline-offset-4 flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer"
+                  className="text-xs font-semibold text-slate-500 hover:text-[#005952] underline underline-offset-4 flex items-center gap-1 self-start sm:self-auto transition-colors cursor-pointer"
                 >
                   <span>✕ Clear Filter ({selectedCategory})</span>
                 </button>
@@ -402,8 +402,8 @@ export default function ShopPage() {
                     }}
                     className={`group img-zoom-container lift-effect shadow-hover-effect relative aspect-4/5 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 border-2 select-none h-full ${
                       isSelected
-                        ? "border-blue-600 shadow-xl shadow-blue-500/25 scale-[1.03] -translate-y-1.5"
-                        : "border-transparent hover:border-blue-400 hover:shadow-xl hover:-translate-y-2"
+                        ? "border-[#005952] shadow-xl shadow-teal-950/25 scale-[1.03] -translate-y-1.5"
+                        : "border-transparent hover:border-[#005952] hover:shadow-xl hover:-translate-y-2"
                     }`}
                   >
                     {/* Photo Background */}
@@ -419,8 +419,8 @@ export default function ShopPage() {
                     <div
                       className={`img-overlay-effect absolute inset-0 transition-colors duration-300 ${
                         isSelected
-                          ? "bg-blue-950/50"
-                          : "bg-black/35 group-hover:bg-blue-950/40"
+                          ? "bg-[#032B28]/60"
+                          : "bg-black/35 group-hover:bg-[#032B28]/50"
                       }`}
                     />
 
@@ -438,7 +438,7 @@ export default function ShopPage() {
 
                     {/* Active Selected Badge */}
                     {isSelected && (
-                      <div className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-md">
+                      <div className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-[#005952] text-white flex items-center justify-center shadow-md">
                         <Check className="w-3.5 h-3.5" />
                       </div>
                     )}
@@ -469,7 +469,7 @@ export default function ShopPage() {
                   onClick={() => setInStockOnly(!inStockOnly)}
                   className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
                     inStockOnly
-                      ? "bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-500/20"
+                      ? "bg-[#032B28] text-white border-[#032B28] shadow-sm shadow-emerald-950/20"
                       : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
                   }`}
                 >
@@ -490,7 +490,7 @@ export default function ShopPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search products, models..."
-                  className="w-full pl-9 pr-4 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs sm:text-sm text-slate-900 placeholder:text-gray-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                  className="w-full pl-9 pr-4 py-1.5 rounded-xl bg-gray-50 border border-gray-200 text-xs sm:text-sm text-slate-900 placeholder:text-gray-400 focus:outline-none focus:border-[#005952] focus:ring-1 focus:ring-[#005952]"
                 />
               </div>
 
@@ -508,7 +508,7 @@ export default function ShopPage() {
                     onClick={() => setSelectedCategory(c.id)}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                       selectedCategory === c.id
-                        ? "bg-blue-600 text-white shadow-xs"
+                        ? "bg-[#032B28] text-white shadow-xs"
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     }`}
                   >
@@ -522,7 +522,7 @@ export default function ShopPage() {
                 <select
                   value={priceFilter}
                   onChange={(e) => setPriceFilter(e.target.value)}
-                  className="bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-blue-500"
+                  className="bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#005952]"
                 >
                   <option value="all">Price: All Ranges</option>
                   <option value="under-50k">Under ₹50,000</option>
@@ -533,7 +533,7 @@ export default function ShopPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-blue-500"
+                  className="bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#005952]"
                 >
                   <option value="featured">Featured First</option>
                   <option value="price-low">Price: Low to High</option>
@@ -552,7 +552,7 @@ export default function ShopPage() {
               return (
                 <ScrollReveal key={product.id} delay={Math.min(pIdx * 0.05, 0.3)}>
                   <div
-                    className="group rounded-3xl p-5 transition-all duration-300 flex flex-col justify-between border border-gray-200/80 bg-white hover:border-blue-300 hover:shadow-xl cursor-pointer h-full"
+                    className="group rounded-3xl p-5 transition-all duration-300 flex flex-col justify-between border border-gray-200/80 bg-white hover:border-[#005952] hover:shadow-xl cursor-pointer h-full"
                   >
                     <div>
                       {/* Photo Box Container with Image Zoom */}
@@ -561,7 +561,7 @@ export default function ShopPage() {
                         className="img-zoom-container relative block w-full h-48 rounded-2xl bg-[#F8F9FD] p-3 overflow-hidden mb-4 border border-gray-100"
                       >
                         {product.badge && (
-                          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-blue-600 text-white z-10 shadow-sm">
+                          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#005952] text-white z-10 shadow-sm">
                             {product.badge}
                           </span>
                         )}
@@ -586,12 +586,12 @@ export default function ShopPage() {
 
                       {/* Meta */}
                       <div className="space-y-1">
-                        <span className="text-[10px] uppercase font-bold tracking-wider text-blue-600">
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-[#005952]">
                           {product.categoryLabel || "Hardware"}
                         </span>
                         <Link
                           href={`/shop/${targetSlug}`}
-                          className="block text-sm sm:text-base font-bold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-1"
+                          className="block text-sm sm:text-base font-bold text-gray-900 group-hover:text-[#005952] transition-colors line-clamp-1"
                         >
                           {product.name}
                         </Link>
@@ -630,7 +630,7 @@ export default function ShopPage() {
                             e.stopPropagation();
                             addToCart(product);
                           }}
-                          className="btn-hover-effect px-2.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-md shadow-blue-600/30 text-center active:scale-95"
+                          className="btn-hover-effect px-2.5 py-2.5 rounded-xl bg-[#032B28] hover:bg-[#005952] text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-md text-center active:scale-95"
                         >
                           <ShoppingCart className="w-3.5 h-3.5" />
                           <span>Add</span>

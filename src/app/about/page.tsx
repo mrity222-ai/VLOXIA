@@ -96,82 +96,72 @@ export default function AboutPage() {
   }, [activeLightboxImage]);
 
   return (
-    <div className="bg-white text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+    <div className="bg-white text-slate-900 font-sans antialiased selection:bg-[#005952] selection:text-white">
       
-      {/* ── 1. HERO SECTION (EDITORIAL REFERENCE STYLE) ── */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 pt-12 pb-16 lg:pt-20 lg:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Left Column: Heading, Subtitle & Action Pills */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-            <ScrollReveal>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-slate-950 leading-[1.15]">
-                Journey towards <span className="text-shimmer font-bold">excellence in clean energy</span>
-              </h1>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.15}>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-                VLOXIA is an engineering pioneer delivering high-grade clean energy infrastructure,
-                rooftop solar systems, lithium storage, and smart EV charging installations with superior safety.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.2}>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  href="/solutions/ev-charging"
-                  className="btn-hover-effect glow-hover-blue inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-md shadow-blue-500/25 text-sm active:scale-95"
-                >
-                  <span>Explore Solutions</span>
-                  <span className="w-6 h-6 rounded-full bg-white text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </Link>
-
-                <Link
-                  href="/contact"
-                  className="btn-hover-effect inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-gray-300 text-slate-800 font-semibold hover:border-gray-400 hover:bg-slate-50 transition-all text-sm"
-                >
-                  Contact Us
-                </Link>
-              </div>
-            </ScrollReveal>
-          </div>
-
-          {/* Right Column: Hero Visual Image */}
-          <div className="lg:col-span-5">
-            <ScrollReveal delay={0.2}>
-              <div className="relative w-full h-[360px] sm:h-[420px] rounded-3xl overflow-hidden shadow-sm border border-gray-100 group">
-                <Image
-                  src="/ev.jpg"
-                  alt="VLOXIA modern commercial engineering campus"
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400 font-mono">
-                    EST. 2024 · Turnkey EPC
-                  </span>
-                  <p className="text-sm font-medium mt-1 text-slate-100">
-                    Commercial &amp; Enterprise Clean Power Infrastructure
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-
+      {/* ── 1. HERO SECTION (HOMEPAGE FULL-BLEED CINEMATIC DARK STYLE) ── */}
+      <section className="relative w-full min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] flex items-center bg-black overflow-hidden select-none border-b border-[#082434]">
+        {/* Full-bleed background image aligned to right */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/story/hero-bg.jpg"
+            alt="Journey towards excellence in clean energy"
+            fill
+            priority
+            className="object-cover object-right md:object-center"
+            sizes="100vw"
+          />
+          {/* Cinematic Left Vignette Overlay ensuring text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 lg:via-black/75 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
         </div>
 
-        {/* 4-Metric Statistics Bar */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-16 border-t border-gray-100 mt-16">
+        {/* Hero Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-24 w-full">
+          {/* Breadcrumb */}
+          <div className="text-xs sm:text-sm font-medium text-slate-300 mb-4 sm:mb-6 flex items-center gap-2">
+            <Link href="/" className="hover:text-white transition-colors">
+              Home
+            </Link>
+            <span className="text-slate-500">/</span>
+            <span className="text-white font-semibold">Who we are</span>
+          </div>
+
+          {/* Headline */}
+          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.14] mb-4 sm:mb-5 max-w-3xl">
+            Yesterday&apos;s pioneers. Today&apos;s clean-power architects
+          </h1>
+
+          {/* Subtitle */}
+          <p className="text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed mb-8 max-w-2xl font-normal">
+            A legacy that didn&apos;t stop at history. It started building a sustainable tomorrow
+          </p>
+
+          {/* Outlined Action Button with Mint Arrow */}
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/solutions/ev-charging"
+              className="inline-flex items-center gap-2.5 px-6 py-2.5 sm:py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-[#00F2C2] hover:bg-white/5 transition-all group"
+            >
+              <span>EXPLORE SOLUTIONS</span>
+              <ArrowRight className="w-4 h-4 text-[#00F2C2] transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 text-white/80 hover:text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors"
+            >
+              <span>CONNECT WITH US →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── METRIC STATS ── */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 py-10 border-b border-gray-100">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {STATS.map((stat, idx) => (
             <ScrollReveal key={idx} delay={idx * 0.08}>
               <div className="space-y-1">
-                <div className="text-3xl sm:text-4xl font-extrabold text-blue-600 tracking-tight">
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#005952] tracking-tight">
                   {stat.value}
                 </div>
                 <div className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -188,18 +178,18 @@ export default function AboutPage() {
         eyebrow={
           <>
             <span className="text-slate-900">Trusted Tier-1 Technology Partners &amp;</span>{" "}
-            <span className="text-blue-600 font-bold">Supply Chain</span>
+            <span className="text-[#005952] font-bold">Supply Chain</span>
           </>
         }
       />
 
-      {/* ── 3. "WHY SHOULD YOU PARTNER?" / CORE VALUES (2x2 GRID WITH BLUE BADGES) ── */}
+      {/* ── 3. "WHY SHOULD YOU PARTNER?" / CORE VALUES ── */}
       <section className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-20 border-t border-gray-100">
         <ScrollReveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-slate-950">
-                Why Should You <span className="text-shimmer font-bold">Partner?</span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950">
+                Why Should You <span className="text-[#005952]">Partner?</span>
               </h2>
             </div>
             <p className="text-slate-500 text-sm sm:text-base max-w-md leading-relaxed">
@@ -215,9 +205,9 @@ export default function AboutPage() {
             return (
               <ScrollReveal key={idx} delay={idx * 0.1}>
                 <div
-                  className="card-hover-effect lift-effect bg-white rounded-2xl border border-gray-200/80 p-8 sm:p-10 hover:border-blue-400 hover:shadow-xl transition-all h-full"
+                  className="rounded-xs border border-[#D9D0BE]/80 p-8 sm:p-10 hover:border-[#005952] hover:shadow-xl transition-all h-full bg-white"
                 >
-                  <div className="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center mb-6 shrink-0 shadow-sm shadow-blue-500/20">
+                  <div className="w-11 h-11 rounded-xs bg-[#032B28] text-[#00F2C2] flex items-center justify-center mb-6 shrink-0 shadow-xs">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight mb-2.5">
@@ -372,16 +362,16 @@ export default function AboutPage() {
                 <ScrollReveal key={step.n} delay={idx * 0.08}>
                   <div
                     onClick={() => setActiveStep(idx)}
-                    className={`cursor-pointer transition-all duration-200 rounded-2xl p-6 sm:p-7 ${
+                    className={`cursor-pointer transition-all duration-200 rounded-xs p-6 sm:p-7 ${
                       isActive
-                        ? "bg-blue-600 text-white shadow-md border border-blue-600"
-                        : "bg-white hover:bg-slate-50 border border-gray-200 text-slate-800"
+                        ? "bg-[#032B28] text-white shadow-md border border-[#032B28]"
+                        : "bg-white hover:bg-slate-50 border border-[#D9D0BE]/80 text-slate-800"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
-                        <span className={`text-xs font-mono font-bold px-2.5 py-1 rounded-md ${
-                          isActive ? "bg-white/20 text-white" : "bg-black/5 text-slate-800"
+                        <span className={`text-xs font-mono font-bold px-2.5 py-1 rounded-xs ${
+                          isActive ? "bg-[#00F2C2] text-[#032B28]" : "bg-black/5 text-slate-800"
                         }`}>
                           {step.n}
                         </span>
@@ -401,7 +391,7 @@ export default function AboutPage() {
                     </div>
 
                     {isActive && (
-                      <p className="mt-4 text-sm text-blue-50 leading-relaxed pl-11 pt-3 border-t border-white/20">
+                      <p className="mt-4 text-sm text-slate-200 leading-relaxed pl-11 pt-3 border-t border-white/20">
                         {step.desc}
                       </p>
                     )}
@@ -482,13 +472,13 @@ export default function AboutPage() {
       {/* ── 7. BOTTOM DARK CTA BANNER ── */}
       <section className="max-w-7xl mx-auto px-6 lg:px-12 pb-16 lg:pb-24">
         <ScrollReveal>
-          <div className="rounded-3xl bg-[#111827] text-white p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
+          <div className="rounded-xs bg-[#032B28] border border-[#0F352E] text-white p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
             <div className="relative z-10 max-w-2xl space-y-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#00F2C2]">
                 Take the next step
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
-                Ready to Build <span className="text-blue-400">Something Great?</span>
+                Ready to Build <span className="text-[#00F2C2]">Something Great?</span>
               </h2>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
                 Partner with our senior clean energy architects for a custom site audit, turnkey EV charging,
@@ -497,12 +487,10 @@ export default function AboutPage() {
               <div className="pt-3">
                 <Link
                   href="/contact"
-                  className="btn-hover-effect glow-hover-blue inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-full transition-all text-sm shadow-lg shadow-blue-500/25 active:scale-95"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#005952] hover:bg-[#00F2C2] hover:text-[#032B28] text-white font-bold text-xs uppercase tracking-wider rounded-xs transition-all"
                 >
                   <span>Request a Consultation</span>
-                  <span className="w-6 h-6 rounded-full bg-white text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

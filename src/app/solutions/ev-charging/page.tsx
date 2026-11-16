@@ -11,7 +11,7 @@ const evChargingData: ServicePageData = {
   heroTitle: "Services to Support Clean EV Mobility Activities",
   heroSubtitle:
     "We present innovative turnkey solutions to increase the efficiency of electric vehicle charging infrastructure that support the development of India's forward-looking green mobility.",
-  heroImage: "/Modern EV Charging.png",
+  heroImage: "/hero/hero-slide-1-bg.png",
   heroImageAlt: "Modern VLOXIA EV Charging Station and Wallbox",
   quoteLink: "/contact?service=ev-charging",
   whyPartnerTitle: "Why Should You Partner?",

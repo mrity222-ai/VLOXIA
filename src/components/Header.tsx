@@ -5,6 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
+  Search,
+  Accessibility,
   Menu,
   X,
   ChevronDown,
@@ -14,264 +16,226 @@ import {
 import { useCart } from "../context/CartContext";
 import MegaMenu from "./MegaMenu";
 
-const mobileSolutionLinks = [
-  { label: "EV Charging", href: "/solutions/ev-charging" },
-  { label: "Solar Energy", href: "/solutions/solar-energy" },
-  { label: "Energy Storage", href: "/solutions/energy-storage" },
-  { label: "Power Solutions", href: "/solutions/power-solutions" },
-];
-
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Solutions", href: "#", isMegaMenu: true },
-  { label: "Industries", href: "/industries" },
-  { label: "Partners", href: "/partners" },
-  { label: "Approach", href: "/approach" },
-  { label: "Marketplace", href: "/shop" },
+  { label: "Our Legacy", href: "/our-legacy" },
+  { label: "Our Story", href: "/our-story" },
+  { label: "Our Vision", href: "/our-vision" },
+  { label: "About Us", href: "/about" },
+  { label: "EV Charging Infrastructure", href: "/solutions/ev-charging" },
+  { label: "Solar Energy & Captive Parks", href: "/solutions/solar-energy" },
+  { label: "Battery Energy Storage (BESS)", href: "/solutions/energy-storage" },
+  { label: "Hybrid Inverters & Power", href: "/solutions/power-solutions" },
+  { label: "Industries & Depots", href: "/industries" },
+  { label: "Channel Partners", href: "/partners" },
+  { label: "Our Approach", href: "/approach" },
+  { label: "Hardware Marketplace", href: "/shop" },
+  { label: "Contact & Support", href: "/contact" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
-  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [contrastHigh, setContrastHigh] = useState(false);
   const { totalItems, setIsCartOpen } = useCart();
 
+  // Close menus on Escape key
   useEffect(() => {
-    if (!mobileOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMobileOpen(false);
-        setMobileSolutionsOpen(false);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setSearchOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [mobileOpen]);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
-  const closeMobileMenu = () => {
-    setMobileOpen(false);
-    setMobileSolutionsOpen(false);
-  };
+  // Lock scroll when drawer is open
+  useEffect(() => {
+    if (menuOpen || searchOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+  }, [menuOpen, searchOpen]);
 
-  const toggleMobileMenu = () => {
-    const nextOpen = !mobileOpen;
-    setMobileOpen(nextOpen);
-    setMobileSolutionsOpen(false);
-    if (nextOpen) setMegaMenuOpen(false);
+  const toggleAccessibility = () => {
+    setContrastHigh((prev) => !prev);
+    if (!contrastHigh) {
+      document.documentElement.classList.add("high-contrast-mode");
+    } else {
+      document.documentElement.classList.remove("high-contrast-mode");
+    }
   };
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 font-sans">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+      {/* ── 1. ULTRA-CLEAN DARK NAVBAR (MATCHES IMAGE 1 EXACTLY) ── */}
+      <header className="sticky top-0 z-50 bg-[#04101A] text-white border-b border-slate-800/80 font-sans select-none">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
           
-          {/* ── Left: VLOXIA Logo ── */}
+          {/* Left: VLOXIA Monochrome White Logo */}
           <div className="shrink-0">
-            <Link href="/" className="inline-block">
-              <Image
-                src="/vloxia-logo.png"
-                alt="VLOXIA Systems LLP"
-                width={210}
-                height={62}
-                className="h-11 sm:h-12 w-auto object-contain transition-all"
-                priority
-              />
+            <Link href="/" className="flex items-center gap-2 group">
+              <div className="relative h-10 sm:h-12 w-auto flex items-center">
+                <Image
+                  src="/vloxia-logo.png"
+                  alt="VLOXIA Systems LLP"
+                  width={190}
+                  height={50}
+                  className="h-9 sm:h-11 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+                  priority
+                />
+              </div>
             </Link>
           </div>
 
-          {/* ── Center: Floating Pill Navigation Bar (Matches GreenAxis Style) ── */}
-          <nav className="hidden lg:flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-full border border-gray-200/60 shadow-2xs">
-            {navItems.map((item) => {
-              const isActive = item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
-
-              if (item.isMegaMenu) {
-                return (
-                  <div
-                    key={item.label}
-                    className="relative"
-                    onMouseEnter={() => setMegaMenuOpen(true)}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setMegaMenuOpen(!megaMenuOpen)}
-                      className={`inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95 ${
-                        megaMenuOpen || pathname?.startsWith("/solutions")
-                          ? "bg-blue-600 text-white shadow-xs"
-                          : "text-slate-600 hover:text-slate-950 hover:bg-white/80"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${megaMenuOpen ? "rotate-180" : ""}`} />
-                    </button>
-                  </div>
-                );
-              }
-
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onMouseEnter={() => setMegaMenuOpen(false)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 hover:scale-105 active:scale-95 ${
-                    isActive
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "text-slate-600 hover:text-slate-950 hover:bg-white/80"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* ── Right: Cart Trigger & Yellow Pill "Contact" Button ── */}
-          <div className="hidden sm:flex items-center gap-3">
+          {/* Right: Search | Enquire Now | Accessibility | Menu */}
+          <div className="flex items-center gap-3 sm:gap-6 text-sm">
+            
+            {/* Search Trigger */}
             <button
-              onClick={() => setIsCartOpen(true)}
-              className="p-2.5 rounded-full text-slate-700 hover:bg-slate-100 hover:scale-110 active:scale-95 transition-all relative cursor-pointer"
-              aria-label="View Cart"
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="p-1.5 text-slate-300 hover:text-white transition-colors cursor-pointer"
+              aria-label="Search website"
             >
-              <ShoppingCart className="w-4 h-4" />
-              {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center animate-pulse">
-                  {totalItems}
-                </span>
-              )}
+              <Search className="w-5 h-5 stroke-[1.75]" />
             </button>
 
+            {/* Divider */}
+            <span className="h-5 w-[1px] bg-slate-700/60" />
+
+            {/* Enquire Now Link */}
             <Link
               href="/contact"
-              className="btn-hover-effect glow-hover-blue bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-2.5 rounded-full text-xs tracking-tight shadow-md shadow-blue-500/20 active:scale-95"
+              className="font-medium text-slate-200 hover:text-[#00F2C2] transition-colors whitespace-nowrap text-xs sm:text-sm"
             >
-              Contact
+              Enquire Now
             </Link>
-          </div>
 
-          {/* ── Mobile Right Hamburger ── */}
-          <div className="flex sm:hidden items-center gap-2">
+            {/* Divider */}
+            <span className="h-5 w-[1px] bg-slate-700/60" />
+
+            {/* Accessibility Trigger */}
             <button
-              onClick={() => setIsCartOpen(true)}
-              className="p-2 rounded-full text-slate-700 hover:bg-slate-100 relative"
-              aria-label="View Cart"
+              type="button"
+              onClick={toggleAccessibility}
+              className="p-1.5 text-slate-300 hover:text-[#00F2C2] transition-colors cursor-pointer"
+              aria-label="Toggle accessibility mode"
+              title="Toggle High Contrast"
             >
-              <ShoppingCart className="w-5 h-5" />
+              <Accessibility className="w-5 h-5 stroke-[1.75]" />
+            </button>
+
+            {/* Divider */}
+            <span className="h-5 w-[1px] bg-slate-700/60" />
+
+            {/* Cart Trigger */}
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(true)}
+              className="p-1.5 text-slate-300 hover:text-[#00F2C2] relative transition-colors cursor-pointer"
+              aria-label="Open Cart"
+            >
+              <ShoppingCart className="w-5 h-5 stroke-[1.75]" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 bg-[#00F2C2] text-slate-950 text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center">
                   {totalItems}
                 </span>
               )}
             </button>
 
+            {/* Divider */}
+            <span className="h-5 w-[1px] bg-slate-700/60" />
+
+            {/* Hamburger Menu Trigger (3 Bars) */}
             <button
-              onClick={toggleMobileMenu}
-              className="p-2 rounded-lg text-slate-700 hover:bg-slate-100"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation"
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="p-1.5 text-slate-200 hover:text-[#00F2C2] transition-colors cursor-pointer"
+              aria-label="Open Navigation Menu"
             >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <Menu className="w-6 h-6 stroke-[2]" />
             </button>
+
           </div>
 
         </div>
-
-        {/* ── INTERACTIVE TABBED MEGA MENU ── */}
-        {megaMenuOpen && <MegaMenu onClose={() => setMegaMenuOpen(false)} />}
       </header>
 
-      {/* ── Mobile Drawer Menu ── */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="fixed inset-0 bg-slate-950/40 backdrop-blur-xs transition-opacity"
-            onClick={closeMobileMenu}
-          />
-          <nav
-            id="mobile-navigation"
-            className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto"
-            aria-label="Mobile navigation"
-          >
-            <div>
-              <div className="flex items-center justify-between pb-6 border-b border-gray-100">
-                <Image
-                  src="/vloxia-logo.png"
-                  alt="VLOXIA"
-                  width={170}
-                  height={50}
-                  className="h-10 w-auto object-contain"
-                />
-                <button
-                  onClick={closeMobileMenu}
-                  className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-50"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
+      {/* ── 2. FULL-SCREEN MEGA MENU (MATCHES REFERENCE IMAGE EXACTLY) ── */}
+      <MegaMenu
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        onOpenSearch={() => setSearchOpen(true)}
+      />
 
-              <div className="py-6 space-y-2">
-                {navItems.map((item) =>
-                  item.isMegaMenu ? (
-                    <div key={item.label} className="space-y-1">
-                      <button
-                        type="button"
-                        onClick={() => setMobileSolutionsOpen((open) => !open)}
-                        className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-slate-900 hover:bg-slate-50"
-                      >
-                        <span>{item.label}</span>
-                        <ChevronDown className={`w-4 h-4 transition-transform ${mobileSolutionsOpen ? "rotate-180" : ""}`} />
-                      </button>
-                      {mobileSolutionsOpen && (
-                        <div className="pl-4 space-y-1 border-l-2 border-slate-100 ml-4">
-                          {mobileSolutionLinks.map((solution) => (
-                            <Link
-                              key={solution.href}
-                              href={solution.href}
-                              onClick={closeMobileMenu}
-                              className="block px-4 py-2 text-xs font-semibold text-slate-600 hover:text-blue-600"
-                            >
-                              {solution.label}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={closeMobileMenu}
-                      className={`block px-4 py-3 rounded-xl text-sm font-bold transition-all ${
-                        pathname === item.href || (item.href !== "/" && pathname?.startsWith(item.href))
-                          ? "bg-blue-600 text-white"
-                          : "text-slate-900 hover:bg-slate-50"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  )
-                )}
-              </div>
+      {/* ── 3. SEARCH OVERLAY MODAL (OPENS VIA SEARCH ICON) ── */}
+      {searchOpen && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4">
+          <div
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            onClick={() => setSearchOpen(false)}
+          />
+
+          <div className="relative w-full max-w-2xl bg-[#04131D] text-white p-6 rounded-xs border border-[#00d4ff]/30 shadow-2xl z-10 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-700">
+              <span className="text-xs uppercase font-bold tracking-wider text-[#00F2C2]">
+                Search VLOXIA Infrastructure
+              </span>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                className="text-slate-400 hover:text-white"
+                aria-label="Close search"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
-            <div className="pt-6 border-t border-gray-100 space-y-3">
+            <div className="mt-4 flex items-center gap-3 bg-[#021822] border border-slate-700 px-4 py-3 rounded-xs focus-within:border-[#00F2C2]">
+              <Search className="w-5 h-5 text-slate-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search DC Chargers, Solar EPC, BESS, Franchise, RFID..."
+                className="bg-transparent flex-1 text-sm text-white placeholder-slate-400 focus:outline-hidden"
+                autoFocus
+              />
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2 text-xs">
+              <span className="text-slate-400">Popular:</span>
               <Link
-                href="/contact"
-                onClick={closeMobileMenu}
-                className="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-full text-sm shadow-md shadow-blue-500/20 active:scale-95 transition-all"
+                href="/solutions/ev-charging"
+                onClick={() => setSearchOpen(false)}
+                className="text-[#00F2C2] hover:underline"
               >
-                <span>Contact Us</span>
-                <ArrowRight className="w-4 h-4" />
+                60kW DC Fast Charger
+              </Link>
+              <span className="text-slate-600">•</span>
+              <Link
+                href="/shop"
+                onClick={() => setSearchOpen(false)}
+                className="text-[#00F2C2] hover:underline"
+              >
+                RFID Card
+              </Link>
+              <span className="text-slate-600">•</span>
+              <Link
+                href="/partners"
+                onClick={() => setSearchOpen(false)}
+                className="text-[#00F2C2] hover:underline"
+              >
+                EV Franchise
               </Link>
             </div>
-          </nav>
+          </div>
         </div>
       )}
     </>
