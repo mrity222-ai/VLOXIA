@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "../../components/animations/ScrollReveal";
+import SectorAudienceCarousel from "@/components/home/SectorAudienceCarousel";
 import {
   Phone,
   Mail,
@@ -14,8 +15,7 @@ import {
   ShieldCheck,
   ChevronDown,
   ChevronUp,
-  Sparkles,
-  Send,
+  RefreshCw,
 } from "lucide-react";
 
 const CONTACT_CHANNELS = [
@@ -67,26 +67,58 @@ const WHAT_TO_EXPECT = [
   },
 ];
 
+const CAPTCHA_SAMPLES = ["E77pBx", "K94mRt", "W38vLp", "T52qNf", "R81xDy", "M63hZw"];
+
 export default function ContactPage() {
   const [activeStep, setActiveStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
+  const [captchaCode, setCaptchaCode] = useState("E77pBx");
+  const [userCaptcha, setUserCaptcha] = useState("");
+  const [termsAgreed, setTermsAgreed] = useState(false);
+
   const [formData, setFormData] = useState({
     fullName: "",
-    phone: "",
+    companyName: "",
     email: "",
+    phone: "",
+    preferredMode: "On Call",
+    solution: "",
+    preferredTiming: "",
+    address: "",
+    pincode: "",
+    state: "",
     city: "",
-    solution: "solar-energy",
-    customerType: "commercial",
     message: "",
   });
+
+  const handleChangeCaptcha = () => {
+    const nextCodes = CAPTCHA_SAMPLES.filter((c) => c !== captchaCode);
+    const randomCode = nextCodes[Math.floor(Math.random() * nextCodes.length)];
+    setCaptchaCode(randomCode);
+    setUserCaptcha("");
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setErrorMsg("");
+
+    // Validate Captcha
+    if (userCaptcha.trim().toLowerCase() !== captchaCode.toLowerCase()) {
+      setErrorMsg("Please enter the correct displayed captcha text.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    // Validate Terms checkbox
+    if (!termsAgreed) {
+      setErrorMsg("Please check the box to agree to the terms & conditions.");
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       const res = await fetch("/api/inquiries", {
@@ -97,10 +129,19 @@ export default function ContactPage() {
           fullName: formData.fullName,
           phone: formData.phone,
           email: formData.email || undefined,
-          city: formData.city || undefined,
-          solution: formData.solution,
-          customerType: formData.customerType,
-          message: formData.message || "Consultation request from Contact page",
+          companyName: formData.companyName || undefined,
+          city: formData.city
+            ? `${formData.city}${formData.state ? `, ${formData.state}` : ""}${formData.pincode ? ` - ${formData.pincode}` : ""}`
+            : undefined,
+          solution: formData.solution || "EV Charging Infrastructure",
+          customerType: formData.preferredMode || "commercial",
+          message: [
+            formData.message || "Consultation request from Contact page",
+            formData.address ? `Address: ${formData.address}` : "",
+            formData.preferredTiming ? `Preferred Timing: ${formData.preferredTiming}` : "",
+          ]
+            .filter(Boolean)
+            .join(" | "),
         }),
       });
 
@@ -117,26 +158,23 @@ export default function ContactPage() {
 
   return (
     <div className="bg-white text-slate-900 font-sans antialiased selection:bg-[#005952] selection:text-white">
-      
-      {/* ── 1. HERO SECTION (HOMEPAGE FULL-BLEED CINEMATIC DARK STYLE) ── */}
-      <section className="relative w-full min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] flex items-center bg-black overflow-hidden select-none border-b border-[#082434]">
-        {/* Full-bleed background image aligned to right */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/vision/hero-control-room.png"
-            alt="Contact VLOXIA systems for engineering consultation"
-            fill
-            priority
-            className="object-cover object-right md:object-center"
-            sizes="100vw"
-          />
-          {/* Cinematic Left Vignette Overlay ensuring text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 lg:via-black/75 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+      {/* ── 1. HERO HEADER SECTION (EXACT REFERENCE: media_1795068195328_34f47c49.png) ── */}
+      <section className="relative w-full bg-[#011321] text-white overflow-hidden py-14 sm:py-20 lg:py-24 border-b border-[#082434] select-none">
+        {/* Floating geometric diamond particle pattern on the right */}
+        <div className="absolute right-0 top-0 bottom-0 w-full sm:w-2/3 pointer-events-none opacity-40 overflow-hidden">
+          <div className="relative w-full h-full">
+            <Image
+              src="/contact/hero-pattern.png"
+              alt="Floating Geometric Particle Motif"
+              fill
+              className="object-cover object-right"
+              priority
+            />
+          </div>
         </div>
 
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-24 w-full">
+        {/* Hero Content Container */}
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           {/* Breadcrumb */}
           <div className="text-xs font-semibold tracking-wider text-slate-300 uppercase mb-4 flex items-center gap-2">
             <Link href="/" className="hover:text-white transition-colors">
@@ -148,262 +186,450 @@ export default function ContactPage() {
             <span className="text-white font-semibold">Contact us</span>
           </div>
 
-          {/* Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-white leading-[1.14] mb-4 sm:mb-5 max-w-3xl">
-            Contact VLOXIA systems for engineering consultation
+          {/* Heading: Get in touch with us (with 'us' in vibrant mint cyan #00F2C2) */}
+          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-tight mb-4 max-w-3xl">
+            Get in touch with <span className="text-[#00F2C2]">us</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-slate-200 text-xs sm:text-sm lg:text-base leading-relaxed mb-8 max-w-2xl font-normal">
-            Ready to start your clean energy journey? Our senior engineers and consultants are here to help — reach out for site audits, commercial quotations, or partnership enquiries.
+          <p className="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
+            Need a charging solution? Be it any category—fleet, workplace, or home—EZ CHARGE has a
+            seamless EV charging solution for you
           </p>
-
-          {/* Outlined Action Button with Mint Arrow */}
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#enquiry-form"
-              className="inline-flex items-center gap-2.5 px-6 py-2.5 sm:py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-[#00F2C2] hover:bg-white/5 transition-all group"
-            >
-              <span>SUBMIT PROJECT RFP</span>
-              <ArrowRight className="w-4 h-4 text-[#00F2C2] transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href="tel:+918178810456"
-              className="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 text-white/80 hover:text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-colors"
-            >
-              <span>CALL +91 81788 104 56 →</span>
-            </a>
-          </div>
         </div>
       </section>
 
-      {/* ── 2. SEND AN ENQUIRY FORM SECTION (NOW POSITION 2 DIRECTLY AFTER HERO!) ── */}
-      <section id="enquiry-form" className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-20 border-t border-gray-100 bg-slate-50/40">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          {/* Left Column: Context & Assurances */}
-          <div className="lg:col-span-5 space-y-6">
-            <ScrollReveal>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-slate-950 leading-tight">
-                Send an Engineering <span className="text-shimmer font-bold">Enquiry</span>
-              </h2>
+      {/* ── 2. TWO-COLUMN FORM & SHOWCASE (EXACT REFERENCE: media_1795068222088_7ab78d98.png) ── */}
+      <section id="enquiry-form" className="max-w-7xl mx-auto px-6 lg:px-12 py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          {/* ── LEFT COLUMN: INQUIRY FORM (lg:col-span-7) ── */}
+          <div className="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              {/* Top small indicator: *all are mandatory fields */}
+              <p className="text-xs text-slate-400 italic mb-5">*all are mandatory fields</p>
 
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mt-3">
-                Fill in your project requirements below. Our technical engineering desk typically responds within 24 business hours with initial single-line feasibility.
-              </p>
-
-              <div className="space-y-4 pt-4">
-                {[
-                  { title: "NDA & Commercial Privacy", desc: "All client drawings and load profiles are kept strictly confidential." },
-                  { title: "No Obligation Site Audit", desc: "Initial rooftop and EV feasibility review without consulting fees." },
-                  { title: "Turnkey Single-Point SLA", desc: "Single warranty for solar modules, inverters, chargers, and switchgear." },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="text-sm font-bold text-slate-950 tracking-tight">{item.title}</h4>
-                      <p className="text-xs text-slate-500 mt-0.5">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-          </div>
-
-          {/* Right Column: Clean Form Container */}
-          <div className="lg:col-span-7">
-            <ScrollReveal delay={0.15}>
-              <div className="rounded-3xl border border-gray-200 bg-white p-8 sm:p-10 shadow-xs">
-                <div className="mb-8">
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-950 tracking-tight">
-                    Project Scope &amp; Site Details
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                    Provide your technical requirements so we can assign the specialized vertical engineer.
-                  </p>
+              {errorMsg && (
+                <div className="p-4 mb-6 rounded-xs bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700">
+                  {errorMsg}
                 </div>
+              )}
 
-                {errorMsg && (
-                  <div className="p-4 mb-6 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700">
-                    {errorMsg}
+              {submitted ? (
+                <div className="p-10 rounded-xs bg-emerald-50 border border-emerald-200 text-center space-y-4 my-8">
+                  <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="w-8 h-8" />
                   </div>
-                )}
-
-                {submitted ? (
-                  <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
-                    <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                      <CheckCircle2 className="w-6 h-6" />
+                  <h3 className="text-2xl font-bold text-emerald-950">
+                    Enquiry Successfully Submitted!
+                  </h3>
+                  <p className="text-sm text-emerald-800 max-w-md mx-auto leading-relaxed">
+                    Thank you for reaching out to VLOXIA Systems. Our dedicated engineering desk has
+                    received your requirements and will connect with you shortly.
+                  </p>
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setFormData({
+                          fullName: "",
+                          companyName: "",
+                          email: "",
+                          phone: "",
+                          preferredMode: "On Call",
+                          solution: "",
+                          preferredTiming: "",
+                          address: "",
+                          pincode: "",
+                          state: "",
+                          city: "",
+                          message: "",
+                        });
+                        setUserCaptcha("");
+                      }}
+                      className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#032B28] hover:bg-[#005952] text-white text-xs font-bold uppercase tracking-wider rounded-xs transition-colors"
+                    >
+                      <span>Submit Another Enquiry</span>
+                      <ArrowRight className="w-4 h-4 text-[#00F2C2]" />
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4 text-slate-800">
+                  {/* Row 1: Name * & Company * */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Name <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.fullName}
+                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                        placeholder="Input Text"
+                        className="w-full px-3.5 py-2.5 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 placeholder:text-slate-400"
+                      />
                     </div>
-                    <h4 className="text-lg font-bold text-emerald-900">
-                      Enquiry Successfully Submitted!
-                    </h4>
-                    <p className="text-xs sm:text-sm text-emerald-700 max-w-md mx-auto">
-                      Thank you for reaching out to VLOXIA Systems. A senior project engineer will analyze your requirements and connect with you shortly.
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                          Full Name *
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={formData.fullName}
-                          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                          placeholder="e.g. Rahul Sharma"
-                          className="w-full px-4 py-3 rounded-xs border border-gray-200 text-sm focus:outline-hidden focus:border-[#005952] bg-white text-slate-900"
-                        />
-                      </div>
 
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                          Phone Number *
-                        </label>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Company <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.companyName}
+                        onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                        placeholder="Your company"
+                        className="w-full px-3.5 py-2.5 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 placeholder:text-slate-400"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 2: Email * & Phone * */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Email <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="example@email.com"
+                        className="w-full px-3.5 py-2.5 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 placeholder:text-slate-400"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Phone <span className="text-red-500">*</span>
+                      </label>
+                      <div className="flex border border-gray-300 rounded-xs overflow-hidden focus-within:border-[#005952] focus-within:ring-1 focus-within:ring-[#005952]">
+                        <div className="bg-slate-50 border-r border-gray-300 px-2.5 py-2.5 text-xs font-medium text-slate-600 flex items-center gap-1 shrink-0 select-none">
+                          <span>+91 | India</span>
+                          <ChevronDown className="w-3 h-3 text-slate-500" />
+                        </div>
                         <input
                           type="tel"
                           required
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          placeholder="+91 98765 43210"
-                          className="w-full px-4 py-3 rounded-xs border border-gray-200 text-sm focus:outline-hidden focus:border-[#005952] bg-white text-slate-900"
+                          placeholder="Phone number"
+                          className="w-full px-3.5 py-2.5 text-sm focus:outline-hidden bg-white text-slate-900 placeholder:text-slate-400"
                         />
                       </div>
                     </div>
+                  </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                          Business Email
-                        </label>
-                        <input
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="you@company.com"
-                          className="w-full px-4 py-3 rounded-xs border border-gray-200 text-sm focus:outline-hidden focus:border-[#005952] bg-white text-slate-900"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                          City / Operating Location
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.city}
-                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                          placeholder="e.g. New Delhi, Gurugram, Noida..."
-                          className="w-full px-4 py-3 rounded-xs border border-gray-200 text-sm focus:outline-hidden focus:border-[#005952] bg-white text-slate-900"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                          Interested Solution *
-                        </label>
+                  {/* Row 3: Preferred mode of contact & I am enquiring for * */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Preferred mode of contact
+                      </label>
+                      <div className="relative">
                         <select
-                          required
-                          value={formData.solution}
-                          onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xs border border-gray-200 text-sm focus:outline-hidden focus:border-[#005952] bg-white text-slate-900"
+                          value={formData.preferredMode}
+                          onChange={(e) =>
+                            setFormData({ ...formData, preferredMode: e.target.value })
+                          }
+                          className="w-full appearance-none px-3.5 py-2.5 pr-8 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 cursor-pointer"
                         >
-                          <option value="solar-energy">Solar Energy EPC</option>
-                          <option value="ev-charging">EV Charging Infrastructure</option>
-                          <option value="energy-storage">Energy Storage &amp; Lithium BESS</option>
-                          <option value="power-solutions">Power Solutions &amp; Backup</option>
-                          <option value="multiple">Integrated Multi-Technology Solution</option>
+                          <option value="On Call">On Call</option>
+                          <option value="WhatsApp">WhatsApp</option>
+                          <option value="Email">Email</option>
                         </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                          Customer / Sector Type *
-                        </label>
-                        <select
-                          required
-                          value={formData.customerType}
-                          onChange={(e) => setFormData({ ...formData, customerType: e.target.value })}
-                          className="w-full px-4 py-3 rounded-xs border border-gray-200 text-sm focus:outline-hidden focus:border-[#005952] bg-white text-slate-900"
-                        >
-                          <option value="commercial">Commercial Real Estate &amp; Retail</option>
-                          <option value="residential">Residential &amp; Housing Society</option>
-                          <option value="industrial">Industrial &amp; Manufacturing</option>
-                          <option value="mobility">Fleet &amp; Logistics Operator</option>
-                          <option value="institutional">Institutional &amp; Healthcare</option>
-                          <option value="channel-partner">Dealer / Channel Partner</option>
-                        </select>
+                        <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-3 pointer-events-none" />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                        Project Requirement &amp; Scope
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        I am enquiring for <span className="text-red-500">*</span>
                       </label>
-                      <textarea
-                        rows={4}
-                        value={formData.message}
-                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        placeholder="Describe your site details, required power capacity, timeline, or any specific engineering requirements..."
-                        className="w-full px-4 py-3 rounded-xs border border-gray-200 text-sm focus:outline-hidden focus:border-[#005952] bg-white text-slate-900"
+                      <div className="relative">
+                        <select
+                          required
+                          value={formData.solution}
+                          onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
+                          className="w-full appearance-none px-3.5 py-2.5 pr-8 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 cursor-pointer"
+                        >
+                          <option value="">--None--</option>
+                          <option value="EV Charging Infrastructure">
+                            EV Charging Infrastructure
+                          </option>
+                          <option value="Solar Energy EPC">Solar Energy EPC</option>
+                          <option value="Energy Storage & Lithium BESS">
+                            Energy Storage &amp; Lithium BESS
+                          </option>
+                          <option value="Power Solutions & Backup">
+                            Power Solutions &amp; Backup
+                          </option>
+                          <option value="Fleet & Commercial EV Hub">Fleet &amp; Commercial Hub</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-3 pointer-events-none" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Row 4: Preferred Timings of Contact * & Address * */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Preferred Timings of Contact <span className="text-red-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <select
+                          required
+                          value={formData.preferredTiming}
+                          onChange={(e) =>
+                            setFormData({ ...formData, preferredTiming: e.target.value })
+                          }
+                          className="w-full appearance-none px-3.5 py-2.5 pr-8 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 cursor-pointer"
+                        >
+                          <option value="">--None--</option>
+                          <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                          <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+                          <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+                          <option value="Anytime during business hours">
+                            Anytime during business hours
+                          </option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-3 pointer-events-none" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Address <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.address}
+                        onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                        placeholder="Your Address"
+                        className="w-full px-3.5 py-2.5 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 placeholder:text-slate-400"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 5: Pin Code * & State * & City * */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Pin Code <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        maxLength={6}
+                        value={formData.pincode}
+                        onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
+                        placeholder="000 000"
+                        className="w-full px-3.5 py-2.5 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 placeholder:text-slate-400"
                       />
                     </div>
 
-                    <div className="pt-2">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        State <span className="text-red-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <select
+                          required
+                          value={formData.state}
+                          onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                          className="w-full appearance-none px-3.5 py-2.5 pr-8 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 cursor-pointer"
+                        >
+                          <option value="">Select State</option>
+                          <option value="Delhi">Delhi</option>
+                          <option value="Haryana">Haryana</option>
+                          <option value="Uttar Pradesh">Uttar Pradesh</option>
+                          <option value="Maharashtra">Maharashtra</option>
+                          <option value="Karnataka">Karnataka</option>
+                          <option value="Tamil Nadu">Tamil Nadu</option>
+                          <option value="Gujarat">Gujarat</option>
+                          <option value="Rajasthan">Rajasthan</option>
+                          <option value="West Bengal">West Bengal</option>
+                          <option value="Other">Other State</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-3 pointer-events-none" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                        City <span className="text-red-500">*</span>
+                      </label>
+                      <div className="relative">
+                        <select
+                          required
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          className="w-full appearance-none px-3.5 py-2.5 pr-8 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 cursor-pointer"
+                        >
+                          <option value="">Select City</option>
+                          <option value="New Delhi">New Delhi</option>
+                          <option value="Gurugram">Gurugram</option>
+                          <option value="Noida">Noida</option>
+                          <option value="Faridabad">Faridabad</option>
+                          <option value="Mumbai">Mumbai</option>
+                          <option value="Bengaluru">Bengaluru</option>
+                          <option value="Pune">Pune</option>
+                          <option value="Chennai">Chennai</option>
+                          <option value="Hyderabad">Hyderabad</option>
+                          <option value="Ahmedabad">Ahmedabad</option>
+                          <option value="Kolkata">Kolkata</option>
+                          <option value="Other">Other</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-3 pointer-events-none" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Row 6: Comment (full width textarea) */}
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Comment
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Write your message here"
+                      className="w-full px-3.5 py-2.5 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 placeholder:text-slate-400"
+                    />
+                  </div>
+
+                  {/* Row 7: Enter Displayed Text* (Captcha) */}
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Enter Displayed Text <span className="text-red-500">*</span>
+                    </label>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <input
+                        type="text"
+                        required
+                        value={userCaptcha}
+                        onChange={(e) => setUserCaptcha(e.target.value)}
+                        placeholder="Enter the captcha"
+                        className="w-48 px-3.5 py-2.5 rounded-xs border border-gray-300 text-sm focus:outline-hidden focus:border-[#005952] focus:ring-1 focus:ring-[#005952] bg-white text-slate-900 placeholder:text-slate-400 font-mono"
+                      />
+
+                      {/* Captcha Display Box matching reference */}
+                      <div className="px-4 py-2 bg-slate-200 border border-slate-300 text-slate-800 font-serif font-bold text-base tracking-widest select-none shadow-inner rounded-xs">
+                        <span className="italic transform inline-block skew-x-6">{captchaCode}</span>
+                      </div>
+
+                      {/* Change Image Link Button */}
                       <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#032B28] hover:bg-[#005952] text-white font-bold uppercase tracking-wider px-8 py-3.5 rounded-xs transition-all text-xs cursor-pointer active:scale-95 disabled:opacity-50"
+                        type="button"
+                        onClick={handleChangeCaptcha}
+                        className="text-xs font-bold text-slate-800 hover:text-[#005952] transition-colors flex items-center gap-1 cursor-pointer underline underline-offset-2"
                       >
-                        <span>{isSubmitting ? "Submitting Enquiry..." : "Submit Project Enquiry"}</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#00F2C2]" />
+                        <RefreshCw className="w-3 h-3 text-slate-500" />
+                        <span>Change Image</span>
                       </button>
                     </div>
-                  </form>
-                )}
-              </div>
-            </ScrollReveal>
+                  </div>
+
+                  {/* Row 8: Checkbox Terms & Conditions */}
+                  <div className="pt-2">
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={termsAgreed}
+                        onChange={(e) => setTermsAgreed(e.target.checked)}
+                        className="mt-0.5 h-4 w-4 rounded-xs border-gray-300 text-[#005952] focus:ring-[#005952] cursor-pointer"
+                      />
+                      <span className="text-xs text-slate-600 leading-normal">
+                        *By submitting the form, you are agreeing to VLOXIA&apos;s{" "}
+                        <Link
+                          href="/terms-of-service"
+                          className="text-[#005952] underline underline-offset-2 hover:text-[#032B28] font-semibold"
+                        >
+                          terms &amp; conditions
+                        </Link>
+                      </span>
+                    </label>
+                  </div>
+
+                  {/* Row 9: Submit Button (High-Contrast Dark #01171F Button with Arrow) */}
+                  <div className="pt-3">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center gap-3 bg-[#01171F] hover:bg-[#005952] text-white font-bold uppercase tracking-wider px-8 py-3.5 rounded-xs transition-all text-xs cursor-pointer active:scale-95 disabled:opacity-50 shadow-md group"
+                    >
+                      <span>{isSubmitting ? "PROCESSING..." : "SUBMIT ENQUIRY"}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#00F2C2] transition-transform group-hover:translate-x-1" />
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+
+            {/* Row 10: Disclaimer Banner (Vibrant Cyan Strip matching reference) */}
+            <div className="mt-8 p-3.5 bg-[#00F2C2] text-[#01171F] font-medium text-xs leading-relaxed rounded-xs shadow-xs">
+              *VLOXIA does not charge any fee for enquiries. Please beware of frauds and provide
+              details only through this official website.
+            </div>
           </div>
 
+          {/* ── RIGHT COLUMN: EV CHARGING STATION PHOTO SHOWCASE (lg:col-span-5) ── */}
+          <div className="lg:col-span-5 flex flex-col">
+            <div className="relative w-full h-full min-h-[480px] sm:min-h-[560px] lg:min-h-[640px] rounded-xs overflow-hidden border border-gray-200 shadow-md">
+              <Image
+                src="/contact/ev-charging-showcase.jpg"
+                alt="VLOXIA Electric Vehicle Charging Station Canopy & Electric Car"
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ── 3. DIRECT CONTACT CHANNELS (NOW POSITION 3) ── */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-20 border-t border-gray-100">
+      {/* ── 3. "GO ANYWHERE, CHARGE EV-ERYWHERE" SECTOR CAROUSEL (POSITION 3) ── */}
+      <SectorAudienceCarousel />
+
+      {/* ── 4. DIRECT CONTACT CHANNELS (POSITION 4) ── */}
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 py-16 border-t border-gray-100">
         <ScrollReveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-slate-950">
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-slate-950">
                 Direct Contact <span className="text-shimmer font-bold">Channels</span>
               </h2>
             </div>
-            <p className="text-slate-500 text-sm sm:text-base max-w-md leading-relaxed">
-              Gain a deeper understanding of our touchpoints and reach the right engineering desk immediately.
+            <p className="text-slate-500 text-sm max-w-md leading-relaxed">
+              Gain a deeper understanding of our touchpoints and reach the right engineering desk
+              immediately.
             </p>
           </div>
         </ScrollReveal>
 
         {/* 2x2 Grid with brand badges */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {CONTACT_CHANNELS.map((channel, idx) => {
             const Icon = channel.icon;
             return (
-              <ScrollReveal key={idx} delay={idx * 0.1}>
-                <div
-                  className="card-hover-effect lift-effect bg-white rounded-xs border border-[#D9D0BE]/80 p-8 sm:p-10 hover:border-[#005952] hover:shadow-xl transition-all flex flex-col justify-between h-full"
-                >
+              <ScrollReveal key={idx} delay={idx * 0.08}>
+                <div className="card-hover-effect lift-effect bg-white rounded-xs border border-[#D9D0BE]/80 p-8 hover:border-[#005952] hover:shadow-xl transition-all flex flex-col justify-between h-full">
                   <div>
-                    <div className="w-11 h-11 rounded-xs bg-[#032B28] text-[#00F2C2] flex items-center justify-center mb-6 shrink-0 shadow-sm shadow-emerald-950/20">
+                    <div className="w-10 h-10 rounded-xs bg-[#032B28] text-[#00F2C2] flex items-center justify-center mb-5 shrink-0 shadow-sm shadow-emerald-950/20">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-950 tracking-tight mb-2.5">
+                    <h3 className="text-lg font-bold text-slate-950 tracking-tight mb-2">
                       {channel.title}
                     </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-4">
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
                       {channel.desc}
                     </p>
                   </div>
@@ -425,17 +651,17 @@ export default function ContactPage() {
       </section>
 
       {/* ── 4. WHAT TO EXPECT: NUMBERED ACCORDION (01, 02, 03) ── */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-20 border-t border-gray-100">
+      <section className="max-w-7xl mx-auto px-6 lg:px-12 py-16 border-t border-gray-100">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
           {/* Left Column: Heading & Subtitle */}
           <div className="lg:col-span-5 space-y-4">
             <ScrollReveal>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-slate-950 leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-tight text-slate-950 leading-tight">
                 What Happens After You Inquire?
               </h2>
-              <p className="text-slate-500 text-sm sm:text-base leading-relaxed mt-3">
-                We follow a structured 3-stage milestone procedure to take your site from concept audit to live grid power.
+              <p className="text-slate-500 text-sm leading-relaxed mt-3">
+                We follow a structured 3-stage milestone procedure to take your site from concept
+                audit to live grid power.
               </p>
 
               <div className="pt-4">
@@ -445,7 +671,8 @@ export default function ContactPage() {
                     <span>Transparent Pricing</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    No hidden contractor markups. Every single transformer, panel, and cable is transparently specified.
+                    No hidden contractor markups. Every single transformer, panel, and cable is
+                    transparently specified.
                   </p>
                 </div>
               </div>
@@ -468,14 +695,18 @@ export default function ContactPage() {
                   >
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
-                        <span className={`text-xs font-mono font-bold px-2.5 py-1 rounded-xs ${
-                          isActive ? "bg-[#00F2C2] text-[#032B28]" : "bg-black/5 text-slate-800"
-                        }`}>
+                        <span
+                          className={`text-xs font-mono font-bold px-2.5 py-1 rounded-xs ${
+                            isActive ? "bg-[#00F2C2] text-[#032B28]" : "bg-black/5 text-slate-800"
+                          }`}
+                        >
                           {step.n}
                         </span>
-                        <h4 className={`text-base sm:text-lg font-bold ${
-                          isActive ? "text-white" : "text-slate-950"
-                        }`}>
+                        <h4
+                          className={`text-base sm:text-lg font-bold ${
+                            isActive ? "text-white" : "text-slate-950"
+                          }`}
+                        >
                           {step.title}
                         </h4>
                       </div>
@@ -498,23 +729,23 @@ export default function ContactPage() {
               );
             })}
           </div>
-
         </div>
       </section>
 
       {/* ── 5. BOTTOM DARK CTA BANNER ── */}
       <section className="max-w-7xl mx-auto px-6 lg:px-12 pb-16 lg:pb-24">
         <ScrollReveal>
-          <div className="rounded-xs bg-[#032B28] border border-[#0F352E] text-white p-8 sm:p-14 lg:p-16 relative overflow-hidden shadow-2xl">
+          <div className="rounded-xs bg-[#032B28] border border-[#0F352E] text-white p-8 sm:p-14 relative overflow-hidden shadow-2xl">
             <div className="relative z-10 max-w-2xl space-y-5">
               <span className="text-xs font-bold uppercase tracking-wider text-[#00F2C2]">
                 Instant Connect
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
                 Need Urgent Technical Assistance?
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Our direct customer engineering line is active Monday through Saturday. You can also chat directly with our project leads via WhatsApp.
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Our direct customer engineering line is active Monday through Saturday. You can also
+                chat directly with our project leads via WhatsApp.
               </p>
               <div className="pt-3">
                 <a
@@ -529,7 +760,6 @@ export default function ContactPage() {
           </div>
         </ScrollReveal>
       </section>
-
     </div>
   );
 }

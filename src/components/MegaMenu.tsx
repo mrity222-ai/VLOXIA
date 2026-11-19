@@ -499,17 +499,32 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
     >
       {/* ── 1. TOP HEADER BAR (MATCHES SCREENSHOT EXACTLY) ── */}
       <header className="shrink-0 w-full border-b border-[#05322B] px-6 lg:px-12 h-18 sm:h-20 flex items-center justify-between">
-        {/* Left: VLOXIA Logo */}
-        <Link href="/" onClick={onClose} className="flex items-center gap-2 group">
-          <Image
-            src="/vloxia-logo.png"
-            alt="VLOXIA Systems LLP"
-            width={180}
-            height={48}
-            className="h-9 sm:h-11 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
-            priority
-          />
-        </Link>
+        {/* Left: VLOXIA & TATA POWER Logos */}
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Link href="/" onClick={onClose} className="flex items-center gap-2 group">
+            <Image
+              src="/vloxia-logo.png"
+              alt="VLOXIA Systems LLP"
+              width={170}
+              height={45}
+              className="h-8 sm:h-10 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+              priority
+            />
+          </Link>
+
+          <span className="h-6 sm:h-7 w-[1px] bg-[#054D40]" />
+
+          <div className="relative h-8 sm:h-9 w-auto flex items-center">
+            <Image
+              src="/logos/tata-power-white.png"
+              alt="Tata Power"
+              width={60}
+              height={36}
+              className="h-6 sm:h-8 w-auto object-contain"
+              priority
+            />
+          </div>
+        </div>
 
         {/* Right: Search | Accessibility | Close (X) */}
         <div className="flex items-center gap-4 sm:gap-7">

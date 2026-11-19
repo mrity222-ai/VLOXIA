@@ -14,6 +14,8 @@ import GreenAlliesSection from "@/components/home/GreenAlliesSection";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import WatchDiscoverSection from "@/components/home/WatchDiscoverSection";
 import ChargingSolutionsGrid from "@/components/home/ChargingSolutionsGrid";
+import AppDownloadSection from "@/components/home/AppDownloadSection";
+import RelatedBlogsSection from "@/components/home/RelatedBlogsSection";
 import FaqAndBlogSection from "@/components/home/FaqAndBlogSection";
 
 // 3 Exact Hero Slides (Slide 1 and Slide 2 match uploaded screenshots 100%)
@@ -292,15 +294,21 @@ export default function HomePage() {
       <ChargingSolutionsGrid />
 
       {/* ─────────────────────────────────────────────────────────────
-          SECTION 14: CURIOSITY RIBBON + FAQS + RELATED BLOGS (IMAGE 14)
+          SECTION 13: "CONNECT WITH OUR EXPERTS & APP DOWNLOAD" (IMAGE 13)
+          Includes QR Code Smartphone Mockup & Curiosity Ribbon
           ───────────────────────────────────────────────────────────── */}
-      <CyanRibbonBanner
-        title="Spark your CURIOSITY - Visit the EV Curious zone"
-        buttonText="CLICK HERE"
-        buttonHref="/solutions/ev-charging"
-        variant="bright-teal"
-      />
+      <AppDownloadSection />
+
+      {/* ─────────────────────────────────────────────────────────────
+          SECTION 14: FREQUENTLY ASKED QUESTIONS (FAQS)
+          ───────────────────────────────────────────────────────────── */}
       <FaqAndBlogSection />
+
+      {/* ─────────────────────────────────────────────────────────────
+          SECTION 15 (LAST POSITION): "RELATED BLOGS" 5-CARD SHOWCASE
+          Shifted to the absolute last position directly above the Footer
+          ───────────────────────────────────────────────────────────── */}
+      <RelatedBlogsSection />
 
     </div>
   );

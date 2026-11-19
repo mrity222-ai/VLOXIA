@@ -5,11 +5,15 @@ import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Shield } from "lucide-react";
 
 const QUICK_LINKS = [
-  { label: "EV Curious zone", href: "/solutions/ev-charging" },
-  { label: "Enquire Now", href: "/contact" },
-  { label: "Order EZ CHARGE card now", href: "/shop" },
-  { label: "Find EZ CHARGE point near you", href: "/solutions/ev-charging" },
-  { label: "Channel partner locator", href: "/partners" },
+  { label: "EV Curious zone", href: "/solutions/ev-charging", isExternal: false },
+  { label: "Enquire Now", href: "/contact", isExternal: false },
+  { label: "Order EZ CHARGE card now", href: "/shop", isExternal: false },
+  {
+    label: "Find EZ CHARGE point near you",
+    href: "https://ezcharge.tatapower.com/evselfcare/#/home",
+    isExternal: true,
+  },
+  { label: "Channel partner locator", href: "/partners", isExternal: false },
 ];
 
 const BADGES = [
@@ -92,13 +96,25 @@ export default function QuickLinksBadgeSection() {
                   <span>{QUICK_LINKS[1].label}</span>
                   <ArrowRight className="w-4 h-4 text-[#00F2C2] transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link
-                  href={QUICK_LINKS[3].href}
-                  className="flex items-center justify-between text-slate-200 hover:text-[#00F2C2] text-sm font-medium py-1.5 transition-colors group"
-                >
-                  <span>{QUICK_LINKS[3].label}</span>
-                  <ArrowRight className="w-4 h-4 text-[#00F2C2] transition-transform group-hover:translate-x-1" />
-                </Link>
+                {QUICK_LINKS[3].isExternal ? (
+                  <a
+                    href={QUICK_LINKS[3].href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between text-slate-200 hover:text-[#00F2C2] text-sm font-medium py-1.5 transition-colors group"
+                  >
+                    <span>{QUICK_LINKS[3].label}</span>
+                    <ArrowRight className="w-4 h-4 text-[#00F2C2] transition-transform group-hover:translate-x-1" />
+                  </a>
+                ) : (
+                  <Link
+                    href={QUICK_LINKS[3].href}
+                    className="flex items-center justify-between text-slate-200 hover:text-[#00F2C2] text-sm font-medium py-1.5 transition-colors group"
+                  >
+                    <span>{QUICK_LINKS[3].label}</span>
+                    <ArrowRight className="w-4 h-4 text-[#00F2C2] transition-transform group-hover:translate-x-1" />
+                  </Link>
+                )}
               </div>
             </div>
           </div>

@@ -107,13 +107,15 @@ export default function IndiaNetworkMapSection() {
 
             {/* EZ CHARGE POINTS NEAR ME → */}
             <div>
-              <Link
-                href="/solutions/ev-charging"
+              <a
+                href="https://ezcharge.tatapower.com/evselfcare/#/home"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00F2C2] hover:underline group"
               >
                 <span>EZ CHARGE POINTS NEAR ME</span>
                 <span className="transition-transform group-hover:translate-x-1">→</span>
-              </Link>
+              </a>
             </div>
 
             {/* Bottom-left 4 Diamond Indicators (◆ ◆ ◆ ◆) */}

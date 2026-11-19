@@ -19,9 +19,19 @@ export async function POST(req: Request) {
   try {
     const data = await req.json();
 
-    if (!data.fullName || !data.phone) {
+    const fullName = (data.fullName || data.name || "").trim();
+    const phone = (data.phone || data.contactNumber || (data.email ? "Not Provided (Email Only)" : "")).trim();
+
+    if (!fullName) {
       return NextResponse.json(
-        { error: "Name and Phone number are required" },
+        { error: "Name is required" },
+        { status: 400 }
+      );
+    }
+
+    if (!phone && !data.email) {
+      return NextResponse.json(
+        { error: "At least one contact method (Phone or Email) is required" },
         { status: 400 }
       );
     }
@@ -29,9 +39,9 @@ export async function POST(req: Request) {
     const newInquiry = await prisma.inquiry.create({
       data: {
         type: data.type || "GENERAL",
-        fullName: data.fullName,
-        phone: data.phone,
-        email: data.email || null,
+        fullName: fullName,
+        phone: phone || "Not Provided",
+        email: data.email ? data.email.trim() : null,
         solution: data.solution || null,
         customerType: data.customerType || null,
         city: data.city || null,

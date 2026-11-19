@@ -13,28 +13,28 @@ interface FeatureCard {
 
 const WHY_CHOOSE_CARDS: FeatureCard[] = [
   {
-    id: "trust",
-    title: "Trust of VLOXIA",
-    desc: "With deep engineering heritage in clean energy systems, VLOXIA stands as a pioneer in high-reliability EV charging infrastructure, using automotive-grade components for unmatched 99.8% field uptime.",
-    image: "/hero/slide-2.jpg",
+    id: "all-weather",
+    title: "All-weather",
+    desc: "Built with high-grade, corrosion-resistant materials, our EV chargers endure rain, snow, dust, and extreme temperatures. Charge confidently, no matter the weather.",
+    image: "/why-choose/all-weather.jpg",
   },
   {
-    id: "tap",
+    id: "hyperconnected",
+    title: "Hyperconnected",
+    desc: "We stitch together the best EV charging India network, spanning over 620+ cities. From cozy home charging and handy public stops to adding massive bus fleets, our Tata Power EV charging network caters to all EV owners.",
+    image: "/why-choose/hyperconnected.jpg",
+  },
+  {
+    id: "trust-of-tata",
+    title: "Trust of Tata",
+    desc: "With over a century of trusted innovation, Tata Power stands as a pioneer in the EV charging industry in India, using top-quality materials for unmatched reliability. Drive forward with a legacy of excellence and commitment.",
+    image: "/why-choose/trust-of-tata.jpg",
+  },
+  {
+    id: "tap-and-charge",
     title: "Tap and Charge",
-    desc: "Our EZ CHARGE RFID card is your key to effortless EV charging. Just tap your card, set your preferences once, and the rest is handled. Contactless RFID technology puts charging convenience right at your fingertips.",
-    image: "/hero/slide-1.jpg",
-  },
-  {
-    id: "weather",
-    title: "All-weather Performance",
-    desc: "Built with IP65/IK10 rated corrosion-resistant industrial enclosures, our EV chargers endure monsoon rains, dust storms, and extreme temperatures from -25°C to 55°C without throttling.",
-    image: "/hero/slide-3.png",
-  },
-  {
-    id: "ocpp",
-    title: "OCPP 2.0.1 Open Protocols",
-    desc: "Seamless cloud integration with any central management system (CSMS), automated dynamic load balancing, and instant remote firmware diagnosis.",
-    image: "/ev.jpg",
+    desc: "Our EZ CHARGE India card is your key to effortless EV charging. Just tap your card, set your preferences once, and the rest is handled. RFID technology makes it that easy, putting charging convenience right at your fingertips.",
+    image: "/why-choose/tap-and-charge.jpg",
   },
 ];
 
@@ -51,7 +51,7 @@ export default function WhyChooseSection() {
     );
   };
 
-  // 3 cards displayed simultaneously on desktop
+  // 3 cards displayed simultaneously on desktop, shifting on navigation
   const visibleCards = [
     WHY_CHOOSE_CARDS[startIndex],
     WHY_CHOOSE_CARDS[(startIndex + 1) % WHY_CHOOSE_CARDS.length],
@@ -59,74 +59,71 @@ export default function WhyChooseSection() {
   ];
 
   return (
-    <section className="bg-white text-slate-900 py-16 sm:py-24 border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        
-        {/* Header Row with Heading, Paragraph, and Slider Arrows */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 mb-12">
+    <section className="bg-[#E4F7FE] text-slate-900 py-14 sm:py-20 lg:py-24 border-b border-sky-100/60 select-none">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Header Row with Heading, Subtitle, and Top-Right Carousel Arrow Buttons */}
+        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-3xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-950 mb-4">
-              Why choose <span className="text-blue-600">VLOXIA EZ CHARGE?</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-slate-950 mb-4 leading-tight">
+              Why choose Tata Power EZ CHARGE?
             </h2>
-            <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-              VLOXIA EZ Charge is one of the premier clean energy &amp; EV infrastructure networks in India,
-              offering ultra-fast and reliable DC fast chargers across the country. Our widespread network
-              makes it easy to find a spot, authenticate via RFID or mobile app, and power up your vehicle with zero hassle.
+            <p className="text-slate-600 text-xs sm:text-sm lg:text-base leading-relaxed font-normal">
+              Tata Power EZ Charge is one of the best EV charging stations in India, offering fast
+              and reliable EV car charging stations across the country. Our widespread network of EV
+              stations makes it easy to find a spot and power up your vehicle. Trusted for quality
+              and convenience, Tata Power EV charging solutions are helping drivers switch to
+              greener rides with confidence.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-end lg:self-auto shrink-0">
+          {/* Top-Right Outlined Arrow Navigation Controls */}
+          <div className="flex items-center gap-2 self-end lg:self-start shrink-0">
             <button
               type="button"
               onClick={handlePrev}
-              className="w-10 h-10 border border-gray-200 flex items-center justify-center hover:bg-slate-50 text-slate-700 transition-colors"
-              aria-label="Previous slide"
+              className="w-8 h-8 sm:w-9 sm:h-9 border border-slate-400/80 bg-transparent flex items-center justify-center hover:border-slate-800 hover:text-slate-950 text-slate-600 transition-colors cursor-pointer rounded-none active:scale-95"
+              aria-label="Previous card"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
             <button
               type="button"
               onClick={handleNext}
-              className="w-10 h-10 border border-gray-200 flex items-center justify-center hover:bg-slate-50 text-slate-700 transition-colors"
-              aria-label="Next slide"
+              className="w-8 h-8 sm:w-9 sm:h-9 border border-slate-400/80 bg-transparent flex items-center justify-center hover:border-slate-800 hover:text-slate-950 text-slate-600 transition-colors cursor-pointer rounded-none active:scale-95"
+              aria-label="Next card"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>
 
-        {/* 3 Photo Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {/* 3 Seamless Frameless Photo Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
           {visibleCards.map((card) => (
-            <div
-              key={card.id}
-              className="border border-gray-100 bg-white rounded-xs overflow-hidden shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col group"
-            >
+            <div key={card.id} className="flex flex-col group cursor-default">
               {/* Photo */}
-              <div className="relative h-56 w-full overflow-hidden bg-slate-100">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-200/60 rounded-none shadow-xs">
                 <Image
                   src={card.image}
                   alt={card.title}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
 
-              {/* Text Body */}
-              <div className="p-6 flex flex-col justify-between flex-1">
-                <div>
-                  <h3 className="text-xl font-bold text-slate-950 mb-2.5">
-                    {card.title}
-                  </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                    {card.desc}
-                  </p>
-                </div>
+              {/* Title & Description sitting directly on the seamless ice-blue background */}
+              <div className="pt-4 flex flex-col justify-between flex-1">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 tracking-tight">
+                  {card.title}
+                </h3>
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                  {card.desc}
+                </p>
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

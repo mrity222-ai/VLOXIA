@@ -163,12 +163,11 @@ export default function FloatingAssistant() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: leadName.trim(),
+          fullName: leadName.trim(),
           email: leadEmail.trim(),
-          phone: "",
-          subject: "AI Assistant Live Chat Contact Request",
+          phone: "Captured via AI Assistant",
+          type: "GENERAL",
           message: "Visitor submitted contact info via AI Assistant popup.",
-          category: "GENERAL",
         }),
       });
 

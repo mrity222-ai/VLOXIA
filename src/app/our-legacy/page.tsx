@@ -39,7 +39,7 @@ export default function OurLegacyPage() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
 
@@ -59,10 +59,34 @@ export default function OurLegacyPage() {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "QUOTE",
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          companyName: formData.company || undefined,
+          solution: formData.enquiryType,
+          city: formData.city
+            ? `${formData.city}${formData.state ? `, ${formData.state}` : ""}`
+            : undefined,
+          message: formData.message || "Consultation request from Legacy page",
+          customerType: "Commercial / Institutional",
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to submit enquiry");
+
       setSubmitted(true);
-    }, 1200);
+    } catch (err: any) {
+      setErrorMsg(err.message || "An error occurred while submitting. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

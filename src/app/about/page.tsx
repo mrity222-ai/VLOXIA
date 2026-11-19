@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PartnerMarquee from "../../components/PartnerMarquee";
+import SectorAudienceCarousel from "@/components/home/SectorAudienceCarousel";
 import ScrollReveal from "../../components/animations/ScrollReveal";
 import RotatingHeadline from "../../components/animations/RotatingHeadline";
 import {
@@ -177,13 +178,16 @@ export default function AboutPage() {
       <PartnerMarquee
         eyebrow={
           <>
-            <span className="text-slate-900">Trusted Tier-1 Technology Partners &amp;</span>{" "}
-            <span className="text-[#005952] font-bold">Supply Chain</span>
+            <span className="text-slate-900">Technology Partner:</span>{" "}
+            <span className="text-[#005952] font-bold">TATA EZ POWER &amp; Certified Tier-1 OEMs</span>
           </>
         }
       />
 
-      {/* ── 3. "WHY SHOULD YOU PARTNER?" / CORE VALUES ── */}
+      {/* ── 3. "GO ANYWHERE, CHARGE EV-ERYWHERE" SECTOR CAROUSEL (POSITION 3) ── */}
+      <SectorAudienceCarousel />
+
+      {/* ── 4. "WHY SHOULD YOU PARTNER?" / CORE VALUES (POSITION 4) ── */}
       <section className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-20 border-t border-gray-100">
         <ScrollReveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">

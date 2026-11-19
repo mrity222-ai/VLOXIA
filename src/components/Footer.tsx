@@ -9,9 +9,9 @@ const FOOTER_SECTIONS = [
     title: "WHO WE ARE",
     links: [
       { label: "About Us", href: "/about" },
-      { label: "Our Legacy", href: "/our-legacy" },
-      { label: "Our Story", href: "/our-story" },
-      { label: "Our Vision", href: "/our-vision" },
+      { label: "TATA Legacy", href: "/our-legacy" },
+      { label: "TATA Story", href: "/our-story" },
+      { label: "TATA Vision", href: "/our-vision" },
       { label: "Our Approach", href: "/approach" },
     ],
   },
@@ -30,6 +30,7 @@ const FOOTER_SECTIONS = [
       { label: "Industries Served", href: "/industries" },
       { label: "Hardware Marketplace", href: "/shop" },
       { label: "Channel Partners", href: "/partners" },
+      { label: "Blogs & Stories", href: "/blogs" },
     ],
   },
   {
@@ -51,15 +52,27 @@ export default function Footer() {
           
           {/* Left Column: Brand Emblem & Tagline */}
           <div className="lg:col-span-3 flex flex-col items-start pr-4">
-            <Link href="/" className="inline-block mb-4 group">
-              <Image
-                src="/vloxia-logo.png"
-                alt="VLOXIA Systems LLP"
-                width={190}
-                height={50}
-                className="h-10 sm:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
-              />
-            </Link>
+            <div className="flex items-center gap-3 sm:gap-4 mb-4">
+              <Link href="/" className="inline-block group">
+                <Image
+                  src="/vloxia-logo.png"
+                  alt="VLOXIA Systems LLP"
+                  width={160}
+                  height={44}
+                  className="h-8 sm:h-10 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+                />
+              </Link>
+              <span className="h-6 sm:h-7 w-[1px] bg-slate-700/80" />
+              <div className="relative h-7 sm:h-9 w-auto flex items-center">
+                <Image
+                  src="/logos/tata-power-white.png"
+                  alt="Tata Power"
+                  width={55}
+                  height={35}
+                  className="h-6 sm:h-8 w-auto object-contain"
+                />
+              </div>
+            </div>
 
             <p className="text-slate-400 text-xs sm:text-sm font-medium tracking-tight leading-relaxed max-w-xs mb-6">
               VLOXIA Systems LLP delivers technology-led clean energy &amp; EV infrastructure across India.

@@ -77,20 +77,33 @@ export default function Header() {
       <header className="sticky top-0 z-50 bg-[#04101A] text-white border-b border-slate-800/80 font-sans select-none">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
           
-          {/* Left: VLOXIA Monochrome White Logo */}
-          <div className="shrink-0">
+          {/* Left: VLOXIA & TATA POWER Co-Branded Logos */}
+          <div className="shrink-0 flex items-center gap-3 sm:gap-4">
             <Link href="/" className="flex items-center gap-2 group">
               <div className="relative h-10 sm:h-12 w-auto flex items-center">
                 <Image
                   src="/vloxia-logo.png"
                   alt="VLOXIA Systems LLP"
-                  width={190}
-                  height={50}
-                  className="h-9 sm:h-11 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+                  width={180}
+                  height={48}
+                  className="h-8 sm:h-10 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
                   priority
                 />
               </div>
             </Link>
+
+            <span className="h-6 sm:h-7 w-[1px] bg-slate-700/80" />
+
+            <div className="relative h-8 sm:h-10 w-auto flex items-center">
+              <Image
+                src="/logos/tata-power-white.png"
+                alt="Tata Power"
+                width={65}
+                height={40}
+                className="h-7 sm:h-9 w-auto object-contain transition-transform duration-300 hover:scale-105"
+                priority
+              />
+            </div>
           </div>
 
           {/* Right: Search | Enquire Now | Accessibility | Menu */}

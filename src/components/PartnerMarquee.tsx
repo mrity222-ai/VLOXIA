@@ -13,9 +13,9 @@ interface Partner {
 const DEFAULT_PARTNERS: Partner[] = [
   {
     id: "tatapower",
-    name: "Tata Power Solaroof",
-    logo: "/partners/tatapower.png",
-    category: "Tier-1 Rooftop Solar & EV",
+    name: "Tata Power",
+    logo: "/partners/tata-power-dark.png",
+    category: "Technology Partner - TATA EZ POWER & Certified Tier-1 OEMs",
   },
   {
     id: "waaree",
