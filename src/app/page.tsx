@@ -7,6 +7,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Modular Section Components matching 15 Images in Exact Sequence
 import QuickLinksBadgeSection from "@/components/home/QuickLinksBadgeSection";
+import Marquee from "@/components/home/Marquee";
 import CyanRibbonBanner from "@/components/home/CyanRibbonBanner";
 import IndiaNetworkMapSection from "@/components/home/IndiaNetworkMapSection";
 import SectorAudienceCarousel from "@/components/home/SectorAudienceCarousel";
@@ -236,6 +237,9 @@ export default function HomePage() {
           );
         })}
       </section>
+
+      {/* ── CONTINUOUS INFINITE TICKER MARQUEE ── */}
+      <Marquee />
 
       {/* ─────────────────────────────────────────────────────────────
           SECTION 3: QUICK LINKS & BADGE OF HONOR (IMAGE 3)

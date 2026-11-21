@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from "../context/CartContext";
 import PublicShellWrapper from "../components/PublicShellWrapper";
+import SmoothScroll from "../components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "VLOXIA Systems LLP | EV Charging, Solar Energy, Lithium Storage & Power Solutions",
@@ -78,9 +79,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-sans antialiased bg-white text-slate-900 selection:bg-blue-600 selection:text-white min-h-screen">
-        <CartProvider>
-          <PublicShellWrapper>{children}</PublicShellWrapper>
-        </CartProvider>
+        <SmoothScroll>
+          <CartProvider>
+            <PublicShellWrapper>{children}</PublicShellWrapper>
+          </CartProvider>
+        </SmoothScroll>
       </body>
     </html>
   );

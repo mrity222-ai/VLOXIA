@@ -204,3 +204,24 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* 11. LENIS BUTTER-SMOOTH SCROLLING ESSENTIALS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}

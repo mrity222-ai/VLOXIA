@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
   Send,
@@ -248,44 +249,53 @@ export default function FloatingAssistant() {
 
   return (
     <>
-      {/* ── 1. FLOATING ACTION DOCK (BOTTOM-RIGHT WITH 3D HIGHLIGHTED BUTTONS) ── */}
+      {/* ── 1. FLOATING ACTION DOCK (BOTTOM-RIGHT WITH 3D HIGHLIGHTED BUTTONS & LEVITATION) ── */}
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-7 z-50 flex flex-col items-end gap-3 select-none">
         
-        {/* Floating WhatsApp Button with 3D Highlight Depth */}
+        {/* Floating WhatsApp Button with 3D Highlight Depth & Levitation */}
         {config.enableWhatsApp && (
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Chat with VLOXIA on WhatsApp"
-            className="group relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#2be673] via-[#25D366] to-[#128c46] border-t-2 border-white/60 border-x border-emerald-400/40 border-b-2 border-[#095228] shadow-[0_6px_16px_rgba(0,0,0,0.35),0_2px_4px_rgba(37,211,102,0.4),inset_0_1px_1px_rgba(255,255,255,0.7)] text-white hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center"
+          <motion.div
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
           >
-            {/* Tooltip Pill */}
-            <span className="pointer-events-none absolute right-16 bg-slate-900/90 text-white text-xs font-semibold px-3 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md hidden sm:inline-block">
-              Chat on WhatsApp
-            </span>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Chat with VLOXIA on WhatsApp"
+              className="group relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#2be673] via-[#25D366] to-[#128c46] border-t-2 border-white/60 border-x border-emerald-400/40 border-b-2 border-[#095228] shadow-[0_6px_16px_rgba(0,0,0,0.35),0_2px_4px_rgba(37,211,102,0.4),inset_0_1px_1px_rgba(255,255,255,0.7)] text-white hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center"
+            >
+              {/* Tooltip Pill */}
+              <span className="pointer-events-none absolute right-16 bg-slate-900/90 text-white text-xs font-semibold px-3 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md hidden sm:inline-block">
+                Chat on WhatsApp
+              </span>
 
-            {/* WhatsApp SVG Icon with drop shadow */}
-            <svg className="w-6 h-6 fill-current drop-shadow-sm" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.053-.949.006-.499-.074-1.221-.365-2.051-1.077-.991-.851-1.637-2.008-1.745-2.155-.108-.147-.569-.757-.569-1.442 0-.686.357-1.025.484-1.165.127-.14.278-.175.371-.175.093 0 .185.001.266.005.085.004.198-.032.309.234.115.275.394.96.429 1.03.035.07.058.152.012.245-.046.094-.069.153-.139.234-.07.082-.147.182-.21.245-.07.07-.143.147-.061.288.081.14.36 1.027 1.353 1.905.772.684 1.423.896 1.624.996.202.1.32.083.438-.052.119-.136.509-.592.645-.795.136-.203.272-.169.458-.101.186.068 1.18.557 1.383.659.203.101.339.152.389.237.051.085.051.492-.093.897z" />
-            </svg>
+              {/* WhatsApp SVG Icon with drop shadow */}
+              <svg className="w-6 h-6 fill-current drop-shadow-sm" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.053-.949.006-.499-.074-1.221-.365-2.051-1.077-.991-.851-1.637-2.008-1.745-2.155-.108-.147-.569-.757-.569-1.442 0-.686.357-1.025.484-1.165.127-.14.278-.175.371-.175.093 0 .185.001.266.005.085.004.198-.032.309.234.115.275.394.96.429 1.03.035.07.058.152.012.245-.046.094-.069.153-.139.234-.07.082-.147.182-.21.245-.07.07-.143.147-.061.288.081.14.36 1.027 1.353 1.905.772.684 1.423.896 1.624.996.202.1.32.083.438-.052.119-.136.509-.592.645-.795.136-.203.272-.169.458-.101.186.068 1.18.557 1.383.659.203.101.339.152.389.237.051.085.051.492-.093.897z" />
+              </svg>
 
-            {/* Pulsing indicator */}
-            <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white" />
-            </span>
-          </a>
+              {/* Pulsing indicator */}
+              <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white" />
+              </span>
+            </a>
+          </motion.div>
         )}
 
-        {/* Floating AI Bot Assistant Button with 3D Highlight Depth */}
+        {/* Floating AI Bot Assistant Button with 3D Highlight Depth & Levitation */}
         {config.enableAiBot && (
-          <button
-            type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            title="VLOXIA AI Assistant"
-            className="group relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#3385ff] via-[#0066FF] to-[#0047cc] border-t-2 border-white/60 border-x border-blue-400/40 border-b-2 border-[#002f8a] shadow-[0_6px_16px_rgba(0,0,0,0.35),0_2px_4px_rgba(0,102,255,0.4),inset_0_1px_1px_rgba(255,255,255,0.7)] text-white hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer"
+          <motion.div
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           >
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              title="VLOXIA AI Assistant"
+              className="group relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#3385ff] via-[#0066FF] to-[#0047cc] border-t-2 border-white/60 border-x border-blue-400/40 border-b-2 border-[#002f8a] shadow-[0_6px_16px_rgba(0,0,0,0.35),0_2px_4px_rgba(0,102,255,0.4),inset_0_1px_1px_rgba(255,255,255,0.7)] text-white hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer"
+            >
             {isOpen ? (
               <X className="w-6 h-6 text-white transition-transform duration-200" />
             ) : (
@@ -313,6 +323,7 @@ export default function FloatingAssistant() {
               </>
             )}
           </button>
+          </motion.div>
         )}
       </div>
 
