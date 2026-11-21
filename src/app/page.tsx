@@ -107,7 +107,7 @@ export default function HomePage() {
           white headings, outlined buttons with cyan arrow, 01/03 & 02/03 controls
           ───────────────────────────────────────────────────────────── */}
       <section
-        className="relative overflow-hidden min-h-[500px] sm:min-h-[560px] lg:min-h-[640px] flex items-center bg-black text-white select-none border-b border-[#082434]"
+        className="relative overflow-hidden min-h-[380px] sm:min-h-[440px] lg:min-h-[500px] flex items-center bg-black text-white select-none border-b border-[#082434]"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -137,19 +137,19 @@ export default function HomePage() {
               </div>
 
               {/* Slide Content Container */}
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full h-full flex flex-col justify-between py-10 sm:py-16 relative z-10">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full h-full flex flex-col justify-between py-6 sm:py-8 lg:py-10 relative z-10">
                 
                 {/* Left Column Content */}
-                <div className="max-w-2xl flex flex-col justify-center my-auto pt-4 sm:pt-10">
-                  <span className="text-[11px] sm:text-xs font-semibold tracking-wider text-slate-300 uppercase mb-3 sm:mb-4 block">
+                <div className="max-w-2xl flex flex-col justify-center my-auto pt-2 sm:pt-4">
+                  <span className="text-[11px] sm:text-xs font-semibold tracking-wider text-slate-300 uppercase mb-2 sm:mb-2.5 block">
                     {slide.breadcrumb}
                   </span>
 
-                  <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.14] mb-4 sm:mb-5">
+                  <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold tracking-tight text-white leading-[1.14] mb-2.5 sm:mb-3">
                     {slide.title}
                   </h1>
 
-                  <p className="text-slate-200 text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8 max-w-xl">
+                  <p className="text-slate-200 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-5 max-w-xl">
                     {slide.subtitle}
                   </p>
 
@@ -167,7 +167,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Bottom Row Controls matching Image 1 & 2 */}
-                <div className="flex items-center justify-between pt-4 sm:pt-6">
+                <div className="flex items-center justify-between pt-2 sm:pt-3">
                   <div className="flex items-center gap-2.5 sm:gap-5">
                     {/* 01 / 03 Counter */}
                     <span className="text-[11px] sm:text-sm font-mono tracking-widest text-slate-300">

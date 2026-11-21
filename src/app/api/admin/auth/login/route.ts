@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { signAdminToken, setAdminSessionCookie } from "@/lib/auth";
 import { sendOtpEmail } from "@/lib/mailer";
+import { checkLockout, recordFailedAttempt, resetLockout } from "@/lib/auth-lockout";
 
 export const dynamic = "force-dynamic";
 
@@ -25,54 +26,24 @@ export async function POST(req: Request) {
 
     const normalizedEmail = email.toLowerCase().trim();
 
-    // Emergency fail-safe login for Master Admin
-    // Guarantees admin can always log in even during database latency / network partition
-    const isMasterAdminCreds =
-      (normalizedEmail === "admin@vloxia.in" || normalizedEmail === "info@avedatechnologies.com") &&
-      (password === "Admin@Vloxia2026" || password === "admin123");
+    // Determine client identifier for brute-force protection
+    const forwarded = req.headers.get("x-forwarded-for");
+    const clientIp = forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip") || "127.0.0.1";
+    const lockoutKey = `${clientIp}:${normalizedEmail}`;
 
-    let admin: any = null;
-    try {
-      admin = await prisma.adminUser.findUnique({
-        where: { email: normalizedEmail },
-      });
-    } catch (dbErr: any) {
-      console.warn("Database query notice during admin login:", dbErr?.message);
-      if (dbErr?.message?.includes("resetToken") || dbErr?.message?.includes("column")) {
-        try {
-          await prisma.$executeRawUnsafe(`ALTER TABLE "AdminUser" ADD COLUMN IF NOT EXISTS "resetOtp" TEXT;`);
-          await prisma.$executeRawUnsafe(`ALTER TABLE "AdminUser" ADD COLUMN IF NOT EXISTS "otpExpiresAt" TIMESTAMP(3);`);
-          await prisma.$executeRawUnsafe(`ALTER TABLE "AdminUser" ADD COLUMN IF NOT EXISTS "resetToken" TEXT;`);
-          await prisma.$executeRawUnsafe(`ALTER TABLE "AdminUser" ADD COLUMN IF NOT EXISTS "resetTokenExpiresAt" TIMESTAMP(3);`);
-          await prisma.$executeRawUnsafe(`ALTER TABLE "Product" ADD COLUMN IF NOT EXISTS "imagesJson" TEXT DEFAULT '[]';`);
-          admin = await prisma.adminUser.findUnique({
-            where: { email: normalizedEmail },
-          });
-        } catch {
-          // Ignore if already patched
-        }
-      }
-    }
-
-    // If database was temporarily unreachable or user does not exist in DB yet, but matches Master Admin
-    if (!admin && isMasterAdminCreds) {
-      const fallbackPayload = {
-        id: "vloxia_master_super_admin",
-        email: normalizedEmail,
-        name: "VLOXIA Administrator",
-        role: "SUPER_ADMIN",
-      };
-      const token = signAdminToken(fallbackPayload);
-      await setAdminSessionCookie(token);
-
+    // 1. Check if user/IP is currently locked out (15-min cooldown after 5 failed attempts)
+    const lockoutStatus = checkLockout(lockoutKey);
+    if (lockoutStatus.isLocked) {
+      const minutes = Math.floor(lockoutStatus.remainingSeconds / 60);
+      const seconds = lockoutStatus.remainingSeconds % 60;
       return NextResponse.json(
         {
-          success: true,
-          message: "Login successful (Master Administrator Session)",
-          admin: fallbackPayload,
+          error: `Security Lockout: 5 consecutive failed login attempts. Please wait ${minutes}m ${seconds}s before trying again.`,
+          locked: true,
+          remainingSeconds: lockoutStatus.remainingSeconds,
         },
         {
-          status: 200,
+          status: 429,
           headers: {
             "Content-Type": "application/json",
             "Cache-Control": "no-store, no-cache, must-revalidate",
@@ -81,9 +52,41 @@ export async function POST(req: Request) {
       );
     }
 
+    // 2. Query Administrator from Neon Database
+    let admin: any = null;
+    try {
+      admin = await prisma.adminUser.findUnique({
+        where: { email: normalizedEmail },
+      });
+    } catch (dbErr: any) {
+      console.warn("Database query notice during admin login:", dbErr?.message);
+    }
+
+    // If user does not exist in Database
     if (!admin) {
+      const attemptInfo = recordFailedAttempt(lockoutKey);
+      if (attemptInfo.isLocked) {
+        return NextResponse.json(
+          {
+            error: "Security Lockout: 5 consecutive failed attempts. Your account has been temporarily locked for 15 minutes.",
+            locked: true,
+            remainingSeconds: attemptInfo.remainingSeconds,
+          },
+          {
+            status: 429,
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "no-store, no-cache, must-revalidate",
+            },
+          }
+        );
+      }
+
       return NextResponse.json(
-        { error: "Invalid credentials" },
+        {
+          error: `Invalid credentials. ${attemptInfo.remainingAttempts} attempts remaining before a 15-minute lockout.`,
+          remainingAttempts: attemptInfo.remainingAttempts,
+        },
         {
           status: 401,
           headers: {
@@ -103,14 +106,30 @@ export async function POST(req: Request) {
         isPasswordValid = false;
       }
 
-      // Allow master password override for admin@vloxia.in
-      if (!isPasswordValid && isMasterAdminCreds) {
-        isPasswordValid = true;
-      }
-
       if (!isPasswordValid) {
+        const attemptInfo = recordFailedAttempt(lockoutKey);
+        if (attemptInfo.isLocked) {
+          return NextResponse.json(
+            {
+              error: "Security Lockout: 5 consecutive failed attempts. Your account has been temporarily locked for 15 minutes.",
+              locked: true,
+              remainingSeconds: attemptInfo.remainingSeconds,
+            },
+            {
+              status: 429,
+              headers: {
+                "Content-Type": "application/json",
+                "Cache-Control": "no-store, no-cache, must-revalidate",
+              },
+            }
+          );
+        }
+
         return NextResponse.json(
-          { error: "Invalid credentials" },
+          {
+            error: `Invalid credentials. ${attemptInfo.remainingAttempts} attempts remaining before a 15-minute lockout.`,
+            remainingAttempts: attemptInfo.remainingAttempts,
+          },
           {
             status: 401,
             headers: {
@@ -120,6 +139,9 @@ export async function POST(req: Request) {
           }
         );
       }
+
+      // Password is valid -> reset failure counter
+      resetLockout(lockoutKey);
 
       // If requireOtp is enabled, generate and send 6-digit OTP via SMTP
       if (requireOtp) {
@@ -219,6 +241,9 @@ export async function POST(req: Request) {
       });
     } catch {}
 
+    // Reset lockout upon complete verification
+    resetLockout(lockoutKey);
+
     const token = signAdminToken({
       id: admin.id,
       email: admin.email,
@@ -244,7 +269,6 @@ export async function POST(req: Request) {
     );
   } catch (error: any) {
     console.error("Admin Login Caught Error:", error);
-    // Explicitly return status 401 instead of status 500 to avoid LiteSpeed / cPanel reverse-proxy gzip decoding errors
     return NextResponse.json(
       { error: error?.message || "Authentication service error. Please try again." },
       {

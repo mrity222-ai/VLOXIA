@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
@@ -12,11 +12,12 @@ import {
   CheckCircle2,
   ArrowLeft,
   Send,
+  Clock,
 } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@vloxia.in");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
   const [requireOtp, setRequireOtp] = useState(false);
@@ -26,6 +27,28 @@ export default function AdminLoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
+  const [lockoutSeconds, setLockoutSeconds] = useState<number>(0);
+
+  // Active countdown timer for 15-minute lockout
+  useEffect(() => {
+    if (lockoutSeconds <= 0) return;
+    const timer = setInterval(() => {
+      setLockoutSeconds((prev) => {
+        if (prev <= 1) {
+          setErrorMsg("");
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [lockoutSeconds]);
+
+  const formatLockoutTime = (secs: number) => {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  };
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,8 +71,14 @@ export default function AdminLoginPage() {
       const data = await res.json();
 
       if (!res.ok) {
+        if (data.locked && data.remainingSeconds) {
+          setLockoutSeconds(data.remainingSeconds);
+        }
         throw new Error(data.error || "Authentication failed");
       }
+
+      // Successful login resets lockout
+      setLockoutSeconds(0);
 
       if (data.step === "OTP_REQUIRED") {
         setStep("OTP");
@@ -128,7 +157,25 @@ export default function AdminLoginPage() {
 
         {/* Card */}
         <div className="bg-[#131D33] border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl space-y-5">
-          {errorMsg && (
+          {lockoutSeconds > 0 && (
+            <div className="p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs sm:text-sm flex items-start gap-3 animate-pulse">
+              <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <p className="font-bold text-amber-300">Security Lockout Active (5 Failed Attempts)</p>
+                <p className="text-amber-200/90 text-xs leading-relaxed">
+                  Too many consecutive incorrect password attempts. Login is temporarily disabled.
+                </p>
+                <div className="pt-1.5 flex items-center gap-2">
+                  <span className="text-xs text-slate-300">Cooldown remaining:</span>
+                  <span className="font-mono font-bold text-sm text-amber-300 bg-amber-500/25 px-2.5 py-0.5 rounded-md border border-amber-500/40">
+                    {formatLockoutTime(lockoutSeconds)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {errorMsg && lockoutSeconds <= 0 && (
             <div className="p-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
@@ -214,8 +261,9 @@ export default function AdminLoginPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
+                        disabled={isLoading || lockoutSeconds > 0}
                         placeholder="admin@vloxia.in"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-white text-xs sm:text-sm placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-white text-xs sm:text-sm placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -244,8 +292,9 @@ export default function AdminLoginPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
+                        disabled={isLoading || lockoutSeconds > 0}
                         placeholder="••••••••••••"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-white text-xs sm:text-sm placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-white text-xs sm:text-sm placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -256,7 +305,8 @@ export default function AdminLoginPage() {
                         type="checkbox"
                         checked={requireOtp}
                         onChange={(e) => setRequireOtp(e.target.checked)}
-                        className="rounded bg-slate-900 border-slate-700 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                        disabled={isLoading || lockoutSeconds > 0}
+                        className="rounded bg-slate-900 border-slate-700 text-blue-600 focus:ring-blue-500 w-4 h-4 disabled:opacity-50"
                       />
                       <span>Enable SMTP 2-Factor OTP Verification</span>
                     </label>
@@ -275,8 +325,9 @@ export default function AdminLoginPage() {
                       value={otp}
                       onChange={(e) => setOtp(e.target.value)}
                       required
+                      disabled={isLoading || lockoutSeconds > 0}
                       placeholder="123456"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-white text-xs sm:text-sm placeholder:text-slate-500 tracking-widest text-center font-mono focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0B1120] border border-slate-700 text-white text-xs sm:text-sm placeholder:text-slate-500 tracking-widest text-center font-mono focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
                     />
                   </div>
                   <p className="text-[11px] text-slate-400">
@@ -294,8 +345,8 @@ export default function AdminLoginPage() {
 
               <button
                 type="submit"
-                disabled={isLoading}
-                className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 mt-4 active:scale-95 disabled:opacity-50"
+                disabled={isLoading || lockoutSeconds > 0}
+                className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 mt-4 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <span>Authenticating with Portal...</span>
