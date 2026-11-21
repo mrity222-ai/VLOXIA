@@ -15,7 +15,6 @@ import GreenAlliesSection from "@/components/home/GreenAlliesSection";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import WatchDiscoverSection from "@/components/home/WatchDiscoverSection";
 import ChargingSolutionsGrid from "@/components/home/ChargingSolutionsGrid";
-import Calculator from "@/components/home/Calculator";
 import AppDownloadSection from "@/components/home/AppDownloadSection";
 import RelatedBlogsSection from "@/components/home/RelatedBlogsSection";
 import FaqAndBlogSection from "@/components/home/FaqAndBlogSection";
@@ -297,12 +296,6 @@ export default function HomePage() {
           SECTION 12: "FIND THE BEST EV CHARGING SOLUTION" (IMAGE 12)
           ───────────────────────────────────────────────────────────── */}
       <ChargingSolutionsGrid />
-
-      {/* ─────────────────────────────────────────────────────────────
-          SECTION 12B: SOLAR SAVINGS & SUBSIDY CALCULATOR (EMBEDDED)
-          Interactive estimation with PM Surya Ghar Subsidy
-          ───────────────────────────────────────────────────────────── */}
-      <Calculator />
 
       {/* ─────────────────────────────────────────────────────────────
           SECTION 13: "CONNECT WITH OUR EXPERTS & APP DOWNLOAD" (IMAGE 13)

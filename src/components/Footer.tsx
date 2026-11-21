@@ -45,6 +45,7 @@ const FOOTER_SECTIONS = [
     title: "SUPPORT & ACCESS",
     links: [
       { label: "Contact & Enquiries", href: "/contact" },
+      { label: "Download Brochure", href: "/TP Charger Catalogue by VLOXIA.pdf" },
       { label: "Admin Portal", href: "/admin/login" },
     ],
   },
@@ -99,16 +100,32 @@ export default function Footer() {
                   {col.title}
                 </h4>
                 <ul className="space-y-2 sm:space-y-2.5 text-[11px] sm:text-xs text-slate-300">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="hover:text-[#00F2C2] transition-colors leading-relaxed block"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
+                  {col.links.map((link) => {
+                    const isPdf = link.href.endsWith(".pdf");
+                    return (
+                      <li key={link.label}>
+                        {isPdf ? (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            download="TP Charger Catalogue by VLOXIA.pdf"
+                            className="hover:text-[#00F2C2] transition-colors leading-relaxed flex items-center gap-1.5"
+                          >
+                            <span>{link.label}</span>
+                            <span className="text-[9px] bg-[#00F2C2]/20 border border-[#00F2C2]/40 text-[#00F2C2] px-1 py-0.2 rounded-xs font-bold">PDF</span>
+                          </a>
+                        ) : (
+                          <Link
+                            href={link.href}
+                            className="hover:text-[#00F2C2] transition-colors leading-relaxed block"
+                          >
+                            {link.label}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

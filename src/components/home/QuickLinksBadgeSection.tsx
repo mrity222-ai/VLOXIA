@@ -14,6 +14,12 @@ const QUICK_LINKS = [
     isExternal: true,
   },
   { label: "Channel partner locator", href: "/partners", isExternal: false },
+  {
+    label: "Download Charger Catalogue",
+    href: "/TP Charger Catalogue by VLOXIA.pdf",
+    isExternal: true,
+    isDownload: true,
+  },
 ];
 
 const BADGES = [
@@ -115,6 +121,19 @@ export default function QuickLinksBadgeSection() {
                     <ArrowRight className="w-4 h-4 text-[#00F2C2] transition-transform group-hover:translate-x-1" />
                   </Link>
                 )}
+                <a
+                  href={QUICK_LINKS[5].href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download="TP Charger Catalogue by VLOXIA.pdf"
+                  className="flex items-center justify-between text-[#00F2C2] hover:underline text-sm font-semibold py-1.5 transition-colors group"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <span>{QUICK_LINKS[5].label}</span>
+                    <span className="text-[10px] bg-[#00F2C2]/20 border border-[#00F2C2]/50 text-[#00F2C2] px-1.5 py-0.5 rounded-xs font-bold">PDF</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#00F2C2] transition-transform group-hover:translate-x-1" />
+                </a>
               </div>
             </div>
           </div>
