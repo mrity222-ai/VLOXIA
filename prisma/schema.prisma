@@ -157,5 +157,10 @@ model SystemSetting {
   enableAiBotWidget     Boolean?  @default(true)
   whatsappGreeting      String?   @default("Hi VLOXIA Team, I would like to inquire about clean energy solutions.")
   aiBotWelcomeMsg       String?   @default("Hello! I am VLOXIA's AI Energy Assistant. How can I assist you with Solar, EV Charging, or Batteries today?")
+  shopAddToCartText     String?   @default("Add to Cart")
+  shopBuyNowText        String?   @default("Buy Now (Instant Checkout)")
+  shopTrustBadge1       String?   @default("Free Doorstep Delivery")
+  shopTrustBadge2       String?   @default("Dispatches in 24-48 Hours")
+  shopTrustBadge3       String?   @default("100% Authentic VLOXIA Certified")
   updatedAt             DateTime  @updatedAt
 }

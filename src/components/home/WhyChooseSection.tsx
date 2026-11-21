@@ -59,12 +59,12 @@ export default function WhyChooseSection() {
   ];
 
   return (
-    <section className="bg-[#E4F7FE] text-slate-900 py-14 sm:py-20 lg:py-24 border-b border-sky-100/60 select-none">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section className="bg-[#E4F7FE] text-slate-900 py-10 sm:py-20 lg:py-24 border-b border-sky-100/60 select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header Row with Heading, Subtitle, and Top-Right Carousel Arrow Buttons */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 mb-8 sm:mb-12">
           <div className="max-w-3xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-slate-950 mb-4 leading-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-slate-950 mb-3 sm:mb-4 leading-tight">
               Why choose Tata Power EZ CHARGE?
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm lg:text-base leading-relaxed font-normal">

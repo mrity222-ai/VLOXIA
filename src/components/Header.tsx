@@ -18,17 +18,20 @@ import MegaMenu from "./MegaMenu";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Our Legacy", href: "/our-legacy" },
-  { label: "Our Story", href: "/our-story" },
-  { label: "Our Vision", href: "/our-vision" },
-  { label: "About Us", href: "/about" },
+  { label: "TATA Legacy", href: "/our-legacy" },
+  { label: "TATA Story", href: "/our-story" },
+  { label: "TATA Vision", href: "/our-vision" },
+  { label: "About TATA EZ Power", href: "/about" },
   { label: "EV Charging Infrastructure", href: "/solutions/ev-charging" },
   { label: "Solar Energy & Captive Parks", href: "/solutions/solar-energy" },
   { label: "Battery Energy Storage (BESS)", href: "/solutions/energy-storage" },
   { label: "Hybrid Inverters & Power", href: "/solutions/power-solutions" },
+  { label: "Solar Savings Calculator", href: "/solar-savings-calculator" },
+  { label: "Solar ROI Calculator", href: "/solar-roi-calculator" },
+  { label: "Carbon Footprint Calculator", href: "/carbon-footprint-calculator" },
   { label: "Industries & Depots", href: "/industries" },
   { label: "Channel Partners", href: "/partners" },
-  { label: "Our Approach", href: "/approach" },
+  { label: "TATA Approach", href: "/approach" },
   { label: "Hardware Marketplace", href: "/shop" },
   { label: "Contact & Support", href: "/contact" },
 ];
@@ -75,39 +78,39 @@ export default function Header() {
     <>
       {/* ── 1. ULTRA-CLEAN DARK NAVBAR (MATCHES IMAGE 1 EXACTLY) ── */}
       <header className="sticky top-0 z-50 bg-[#04101A] text-white border-b border-slate-800/80 font-sans select-none">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-18 sm:h-22 md:h-24 flex items-center justify-between">
           
           {/* Left: VLOXIA & TATA POWER Co-Branded Logos */}
-          <div className="shrink-0 flex items-center gap-3 sm:gap-4">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="relative h-10 sm:h-12 w-auto flex items-center">
+          <div className="shrink-0 flex items-center gap-2.5 sm:gap-4 md:gap-5">
+            <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group">
+              <div className="relative h-9 sm:h-12 md:h-14 w-auto flex items-center">
                 <Image
                   src="/vloxia-logo.png"
                   alt="VLOXIA Systems LLP"
-                  width={180}
-                  height={48}
-                  className="h-8 sm:h-10 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+                  width={240}
+                  height={64}
+                  className="h-8 sm:h-11 md:h-13 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
                   priority
                 />
               </div>
             </Link>
 
-            <span className="h-6 sm:h-7 w-[1px] bg-slate-700/80" />
+            <span className="h-6 sm:h-8 md:h-10 w-[1.5px] bg-slate-700/80" />
 
-            <div className="relative h-8 sm:h-10 w-auto flex items-center">
+            <div className="relative h-8 sm:h-11 md:h-13 w-auto flex items-center">
               <Image
                 src="/logos/tata-power-white.png"
                 alt="Tata Power"
-                width={65}
-                height={40}
-                className="h-7 sm:h-9 w-auto object-contain transition-transform duration-300 hover:scale-105"
+                width={85}
+                height={52}
+                className="h-7 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-300 hover:scale-105"
                 priority
               />
             </div>
           </div>
 
           {/* Right: Search | Enquire Now | Accessibility | Menu */}
-          <div className="flex items-center gap-3 sm:gap-6 text-sm">
+          <div className="flex items-center gap-1.5 sm:gap-3 md:gap-6 text-sm">
             
             {/* Search Trigger */}
             <button
@@ -116,22 +119,22 @@ export default function Header() {
               className="p-1.5 text-slate-300 hover:text-white transition-colors cursor-pointer"
               aria-label="Search website"
             >
-              <Search className="w-5 h-5 stroke-[1.75]" />
+              <Search className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
             </button>
 
             {/* Divider */}
-            <span className="h-5 w-[1px] bg-slate-700/60" />
+            <span className="hidden sm:block h-5 w-[1px] bg-slate-700/60" />
 
             {/* Enquire Now Link */}
             <Link
               href="/contact"
-              className="font-medium text-slate-200 hover:text-[#00F2C2] transition-colors whitespace-nowrap text-xs sm:text-sm"
+              className="hidden min-[400px]:inline-block font-medium text-slate-200 hover:text-[#00F2C2] transition-colors whitespace-nowrap text-xs sm:text-sm"
             >
               Enquire Now
             </Link>
 
             {/* Divider */}
-            <span className="h-5 w-[1px] bg-slate-700/60" />
+            <span className="hidden sm:block h-5 w-[1px] bg-slate-700/60" />
 
             {/* Accessibility Trigger */}
             <button
@@ -141,11 +144,11 @@ export default function Header() {
               aria-label="Toggle accessibility mode"
               title="Toggle High Contrast"
             >
-              <Accessibility className="w-5 h-5 stroke-[1.75]" />
+              <Accessibility className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
             </button>
 
             {/* Divider */}
-            <span className="h-5 w-[1px] bg-slate-700/60" />
+            <span className="hidden sm:block h-5 w-[1px] bg-slate-700/60" />
 
             {/* Cart Trigger */}
             <button
@@ -154,7 +157,7 @@ export default function Header() {
               className="p-1.5 text-slate-300 hover:text-[#00F2C2] relative transition-colors cursor-pointer"
               aria-label="Open Cart"
             >
-              <ShoppingCart className="w-5 h-5 stroke-[1.75]" />
+              <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
               {totalItems > 0 && (
                 <span className="absolute -top-1 -right-1 bg-[#00F2C2] text-slate-950 text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center">
                   {totalItems}
@@ -163,7 +166,7 @@ export default function Header() {
             </button>
 
             {/* Divider */}
-            <span className="h-5 w-[1px] bg-slate-700/60" />
+            <span className="hidden sm:block h-5 w-[1px] bg-slate-700/60" />
 
             {/* Hamburger Menu Trigger (3 Bars) */}
             <button
@@ -172,7 +175,7 @@ export default function Header() {
               className="p-1.5 text-slate-200 hover:text-[#00F2C2] transition-colors cursor-pointer"
               aria-label="Open Navigation Menu"
             >
-              <Menu className="w-6 h-6 stroke-[2]" />
+              <Menu className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2]" />
             </button>
 
           </div>
@@ -224,6 +227,30 @@ export default function Header() {
 
             <div className="mt-4 flex flex-wrap gap-2 text-xs">
               <span className="text-slate-400">Popular:</span>
+              <Link
+                href="/solar-savings-calculator"
+                onClick={() => setSearchOpen(false)}
+                className="text-[#00F2C2] hover:underline"
+              >
+                Solar Calculator
+              </Link>
+              <span className="text-slate-600">•</span>
+              <Link
+                href="/solar-roi-calculator"
+                onClick={() => setSearchOpen(false)}
+                className="text-[#00F2C2] hover:underline"
+              >
+                Solar ROI
+              </Link>
+              <span className="text-slate-600">•</span>
+              <Link
+                href="/carbon-footprint-calculator"
+                onClick={() => setSearchOpen(false)}
+                className="text-[#00F2C2] hover:underline"
+              >
+                Carbon Footprint
+              </Link>
+              <span className="text-slate-600">•</span>
               <Link
                 href="/solutions/ev-charging"
                 onClick={() => setSearchOpen(false)}

@@ -3,7 +3,9 @@ import ServicePageTemplate, { ServicePageData } from "../../../components/Servic
 export const metadata = {
   title: "Energy Storage & Lithium BESS Services | VLOXIA Systems LLP",
   description:
-    "LiFePO4 lithium battery energy storage systems, modular inverters, and commercial peak-shaving BESS by VLOXIA Systems LLP.",
+    "Modular LiFePO4 lithium battery energy storage systems (BESS), industrial peak-shaving, and zero-maintenance power backup for commercial facilities across Delhi, Ghaziabad, Noida, Faridabad, Sonipat, Panipat, Karnal, Kurukshetra, Ambala, Yamuna Nagar, Chandigarh, Jaipur, Ajmer, Meerut, Baghpat, Saharanpur, Haridwar, Dehradun, Jalandhar, Ludhiana, Expressways, and Highways.",
+  keywords:
+    "Lithium Battery Storage Delhi, BESS Ghaziabad Noida Faridabad, Energy Storage Sonipat Panipat Karnal, LiFePO4 Battery Kurukshetra Ambala Yamuna Nagar, BESS Chandigarh, Lithium Energy Storage Jaipur Ajmer, Battery Storage Meerut Baghpat Saharanpur Haridwar Dehradun, Industrial BESS Jalandhar Ludhiana, Highway EV BESS Expressways",
 };
 
 const energyStorageData: ServicePageData = {
@@ -44,7 +46,7 @@ const energyStorageData: ServicePageData = {
     "Explore our modular residential battery packs, integrated inverter-battery consoles, and utility-scale containerized BESS solutions.",
   products: [
     {
-      title: "VLOXIA All-in-One Integrated Hybrid Lithium System",
+      title: "All-in-One Integrated Hybrid Lithium System",
       desc: "Sleek wall-mounted unit combining pure sine wave inverter and modular 5.12 kWh LiFePO4 battery pack with seamless instant grid switchover.",
       image: "/ev-wallbox-clean.png",
       tag: "Residential & Small Commercial",

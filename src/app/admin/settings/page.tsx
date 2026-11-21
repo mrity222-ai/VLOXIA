@@ -25,10 +25,22 @@ import {
   Bot,
   MessageSquare,
   Sparkles,
+  ShoppingBag,
+  Truck,
+  Clock,
 } from "lucide-react";
 
 export default function AdminSettingsPage() {
-  const [activeTab, setActiveTab] = useState<"profile" | "smtp" | "razorpay" | "social">("profile");
+  const [activeTab, setActiveTab] = useState<"profile" | "smtp" | "razorpay" | "social" | "shop">("profile");
+
+  // Shop Product Page CTAs & Trust Badges State
+  const [shopSettings, setShopSettings] = useState({
+    shopAddToCartText: "Add to Cart",
+    shopBuyNowText: "Buy Now (Instant Checkout)",
+    shopTrustBadge1: "Free Doorstep Delivery",
+    shopTrustBadge2: "Dispatches in 24-48 Hours",
+    shopTrustBadge3: "100% Authentic VLOXIA Certified",
+  });
 
   // Admin Profile State
   const [adminProfile, setAdminProfile] = useState({
@@ -160,6 +172,16 @@ export default function AdminSettingsPage() {
               s.aiBotWelcomeMsg ||
               "Hello! I am VLOXIA's AI Energy Assistant. How can I assist you with Solar, EV Charging, or Batteries today?",
           });
+
+          if (s.shopAddToCartText || s.shopBuyNowText) {
+            setShopSettings({
+              shopAddToCartText: s.shopAddToCartText || "Add to Cart",
+              shopBuyNowText: s.shopBuyNowText || "Buy Now (Instant Checkout)",
+              shopTrustBadge1: s.shopTrustBadge1 || "Free Doorstep Delivery",
+              shopTrustBadge2: s.shopTrustBadge2 || "Dispatches in 24-48 Hours",
+              shopTrustBadge3: s.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
+            });
+          }
         }
       })
       .catch((err) => {
@@ -387,6 +409,38 @@ export default function AdminSettingsPage() {
     }
   };
 
+  // 8. Save Shop Product Page CTAs & Trust Badges
+  const handleSaveShopSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSaving(true);
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(shopSettings),
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save shop settings");
+
+      showToast("success", "Shop CTA buttons and trust guarantee badges updated and live!");
+    } catch (err: any) {
+      showToast("error", err.message);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleResetShopDefaults = () => {
+    setShopSettings({
+      shopAddToCartText: "Add to Cart",
+      shopBuyNowText: "Buy Now (Instant Checkout)",
+      shopTrustBadge1: "Free Doorstep Delivery",
+      shopTrustBadge2: "Dispatches in 24-48 Hours",
+      shopTrustBadge3: "100% Authentic VLOXIA Certified",
+    });
+  };
+
   const isRazorpayLive = razorpaySettings.razorpayKeyId.startsWith("rzp_live");
 
   return (
@@ -434,6 +488,7 @@ export default function AdminSettingsPage() {
       <div className="flex items-center gap-2 border-b border-gray-200 overflow-x-auto pb-px">
         {[
           { id: "profile", label: "Admin Profile & Password", icon: User },
+          { id: "shop", label: "Shop CTAs & Trust Badges", icon: ShoppingBag },
           { id: "smtp", label: "SMTP Mail Server", icon: Mail },
           { id: "razorpay", label: "Razorpay Gateway", icon: CreditCard },
           { id: "social", label: "Social & Floating Widgets", icon: Share2 },
@@ -1335,6 +1390,212 @@ export default function AdminSettingsPage() {
                 <span>
                   {isSaving ? "Saving Settings..." : "Save Settings & Widgets"}
                 </span>
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* ── TAB 5: SHOP CTAs & TRUST GUARANTEE BADGES ── */}
+      {activeTab === "shop" && (
+        <div className="bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-8 space-y-8 shadow-xs animate-in fade-in duration-200">
+          <div>
+            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <ShoppingBag className="w-5 h-5 text-blue-600" />
+              <span>Shop Product CTAs & Trust Badges</span>
+            </h2>
+            <p className="text-xs text-gray-500 mt-1">
+              Customize the purchase action buttons (Add to Cart, Buy Now) and the 3 trust guarantee badges on all hardware product pages.
+            </p>
+          </div>
+
+          {/* REAL-TIME LIVE MINI PREVIEW */}
+          <div className="space-y-3 p-5 sm:p-6 rounded-3xl bg-slate-50 border border-slate-200/80">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                <Eye className="w-3.5 h-3.5 text-blue-600" />
+                <span>Real-Time Product Page Preview</span>
+              </span>
+              <span className="text-[11px] text-slate-400">Updates live as you type below</span>
+            </div>
+
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4 max-w-2xl mx-auto">
+              {/* Dual Action Buttons Preview */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="py-3.5 px-4 rounded-2xl border-2 border-blue-600 text-blue-600 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 bg-blue-50/30">
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>{shopSettings.shopAddToCartText || "Add to Cart"}</span>
+                </div>
+
+                <div className="py-3.5 px-4 rounded-2xl bg-blue-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-500/25">
+                  <Zap className="w-4 h-4" />
+                  <span>{shopSettings.shopBuyNowText || "Buy Now (Instant Checkout)"}</span>
+                </div>
+              </div>
+
+              {/* Quick Guarantees Strip Preview */}
+              <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600">
+                <span className="flex items-center gap-1.5 font-medium">
+                  <Truck className="w-4 h-4 text-blue-600 shrink-0" />
+                  <span>{shopSettings.shopTrustBadge1 || "Free Doorstep Delivery"}</span>
+                </span>
+                <span className="flex items-center gap-1.5 font-medium">
+                  <Clock className="w-4 h-4 text-blue-600 shrink-0" />
+                  <span>{shopSettings.shopTrustBadge2 || "Dispatches in 24-48 Hours"}</span>
+                </span>
+                <span className="flex items-center gap-1.5 font-medium">
+                  <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
+                  <span>{shopSettings.shopTrustBadge3 || "100% Authentic VLOXIA Certified"}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* EDIT FORM */}
+          <form onSubmit={handleSaveShopSettings} className="space-y-6">
+            {/* 1. BUTTON TEXTS */}
+            <div className="space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 pb-2 border-b border-slate-100">
+                1. Dual Action Button Labels
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <ShoppingBag className="w-3.5 h-3.5 text-blue-600" />
+                    <span>Cart Button Label (Primary Action) *</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={shopSettings.shopAddToCartText}
+                    onChange={(e) =>
+                      setShopSettings((prev) => ({
+                        ...prev,
+                        shopAddToCartText: e.target.value,
+                      }))
+                    }
+                    placeholder="e.g. Add to Cart"
+                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <p className="text-[11px] text-slate-400">Default: Add to Cart</p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <Zap className="w-3.5 h-3.5 text-blue-600" />
+                    <span>Buy Now Button Label (Instant Checkout) *</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={shopSettings.shopBuyNowText}
+                    onChange={(e) =>
+                      setShopSettings((prev) => ({
+                        ...prev,
+                        shopBuyNowText: e.target.value,
+                      }))
+                    }
+                    placeholder="e.g. Buy Now (Instant Checkout)"
+                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <p className="text-[11px] text-slate-400">Default: Buy Now (Instant Checkout)</p>
+                </div>
+              </div>
+            </div>
+
+            {/* 2. TRUST GUARANTEE BADGES */}
+            <div className="space-y-4 pt-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 pb-2 border-b border-slate-100">
+                2. Trust &amp; Delivery Guarantee Badges
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                {/* Badge 1 */}
+                <div className="space-y-1.5">
+                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <Truck className="w-3.5 h-3.5 text-blue-600" />
+                    <span>Delivery Guarantee (Badge 1) *</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={shopSettings.shopTrustBadge1}
+                    onChange={(e) =>
+                      setShopSettings((prev) => ({
+                        ...prev,
+                        shopTrustBadge1: e.target.value,
+                      }))
+                    }
+                    placeholder="e.g. Free Doorstep Delivery"
+                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <p className="text-[11px] text-slate-400">Default: Free Doorstep Delivery</p>
+                </div>
+
+                {/* Badge 2 */}
+                <div className="space-y-1.5">
+                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-blue-600" />
+                    <span>Dispatch Speed (Badge 2) *</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={shopSettings.shopTrustBadge2}
+                    onChange={(e) =>
+                      setShopSettings((prev) => ({
+                        ...prev,
+                        shopTrustBadge2: e.target.value,
+                      }))
+                    }
+                    placeholder="e.g. Dispatches in 24-48 Hours"
+                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <p className="text-[11px] text-slate-400">Default: Dispatches in 24-48 Hours</p>
+                </div>
+
+                {/* Badge 3 */}
+                <div className="space-y-1.5">
+                  <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Certification / Warranty (Badge 3) *</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={shopSettings.shopTrustBadge3}
+                    onChange={(e) =>
+                      setShopSettings((prev) => ({
+                        ...prev,
+                        shopTrustBadge3: e.target.value,
+                      }))
+                    }
+                    placeholder="e.g. 100% Authentic VLOXIA Certified"
+                    className="w-full px-4 py-2.5 rounded-2xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <p className="text-[11px] text-slate-400">Default: 100% Authentic VLOXIA Certified</p>
+                </div>
+              </div>
+            </div>
+
+            {/* ACTION BUTTONS */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-gray-100">
+              <button
+                type="button"
+                onClick={handleResetShopDefaults}
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold text-xs transition-colors cursor-pointer"
+              >
+                Reset to Original Defaults
+              </button>
+
+              <button
+                type="submit"
+                disabled={isSaving}
+                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+              >
+                <Save className="w-4 h-4" />
+                <span>{isSaving ? "Saving..." : "Save Shop CTAs & Badges"}</span>
               </button>
             </div>
           </form>

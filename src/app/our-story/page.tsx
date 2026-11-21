@@ -180,9 +180,9 @@ export default function OurStoryPage() {
         </div>
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-24 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-20 lg:py-24 w-full">
           {/* Breadcrumb */}
-          <div className="text-xs sm:text-sm text-slate-300 font-medium mb-4 sm:mb-6 flex items-center gap-2">
+          <div className="text-xs sm:text-sm text-slate-300 font-medium mb-3 sm:mb-6 flex items-center gap-2">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -195,7 +195,7 @@ export default function OurStoryPage() {
           </div>
 
           {/* Headline */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4 leading-[1.15] max-w-3xl">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-3 sm:mb-4 leading-[1.15] max-w-3xl">
             Build your future on a legacy that
             <br className="hidden sm:inline" /> powered India
           </h1>
@@ -219,12 +219,12 @@ export default function OurStoryPage() {
       {/* ─────────────────────────────────────────────────────────────
           MAIN STORY SECTION WITH STICKY SIDEBAR (MATCHES IMAGE 1)
           ───────────────────────────────────────────────────────────── */}
-      <section className="bg-white py-12 sm:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <section className="bg-white py-10 sm:py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             
             {/* ── STICKY LEFT SIDEBAR (SECTIONS NAVIGATOR) ── */}
-            <aside className="lg:col-span-4 sticky top-24 sm:top-28 z-20 bg-white pt-2">
+            <aside className="lg:col-span-4 relative lg:sticky lg:top-28 z-20 bg-white pt-2">
               <h3 className="text-sm sm:text-base font-bold text-slate-900 mb-4 tracking-tight">
                 Sections
               </h3>

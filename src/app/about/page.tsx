@@ -124,7 +124,9 @@ export default function AboutPage() {
               Home
             </Link>
             <span className="text-slate-500">/</span>
-            <span className="text-white font-semibold">Who we are</span>
+            <span className="text-slate-400">Who we are</span>
+            <span className="text-slate-500">/</span>
+            <span className="text-white font-semibold">About TATA EZ Power</span>
           </div>
 
           {/* Headline */}

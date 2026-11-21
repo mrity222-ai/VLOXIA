@@ -20,6 +20,7 @@ import {
   Battery,
   Sun,
   ArrowRight,
+  ArrowLeft,
   Eye,
   Search,
   Check,
@@ -52,17 +53,17 @@ interface ShopCategoryItem {
 const DEFAULT_HERO_SLIDES: ShopBannerItem[] = [
   {
     id: "slide-1",
-    badge: "VLOXIA Hardware Marketplace",
+    badge: "30%",
     title: "Timeless Clean Energy,\nConscious Choices.",
     subtitle: "Sustainably designed, high-efficiency solar, EV charging, and storage solutions built to stand the test of time.",
-    ctaText: "Explore the Collections",
+    ctaText: "Shop Now",
     ctaLink: "#catalog-grid",
     imageUrl: "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1600&q=80",
     sortOrder: 1,
   },
   {
     id: "slide-2",
-    badge: "Commercial & Fleet Charging",
+    badge: "BEST",
     title: "Next-Gen EV Fast Charging,\nEngineered for High Uptime.",
     subtitle: "Commercial AC Wallboxes & DC Ultra-fast corridors with cloud CMS telemetry, RFID access, and dynamic load balancing.",
     ctaText: "Explore Fast Chargers",
@@ -72,7 +73,7 @@ const DEFAULT_HERO_SLIDES: ShopBannerItem[] = [
   },
   {
     id: "slide-3",
-    badge: "Tier-1 Lithium BESS",
+    badge: "NEW",
     title: "Automotive-Grade Lithium Storage,\nZero-Maintenance Reliability.",
     subtitle: "6,000+ cycle LiFePO4 battery packs with intelligent BMS balancing, wall-mounted form factor, and smart hybrid inverters.",
     ctaText: "Explore Energy Storage",
@@ -155,6 +156,8 @@ export default function ShopPage() {
   // Auto-scrolling Hero Carousel State
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [touchEndX, setTouchEndX] = useState<number | null>(null);
 
   const { addToCart, totalItems, setIsCartOpen } = useCart();
 
@@ -243,124 +246,216 @@ export default function ShopPage() {
 
   const displayedProducts = filteredProducts.slice(0, visibleCount);
 
+  const prevSlideIndex = currentSlide === 0 ? banners.length - 1 : currentSlide - 1;
+  const nextSlideIndex = (currentSlide + 1) % banners.length;
+  const activeSlide = banners[currentSlide] || banners[0];
+
+  const handlePrev = () => {
+    setCurrentSlide((prev) => (prev === 0 ? banners.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentSlide((prev) => (prev + 1) % banners.length);
+  };
+
+  // Mobile Touch Swipe Handlers
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
+    setTouchStartX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEndX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    setIsPaused(false);
+    if (touchStartX === null || touchEndX === null) return;
+    const distance = touchStartX - touchEndX;
+    if (distance > 45) {
+      handleNext();
+    } else if (distance < -45) {
+      handlePrev();
+    }
+    setTouchStartX(null);
+    setTouchEndX(null);
+  };
+
   return (
     <div className="min-h-screen bg-[#FBFBFE] text-slate-900 pb-24 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-14">
 
-        {/* ── 1. EDITORIAL HERO BANNER SLIDER (MATCHES IMAGE 1 REFERENCE) ── */}
+        {/* ── 1. SIDE-PEEK HERO BANNER CAROUSEL (EXACT MATCH TO REFERENCE SCREENSHOT) ── */}
         <section
-          className="relative overflow-hidden rounded-3xl text-white shadow-2xl min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] flex items-center transition-all duration-700 select-none bg-slate-950"
+          className="relative w-full overflow-hidden py-2 select-none"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
         >
-          {banners.map((slide, idx) => {
-            const isActive = idx === currentSlide;
-            const lines = slide.title.split("\n");
-            const line1 = lines[0] || slide.title;
-            const line2 = lines.slice(1).join(" ");
+          <div className="flex items-center justify-center gap-3 sm:gap-5 md:gap-6 -mx-4 sm:-mx-8 lg:-mx-12">
+            
+            {/* ── PREVIOUS SLIDE PEEK (LEFT) ── */}
+            <div
+              onClick={handlePrev}
+              className="w-[10%] sm:w-[12%] lg:w-[14%] h-[300px] min-[480px]:h-[340px] sm:h-[400px] lg:h-[440px] rounded-2xl sm:rounded-3xl lg:rounded-[28px] overflow-hidden opacity-40 hover:opacity-75 transition-all duration-500 shrink-0 relative cursor-pointer hidden min-[480px]:block scale-95 border border-slate-700/50 shadow-md group"
+              title="Previous Slide"
+            >
+              {banners[prevSlideIndex] && (
+                <>
+                  <Image
+                    src={banners[prevSlideIndex].imageUrl}
+                    alt={banners[prevSlideIndex].title}
+                    fill
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition-colors" />
+                </>
+              )}
+            </div>
 
-            return (
+            {/* ── ACTIVE CENTER SLIDE (MATCHES REFERENCE IMAGE EXACTLY) ── */}
+            {activeSlide && (
               <div
-                key={slide.id || idx}
-                className={`absolute inset-0 transition-opacity duration-1000 ${
-                  isActive
-                    ? "opacity-100 pointer-events-auto z-10"
-                    : "opacity-0 pointer-events-none z-0"
-                }`}
+                key={activeSlide.id || currentSlide}
+                className="relative w-full min-[480px]:w-[80%] sm:w-[76%] lg:w-[72%] min-h-[340px] min-[480px]:min-h-[380px] sm:min-h-[420px] lg:min-h-[460px] xl:min-h-[480px] rounded-2xl sm:rounded-3xl lg:rounded-[28px] overflow-hidden text-white shadow-2xl shrink-0 transition-all duration-500 bg-slate-950 flex flex-col justify-between border border-slate-800"
               >
                 {/* Full-bleed background image with subtle cinematic overlay */}
-                <Image
-                  src={slide.imageUrl}
-                  alt={slide.title}
-                  fill
-                  priority={idx === 0}
-                  className="object-cover object-center scale-100 transition-transform duration-7000 ease-out"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/20" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+                <div className="absolute inset-0 z-0">
+                  <Image
+                    src={activeSlide.imageUrl}
+                    alt={activeSlide.title}
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 1200px"
+                    className="object-cover object-center scale-100 transition-transform duration-7000 ease-out"
+                  />
+                  {/* Gradient Vignette: Dark on left for typography readability */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
+                </div>
 
-                {/* Editorial Typography (Image 1 Style) */}
-                <div className="relative z-10 w-full h-full p-8 md:p-14 lg:p-20 flex flex-col justify-center max-w-3xl">
-                  {slide.badge && (
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#00F2C2] mb-4 drop-shadow">
-                      <Sparkles className="w-3.5 h-3.5 text-[#00F2C2]" />
-                      {slide.badge}
-                    </span>
+                {/* ── TOP-LEFT RED CIRCULAR BADGE (DYNAMIC CMS VALUE) ── */}
+                <div className="relative z-10 p-4 min-[480px]:p-5 sm:p-7 lg:p-9 flex items-start justify-between">
+                  {activeSlide.badge && activeSlide.badge.trim() !== "" && activeSlide.badge.toLowerCase() !== "none" ? (
+                    <div className={`rounded-full bg-[#E51B24] text-white font-extrabold flex items-center justify-center text-center shadow-lg shadow-red-600/35 shrink-0 select-none ${
+                      activeSlide.badge.length <= 5
+                        ? "w-11 h-11 sm:w-13 sm:h-13 text-xs sm:text-sm"
+                        : "px-3.5 py-1.5 text-xs sm:text-xs tracking-wide uppercase"
+                    }`}>
+                      {activeSlide.badge}
+                    </div>
+                  ) : (
+                    <div />
                   )}
 
-                  {/* Headline: First line bold + second line italicized font-serif */}
-                  <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] drop-shadow-md">
-                    <span>{line1}</span>
-                    {line2 && (
-                      <span className="block font-serif italic font-normal text-slate-100 mt-1 sm:mt-2">
-                        {line2}
-                      </span>
-                    )}
+                  {/* 4-Point Sparkle Star (Top Right) */}
+                  <div className="pointer-events-none hidden sm:block opacity-90 animate-pulse">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 sm:w-10 sm:h-10 text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.6)]">
+                      <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z" />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* ── CENTER CONTENT: HEADLINE, SUBTITLE & GREEN PILL CTA ── */}
+                <div className="relative z-10 px-4 min-[480px]:px-5 sm:px-7 lg:px-9 pb-6 sm:pb-8 max-w-xl lg:max-w-2xl space-y-3 sm:space-y-4">
+                  {/* Main Headline (Fluid auto-scaling) */}
+                  <h1 className="text-xl min-[480px]:text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.14] drop-shadow-md">
+                    {activeSlide.title.replace("\n", " ")}
                   </h1>
 
-                  {slide.subtitle && (
-                    <p className="mt-4 sm:mt-6 text-sm sm:text-base text-slate-200/95 max-w-xl leading-relaxed drop-shadow">
-                      {slide.subtitle}
-                    </p>
-                  )}
+                  {/* Subtitle / Description (Clean 2-3 lines max) */}
+                  <p className="text-xs sm:text-sm md:text-base text-white/90 leading-relaxed font-normal line-clamp-3 max-w-lg drop-shadow">
+                    {activeSlide.subtitle}
+                  </p>
 
-                  {/* Pill CTA Button (Image 1 Style) */}
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                  {/* Green Pill CTA Button (Matches Reference Exact Style) */}
+                  <div className="pt-2">
                     <button
                       type="button"
                       onClick={() => {
-                        const target = slide.ctaLink.startsWith("#")
-                          ? document.querySelector(slide.ctaLink)
+                        const target = activeSlide.ctaLink.startsWith("#")
+                          ? document.querySelector(activeSlide.ctaLink)
                           : null;
                         if (target) {
                           target.scrollIntoView({ behavior: "smooth" });
-                        } else if (slide.ctaLink) {
-                          window.location.href = slide.ctaLink;
+                        } else if (activeSlide.ctaLink) {
+                          window.location.href = activeSlide.ctaLink;
                         }
                       }}
-                      className="px-8 py-3.5 rounded-full bg-white text-slate-900 hover:bg-slate-100 font-semibold text-sm shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 flex items-center gap-2"
+                      className="inline-flex items-center gap-2.5 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-[#52B747] hover:bg-[#439c39] text-white font-bold text-xs sm:text-sm shadow-lg shadow-green-900/30 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                     >
-                      <span>{slide.ctaText || "Explore the Collections"}</span>
+                      <span>{activeSlide.ctaText || "Shop Now"}</span>
+                      <ArrowRight className="w-4 h-4 text-white stroke-[2.5]" />
                     </button>
+                  </div>
+                </div>
 
+                {/* 4-Point Sparkle Star (Mid-Right Floating) */}
+                <div className="absolute right-10 sm:right-20 top-1/2 pointer-events-none hidden md:block opacity-85">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 sm:w-7 sm:h-7 text-white drop-shadow-[0_2px_8px_rgba(255,255,255,0.5)]">
+                    <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z" />
+                  </svg>
+                </div>
+
+                {/* ── BOTTOM FULL-WIDTH SCRUBBER LINE WITH MINIMAL CORNER ARROWS ── */}
+                <div className="relative z-20 px-4 min-[480px]:px-5 sm:px-7 lg:px-9 pb-4 sm:pb-5 space-y-2.5">
+                  {/* Horizontal Scrubber Line */}
+                  <div className="relative w-full h-[1px] bg-white/40 overflow-hidden">
+                    <div
+                      className="absolute top-0 bottom-0 bg-white transition-all duration-500 rounded-full"
+                      style={{
+                        left: `${(currentSlide / banners.length) * 100}%`,
+                        width: `${(1 / banners.length) * 100}%`,
+                      }}
+                    />
+                  </div>
+
+                  {/* Minimal Corner Navigation Arrows (← on left, → on right) */}
+                  <div className="flex items-center justify-between text-white/90">
                     <button
                       type="button"
-                      onClick={() => setIsCartOpen(true)}
-                      className="px-6 py-3.5 rounded-full border border-white/40 hover:border-white text-white hover:bg-white/10 font-medium text-sm backdrop-blur-md transition-all flex items-center gap-2 active:scale-95"
+                      onClick={handlePrev}
+                      className="p-1 hover:text-white hover:scale-110 active:scale-90 transition-all cursor-pointer flex items-center justify-center"
+                      aria-label="Previous Slide"
+                      title="Previous"
                     >
-                      <ShoppingCart className="w-4 h-4" />
-                      <span>Cart ({totalItems})</span>
+                      <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2]" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      className="p-1 hover:text-white hover:scale-110 active:scale-90 transition-all cursor-pointer flex items-center justify-center"
+                      aria-label="Next Slide"
+                      title="Next"
+                    >
+                      <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2]" />
                     </button>
                   </div>
                 </div>
               </div>
-            );
-          })}
+            )}
 
-          {/* Bottom-Right Navigation Buttons Matching Image 1 exactly: (←) (→) */}
-          <div className="absolute bottom-6 right-6 sm:bottom-10 sm:right-12 z-20 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() =>
-                setCurrentSlide((prev) =>
-                  prev === 0 ? banners.length - 1 : prev - 1
-                )
-              }
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/75 hover:bg-white text-slate-900 backdrop-blur-md flex items-center justify-center shadow-lg transition-all duration-200 active:scale-90"
-              title="Previous Slide"
-            >
-              <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setCurrentSlide((prev) => (prev + 1) % banners.length)
-              }
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/75 hover:bg-white text-slate-900 backdrop-blur-md flex items-center justify-center shadow-lg transition-all duration-200 active:scale-90"
+            {/* ── NEXT SLIDE PEEK (RIGHT) ── */}
+            <div
+              onClick={handleNext}
+              className="w-[10%] sm:w-[12%] lg:w-[14%] h-[300px] min-[480px]:h-[340px] sm:h-[400px] lg:h-[440px] rounded-2xl sm:rounded-3xl lg:rounded-[28px] overflow-hidden opacity-40 hover:opacity-75 transition-all duration-500 shrink-0 relative cursor-pointer hidden min-[480px]:block scale-95 border border-slate-700/50 shadow-md group"
               title="Next Slide"
             >
-              <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-            </button>
+              {banners[nextSlideIndex] && (
+                <>
+                  <Image
+                    src={banners[nextSlideIndex].imageUrl}
+                    alt={banners[nextSlideIndex].title}
+                    fill
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-black/60 group-hover:bg-black/40 transition-colors" />
+                </>
+              )}
+            </div>
+
           </div>
         </section>
 
@@ -495,7 +590,7 @@ export default function ShopPage() {
               </div>
 
               {/* Category Pills */}
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-1 sm:pb-0 no-scrollbar shrink-0">
                 {[
                   { id: "all", label: "All Items" },
                   { id: "ev-charging", label: "EV Chargers" },
@@ -506,7 +601,7 @@ export default function ShopPage() {
                     key={c.id}
                     type="button"
                     onClick={() => setSelectedCategory(c.id)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       selectedCategory === c.id
                         ? "bg-[#032B28] text-white shadow-xs"
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -518,11 +613,11 @@ export default function ShopPage() {
               </div>
 
               {/* Dropdowns */}
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 w-full lg:w-auto">
                 <select
                   value={priceFilter}
                   onChange={(e) => setPriceFilter(e.target.value)}
-                  className="bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#005952]"
+                  className="flex-1 sm:flex-none bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#005952]"
                 >
                   <option value="all">Price: All Ranges</option>
                   <option value="under-50k">Under ₹50,000</option>
@@ -533,7 +628,7 @@ export default function ShopPage() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#005952]"
+                  className="flex-1 sm:flex-none bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#005952]"
                 >
                   <option value="featured">Featured First</option>
                   <option value="price-low">Price: Low to High</option>
@@ -598,14 +693,6 @@ export default function ShopPage() {
                         <p className="text-xs text-gray-500 line-clamp-1">
                           {product.tagline}
                         </p>
-                        <div className="flex items-center gap-1 pt-1">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
-                          ))}
-                          <span className="text-[11px] text-gray-500 ml-1 font-semibold">
-                            {product.rating} ({product.reviewsCount} reviews)
-                          </span>
-                        </div>
                       </div>
                     </div>
 

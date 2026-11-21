@@ -72,10 +72,10 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
         </div>
 
         {/* Content Container */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full py-12 sm:py-16">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full py-10 sm:py-16">
           
           {/* Breadcrumbs */}
-          <nav className="flex items-center gap-2 text-xs text-slate-300 mb-6 flex-wrap">
+          <nav className="flex items-center gap-2 text-xs text-slate-300 mb-4 sm:mb-6 flex-wrap">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -84,23 +84,23 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
               Blogs
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-            <span className="text-slate-300 truncate max-w-[280px] sm:max-w-md">
+            <span className="text-slate-300 truncate max-w-[200px] sm:max-w-md">
               {post.title}
             </span>
           </nav>
 
           {/* Title */}
-          <h1 className="text-2xl sm:text-4xl lg:text-[46px] font-bold text-white tracking-tight leading-[1.18] max-w-3xl mb-4">
+          <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-[46px] font-bold text-white tracking-tight leading-[1.18] max-w-3xl mb-3 sm:mb-4">
             {post.title}
           </h1>
 
           {/* Subtitle */}
-          <p className="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl mb-6">
+          <p className="text-slate-200 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mb-4 sm:mb-6">
             {post.subtitle}
           </p>
 
           {/* Metadata pill */}
-          <div className="flex items-center gap-3 text-xs text-slate-300 font-semibold tracking-wider uppercase">
+          <div className="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-slate-300 font-semibold tracking-wider uppercase">
             <span className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-slate-400" />
               {post.date}
@@ -120,8 +120,8 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
           Left: Sticky Sections TOC, Share Buttons, Audio Player
           Right: Rich Article Sections, Tables, Collages, FAQs
           ───────────────────────────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 sm:py-12 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           
           {/* ── LEFT SIDEBAR (STICKY) ── */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">

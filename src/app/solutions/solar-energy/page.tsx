@@ -3,7 +3,9 @@ import ServicePageTemplate, { ServicePageData } from "../../../components/Servic
 export const metadata = {
   title: "Solar Energy EPC Solutions | VLOXIA Systems LLP",
   description:
-    "Turnkey rooftop solar, commercial ground mounts, and high-efficiency bifacial solar engineering by VLOXIA Systems LLP.",
+    "Turnkey commercial & industrial rooftop solar, captive solar parks, and high-efficiency bifacial solar EPC engineering across Delhi, Ghaziabad, Noida, Faridabad, Sonipat, Panipat, Karnal, Kurukshetra, Ambala, Yamuna Nagar, Chandigarh, Jaipur, Ajmer, Meerut, Baghpat, Saharanpur, Haridwar, Dehradun, Jalandhar, and Ludhiana.",
+  keywords:
+    "Solar EPC Delhi, Rooftop Solar Ghaziabad Noida Faridabad, Industrial Solar Sonipat Panipat Karnal, Commercial Solar Kurukshetra Ambala Yamuna Nagar, Solar Power Chandigarh, Solar Energy Jaipur Ajmer, Solar Panels Meerut Baghpat Saharanpur Haridwar Dehradun, Solar EPC Jalandhar Ludhiana",
 };
 
 const solarEnergyData: ServicePageData = {

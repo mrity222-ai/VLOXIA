@@ -3,7 +3,9 @@ import ServicePageTemplate, { ServicePageData } from "../../../components/Servic
 export const metadata = {
   title: "Power Continuity & Hybrid Inverter Services | VLOXIA Systems LLP",
   description:
-    "Pure sine wave solar hybrid inverters, sub-10ms critical UPS backup, and cross-technology energy management by VLOXIA Systems LLP.",
+    "Pure sine wave solar hybrid inverters, sub-10ms critical UPS backup, and industrial power conditioning solutions across Delhi, Ghaziabad, Noida, Faridabad, Sonipat, Panipat, Karnal, Kurukshetra, Ambala, Yamuna Nagar, Chandigarh, Jaipur, Ajmer, Meerut, Baghpat, Saharanpur, Haridwar, Dehradun, Jalandhar, Ludhiana, Expressways, and Highways.",
+  keywords:
+    "Hybrid Inverters Delhi, Solar Inverters Ghaziabad Noida Faridabad, Power Backup Sonipat Panipat Karnal, UPS Systems Kurukshetra Ambala Yamuna Nagar, Power Solutions Chandigarh, Hybrid Inverters Jaipur Ajmer, Commercial Power Meerut Baghpat Saharanpur Haridwar Dehradun, Inverters Jalandhar Ludhiana, Highway Power Expressways",
 };
 
 const powerSolutionsData: ServicePageData = {

@@ -249,7 +249,7 @@ export default function FloatingAssistant() {
   return (
     <>
       {/* ── 1. FLOATING ACTION DOCK (BOTTOM-RIGHT WITH 3D HIGHLIGHTED BUTTONS) ── */}
-      <div className="fixed bottom-6 right-5 sm:right-7 z-50 flex flex-col items-end gap-3.5 select-none">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-7 z-50 flex flex-col items-end gap-3 select-none">
         
         {/* Floating WhatsApp Button with 3D Highlight Depth */}
         {config.enableWhatsApp && (
@@ -318,7 +318,7 @@ export default function FloatingAssistant() {
 
       {/* ── 2. INTERACTIVE AI ASSISTANT CHAT MODAL (1:1 PIXEL-MATCHED TO REFERENCE) ── */}
       {config.enableAiBot && isOpen && (
-        <div className="fixed bottom-24 right-5 sm:right-7 z-50 w-[92vw] sm:w-[390px] h-[550px] max-h-[82vh] rounded-3xl bg-white shadow-2xl shadow-slate-900/15 border border-slate-200/80 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed bottom-20 right-3 sm:bottom-24 sm:right-7 z-50 w-[calc(100vw-24px)] sm:w-[390px] h-[520px] max-h-[76vh] sm:max-h-[82vh] rounded-3xl bg-white shadow-2xl shadow-slate-900/15 border border-slate-200/80 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
           
           {/* Header */}
           <div className="px-5 py-3.5 bg-white border-b border-gray-100 flex items-center justify-between shrink-0">

@@ -20,6 +20,11 @@ export interface SystemSettingsData {
   enableAiBotWidget: boolean;
   whatsappGreeting: string;
   aiBotWelcomeMsg: string;
+  shopAddToCartText?: string;
+  shopBuyNowText?: string;
+  shopTrustBadge1?: string;
+  shopTrustBadge2?: string;
+  shopTrustBadge3?: string;
 }
 
 export async function getSystemSettings(): Promise<SystemSettingsData> {
@@ -87,6 +92,16 @@ export async function getSystemSettings(): Promise<SystemSettingsData> {
     aiBotWelcomeMsg:
       dbSettings?.aiBotWelcomeMsg ||
       "Hello! I am VLOXIA's AI Energy Assistant. How can I assist you with Solar, EV Charging, or Batteries today?",
+    shopAddToCartText:
+      dbSettings?.shopAddToCartText || "Add to Cart",
+    shopBuyNowText:
+      dbSettings?.shopBuyNowText || "Buy Now (Instant Checkout)",
+    shopTrustBadge1:
+      dbSettings?.shopTrustBadge1 || "Free Doorstep Delivery",
+    shopTrustBadge2:
+      dbSettings?.shopTrustBadge2 || "Dispatches in 24-48 Hours",
+    shopTrustBadge3:
+      dbSettings?.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
   };
 }
 
@@ -142,6 +157,18 @@ export async function updateSystemSettings(
     payload.whatsappGreeting = data.whatsappGreeting.trim();
   if (data.aiBotWelcomeMsg !== undefined)
     payload.aiBotWelcomeMsg = data.aiBotWelcomeMsg.trim();
+
+  // Shop Product Page CTAs & Trust Guarantee Badges
+  if (data.shopAddToCartText !== undefined)
+    payload.shopAddToCartText = data.shopAddToCartText.trim();
+  if (data.shopBuyNowText !== undefined)
+    payload.shopBuyNowText = data.shopBuyNowText.trim();
+  if (data.shopTrustBadge1 !== undefined)
+    payload.shopTrustBadge1 = data.shopTrustBadge1.trim();
+  if (data.shopTrustBadge2 !== undefined)
+    payload.shopTrustBadge2 = data.shopTrustBadge2.trim();
+  if (data.shopTrustBadge3 !== undefined)
+    payload.shopTrustBadge3 = data.shopTrustBadge3.trim();
 
   return await prisma.systemSetting.upsert({
     where: { id: "global_config" },

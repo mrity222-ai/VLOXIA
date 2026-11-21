@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { BlogSection } from "@/data/blogsData";
+import { ChevronDown } from "lucide-react";
 
 interface BlogTableOfContentsProps {
   sections: BlogSection[];
@@ -11,6 +12,7 @@ export default function BlogTableOfContents({
   sections,
 }: BlogTableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>(sections[0]?.id || "");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,16 +48,32 @@ export default function BlogTableOfContents({
         behavior: "smooth",
       });
       setActiveId(id);
+      setMobileOpen(false);
     }
   };
 
   return (
-    <div className="space-y-3">
-      <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
-        Sections
-      </h3>
+    <div className="bg-slate-50/60 lg:bg-transparent p-3 sm:p-4 lg:p-0 rounded-xs lg:rounded-none border lg:border-0 border-gray-200 space-y-2 sm:space-y-3">
+      <button
+        type="button"
+        onClick={() => setMobileOpen(!mobileOpen)}
+        className="w-full flex items-center justify-between text-left lg:pointer-events-none cursor-pointer lg:cursor-default"
+      >
+        <h3 className="text-sm sm:text-base lg:text-lg font-bold text-slate-900 tracking-tight">
+          Sections
+        </h3>
+        <ChevronDown
+          className={`w-4 h-4 text-slate-500 lg:hidden transition-transform duration-200 ${
+            mobileOpen ? "rotate-180" : ""
+          }`}
+        />
+      </button>
 
-      <nav className="flex flex-col space-y-1.5 border-l border-gray-200 pl-3">
+      <nav
+        className={`flex-col space-y-1.5 border-l border-gray-200 pl-3 pt-2 lg:pt-0 ${
+          mobileOpen ? "flex" : "hidden lg:flex"
+        }`}
+      >
         {sections.map((section) => {
           const isActive = activeId === section.id;
           return (

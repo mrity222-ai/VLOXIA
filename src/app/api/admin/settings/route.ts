@@ -34,6 +34,11 @@ export async function GET() {
         enableAiBotWidget: settings.enableAiBotWidget,
         whatsappGreeting: settings.whatsappGreeting,
         aiBotWelcomeMsg: settings.aiBotWelcomeMsg,
+        shopAddToCartText: settings.shopAddToCartText || "Add to Cart",
+        shopBuyNowText: settings.shopBuyNowText || "Buy Now (Instant Checkout)",
+        shopTrustBadge1: settings.shopTrustBadge1 || "Free Doorstep Delivery",
+        shopTrustBadge2: settings.shopTrustBadge2 || "Dispatches in 24-48 Hours",
+        shopTrustBadge3: settings.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
       },
     });
   } catch (error: any) {
@@ -73,6 +78,11 @@ export async function POST(req: Request) {
       enableAiBotWidget: body.enableAiBotWidget,
       whatsappGreeting: body.whatsappGreeting,
       aiBotWelcomeMsg: body.aiBotWelcomeMsg,
+      shopAddToCartText: body.shopAddToCartText,
+      shopBuyNowText: body.shopBuyNowText,
+      shopTrustBadge1: body.shopTrustBadge1,
+      shopTrustBadge2: body.shopTrustBadge2,
+      shopTrustBadge3: body.shopTrustBadge3,
     });
 
     return NextResponse.json({
@@ -97,6 +107,11 @@ export async function POST(req: Request) {
         enableAiBotWidget: updated.enableAiBotWidget,
         whatsappGreeting: updated.whatsappGreeting,
         aiBotWelcomeMsg: updated.aiBotWelcomeMsg,
+        shopAddToCartText: updated.shopAddToCartText || "Add to Cart",
+        shopBuyNowText: updated.shopBuyNowText || "Buy Now (Instant Checkout)",
+        shopTrustBadge1: updated.shopTrustBadge1 || "Free Doorstep Delivery",
+        shopTrustBadge2: updated.shopTrustBadge2 || "Dispatches in 24-48 Hours",
+        shopTrustBadge3: updated.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
       },
     });
   } catch (error: any) {

@@ -29,6 +29,13 @@ export async function GET() {
             settings.aiBotWelcomeMsg ||
             "Hello! I am VLOXIA's AI Energy Assistant. How can I assist you with Solar, EV Charging, or Batteries today?",
         },
+        shopBadges: {
+          addToCartText: settings.shopAddToCartText || "Add to Cart",
+          buyNowText: settings.shopBuyNowText || "Buy Now (Instant Checkout)",
+          trustBadge1: settings.shopTrustBadge1 || "Free Doorstep Delivery",
+          trustBadge2: settings.shopTrustBadge2 || "Dispatches in 24-48 Hours",
+          trustBadge3: settings.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
+        },
       }),
       {
         status: 200,

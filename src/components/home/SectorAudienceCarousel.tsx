@@ -73,15 +73,15 @@ export default function SectorAudienceCarousel() {
         <div className="w-1.5 h-1.5 rotate-45 border border-[#00F2C2]/50 bg-[#00F2C2]/25" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header with Heading & Slider Arrow Controls */}
-        <div className="flex items-center justify-between gap-4 mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-[42px] font-bold tracking-tight text-white leading-tight">
+        <div className="flex items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-12">
+          <h2 className="text-xl sm:text-3xl lg:text-[42px] font-bold tracking-tight text-white leading-tight">
             Go anywhere, charge <span className="text-[#00F2C2]">EV-erywhere</span>
           </h2>
 
           {/* Square Outlined Cyan Controls (< >) */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={handlePrev}
@@ -106,16 +106,16 @@ export default function SectorAudienceCarousel() {
           {/* ── Active Main Card (Soft Ice-Cyan #EFFAFE) ── */}
           <div
             key={activeCard.id}
-            className="bg-[#EFFAFE] text-slate-900 w-full lg:w-[72%] p-8 sm:p-12 shadow-xl flex flex-col justify-between transition-all duration-500 rounded-none shrink-0"
+            className="bg-[#EFFAFE] text-slate-900 w-full lg:w-[72%] p-5 sm:p-8 lg:p-12 shadow-xl flex flex-col justify-between transition-all duration-500 rounded-none shrink-0"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 items-center h-full">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-center h-full">
               {/* Left Column: Title, Paragraph & Customized Solution Link */}
               <div className="sm:col-span-7 flex flex-col justify-between h-full pr-0 sm:pr-4">
                 <div>
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A2540] mb-4">
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#0A2540] mb-3 sm:mb-4">
                     {activeCard.title}
                   </h3>
-                  <p className="text-slate-600 text-xs sm:text-sm lg:text-[14px] leading-relaxed mb-8 font-normal">
+                  <p className="text-slate-600 text-xs sm:text-sm lg:text-[14px] leading-relaxed mb-6 sm:mb-8 font-normal">
                     {activeCard.desc}
                   </p>
                 </div>
@@ -131,8 +131,8 @@ export default function SectorAudienceCarousel() {
                 </div>
               </div>
 
-              {/* Right Column: Portrait Aspect Ratio Image (257x360 format) */}
-              <div className="sm:col-span-5 relative w-full aspect-[3/4] sm:min-h-[280px] lg:min-h-[320px] overflow-hidden bg-slate-200 shadow-sm">
+              {/* Right Column: Aspect Ratio Image (Compact on mobile) */}
+              <div className="sm:col-span-5 relative w-full aspect-[16/10] sm:aspect-[3/4] sm:min-h-[280px] lg:min-h-[320px] overflow-hidden bg-slate-200 shadow-sm">
                 <Image
                   src={activeCard.image}
                   alt={activeCard.title}

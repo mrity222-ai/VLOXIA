@@ -44,11 +44,11 @@ export default function FaqAndBlogSection() {
   };
 
   return (
-    <section className="bg-white text-slate-900 py-14 sm:py-16 lg:py-20">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section className="bg-white text-slate-900 py-10 sm:py-16 lg:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* ── FREQUENTLY ASKED QUESTIONS ── */}
         <div>
-          <div className="max-w-3xl mb-10 sm:mb-12">
+          <div className="max-w-3xl mb-8 sm:mb-12">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-950 mb-3">
               Frequently asked <span className="text-blue-600">questions</span>
             </h2>
@@ -58,9 +58,9 @@ export default function FaqAndBlogSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
             {/* Left Column: Action Button */}
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-3 order-2 lg:order-1 pt-2 lg:pt-0">
               <Link
                 href="/about"
                 className="inline-flex items-center gap-2 px-6 py-2.5 border border-slate-900 text-slate-950 text-xs font-bold uppercase tracking-wider hover:bg-slate-950 hover:text-white transition-colors"
@@ -71,7 +71,7 @@ export default function FaqAndBlogSection() {
             </div>
 
             {/* Right Column: Accordion List */}
-            <div className="lg:col-span-9 divide-y divide-gray-200 border-t border-b border-gray-200">
+            <div className="lg:col-span-9 order-1 lg:order-2 divide-y divide-gray-200 border-t border-b border-gray-200">
               {FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (

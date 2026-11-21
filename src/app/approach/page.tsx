@@ -131,7 +131,7 @@ export default function ApproachPage() {
             <span className="text-slate-500">/</span>
             <span className="text-slate-400">Who we are</span>
             <span className="text-slate-500">/</span>
-            <span className="text-white font-semibold">Our approach</span>
+            <span className="text-white font-semibold">TATA Approach</span>
           </div>
 
           {/* Headline */}

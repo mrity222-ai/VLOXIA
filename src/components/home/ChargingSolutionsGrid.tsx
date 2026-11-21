@@ -44,8 +44,8 @@ const CHARGER_PRODUCTS: ChargerProduct[] = [
 
 export default function ChargingSolutionsGrid() {
   return (
-    <section className="bg-white text-slate-900 py-14 sm:py-16 lg:py-20">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section className="bg-white text-slate-900 py-10 sm:py-16 lg:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header matching exact layout and typography */}
         <div className="max-w-4xl mb-10 sm:mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 mb-3">

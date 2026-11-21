@@ -57,15 +57,15 @@ export default function IndiaNetworkMapSection() {
       {/* ── GIANT FAINT CIRCULAR ARC BACKGROUND (MATCHES SCREENSHOT) ── */}
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] sm:w-[750px] sm:h-[750px] lg:w-[880px] lg:h-[880px] rounded-full border border-slate-700/30 pointer-events-none translate-x-1/4" />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           
           {/* ── LEFT COLUMN: HEADLINE, COPY, STANDALONE IMAGE, ZONE DETAILS, DIAMOND DOTS ── */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             
             {/* Pure White Bold Headline (Exact as Screenshot) */}
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white leading-tight mb-4">
-              Drive freely with EV <br />
+            <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white leading-tight mb-4">
+              Drive freely with EV <br className="hidden sm:inline" />
               charging stations in India
             </h2>
 

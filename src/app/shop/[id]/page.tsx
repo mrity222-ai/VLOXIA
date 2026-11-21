@@ -43,7 +43,33 @@ export default function ProductDetailPage() {
   );
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [activeTab, setActiveTab] = useState<"overview" | "specs" | "reviews">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "specs">("overview");
+
+  // Shop Product Page CTAs & Trust Badges (Dynamic from Settings)
+  const [shopBadges, setShopBadges] = useState({
+    addToCartText: "Add to Cart",
+    buyNowText: "Buy Now (Instant Checkout)",
+    trustBadge1: "Free Doorstep Delivery",
+    trustBadge2: "Dispatches in 24-48 Hours",
+    trustBadge3: "100% Authentic VLOXIA Certified",
+  });
+
+  useEffect(() => {
+    fetch("/api/settings/public")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.shopBadges) {
+          setShopBadges({
+            addToCartText: data.shopBadges.addToCartText || "Add to Cart",
+            buyNowText: data.shopBadges.buyNowText || "Buy Now (Instant Checkout)",
+            trustBadge1: data.shopBadges.trustBadge1 || "Free Doorstep Delivery",
+            trustBadge2: data.shopBadges.trustBadge2 || "Dispatches in 24-48 Hours",
+            trustBadge3: data.shopBadges.trustBadge3 || "100% Authentic VLOXIA Certified",
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Buy Now Direct Checkout Modal State
   const [isBuyNowOpen, setIsBuyNowOpen] = useState(false);
@@ -365,22 +391,6 @@ export default function ProductDetailPage() {
                 </p>
               </div>
 
-              {/* Star Rating & Reviews Count */}
-              <div className="flex items-center gap-3 pb-2 border-b border-gray-100">
-                <div className="flex items-center gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <span className="text-sm font-bold text-slate-950">
-                  {product.rating} / 5.0
-                </span>
-                <span className="text-xs text-gray-400">•</span>
-                <span className="text-xs font-semibold text-blue-600 hover:underline cursor-pointer">
-                  {product.reviewsCount} verified customer reviews
-                </span>
-              </div>
-
               {/* Price Box */}
               <div className="bg-[#F2F4FA] rounded-3xl p-6 space-y-2 border border-gray-100">
                 <div className="flex items-baseline gap-4">
@@ -456,51 +466,50 @@ export default function ProductDetailPage() {
                       addToCart(product, quantity);
                       setIsCartOpen(true);
                     }}
-                    className="py-4 px-6 rounded-2xl border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm"
+                    className="py-4 px-6 rounded-2xl border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm cursor-pointer"
                   >
                     <ShoppingCart className="w-4 h-4" />
-                    <span>Add to Cart</span>
+                    <span>{shopBadges.addToCartText || "Add to Cart"}</span>
                   </button>
 
                   {/* OPTION 2: BUY NOW (Direct Checkout) */}
                   <button
                     type="button"
                     onClick={() => setIsBuyNowOpen(true)}
-                    className="py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold tracking-tight text-sm flex items-center justify-center gap-2 shadow-xl shadow-blue-500/25 transition-all active:scale-95"
+                    className="py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold tracking-tight text-sm flex items-center justify-center gap-2 shadow-xl shadow-blue-500/25 transition-all active:scale-95 cursor-pointer"
                   >
                     <Zap className="w-4 h-4" />
-                    <span>Buy Now (Instant Checkout)</span>
+                    <span>{shopBadges.buyNowText || "Buy Now (Instant Checkout)"}</span>
                   </button>
                 </div>
               </div>
 
               {/* Quick Guarantees */}
               <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-gray-500">
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-1.5 font-medium">
                   <Truck className="w-4 h-4 text-blue-600" />
-                  Free Doorstep Delivery
+                  <span>{shopBadges.trustBadge1 || "Free Doorstep Delivery"}</span>
                 </span>
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-1.5 font-medium">
                   <Clock className="w-4 h-4 text-blue-600" />
-                  Dispatches in 24-48 Hours
+                  <span>{shopBadges.trustBadge2 || "Dispatches in 24-48 Hours"}</span>
                 </span>
-                <span className="flex items-center gap-1.5">
+                <span className="flex items-center gap-1.5 font-medium">
                   <ShieldCheck className="w-4 h-4 text-amber-500" />
-                  100% Authentic VLOXIA Certified
+                  <span>{shopBadges.trustBadge3 || "100% Authentic VLOXIA Certified"}</span>
                 </span>
               </div>
             </div>
           </div>
         </ScrollReveal>
 
-        {/* ── TABS: OVERVIEW, TECHNICAL SPECS & CUSTOMER REVIEWS ── */}
+        {/* ── TABS: OVERVIEW & TECHNICAL SPECS ── */}
         <ScrollReveal delay={0.1}>
           <section className="bg-white rounded-3xl border border-gray-200/80 p-6 sm:p-10 shadow-sm space-y-6">
           <div className="flex items-center gap-3 border-b border-gray-100 pb-4 overflow-x-auto">
             {[
               { id: "overview", label: "Overview & Features" },
               { id: "specs", label: "Technical Specifications" },
-              { id: "reviews", label: `Customer Reviews (${product.reviewsCount})` },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -573,76 +582,6 @@ export default function ProductDetailPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 3: REVIEWS */}
-          {activeTab === "reviews" && (
-            <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-[#F2F4FA]">
-                <div className="flex items-center gap-4">
-                  <div className="text-4xl font-normal text-slate-950 font-mono tracking-tight">
-                    {product.rating}
-                  </div>
-                  <div>
-                    <div className="flex items-center">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                      ))}
-                    </div>
-                    <span className="text-xs text-gray-500 font-semibold">
-                      Based on {product.reviewsCount} customer reviews
-                    </span>
-                  </div>
-                </div>
-                <div className="text-xs text-blue-700 bg-blue-100 px-3 py-1.5 rounded-full font-bold self-start sm:self-auto">
-                  ✓ 100% Verified Hardware Buyers
-                </div>
-              </div>
-
-              {/* Review Testimonials */}
-              <div className="space-y-4">
-                {[
-                  {
-                    author: "Rajesh Sharma",
-                    city: "Gurugram, Haryana",
-                    rating: 5,
-                    date: "2 weeks ago",
-                    text: "Exceptional build quality! Installed at our commercial parking bay in Cyber City. Charging speeds are solid and the RFID auth works seamlessly.",
-                  },
-                  {
-                    author: "Amitabh Verma",
-                    city: "Bengaluru, Karnataka",
-                    rating: 5,
-                    date: "1 month ago",
-                    text: "Delivered within 48 hours to Whitefield. The VLOXIA engineering team called to assist with installation guidance. High yield and premium finish.",
-                  },
-                  {
-                    author: "Siddharth Nair",
-                    city: "Pune, Maharashtra",
-                    rating: 5,
-                    date: "Last month",
-                    text: "Installed the battery storage system with our rooftop solar setup. Zero transfer lag during power cuts. Highly recommended!",
-                  },
-                ].map((rev, i) => (
-                  <div key={i} className="p-4 rounded-2xl bg-white border border-gray-100 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="font-bold text-xs sm:text-sm text-gray-900">
-                        {rev.author} <span className="text-gray-400 font-normal">• {rev.city}</span>
-                      </div>
-                      <span className="text-[11px] text-gray-400">{rev.date}</span>
-                    </div>
-                    <div className="flex items-center">
-                      {[...Array(rev.rating)].map((_, s) => (
-                        <Star key={s} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      ))}
-                    </div>
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-                      &quot;{rev.text}&quot;
-                    </p>
-                  </div>
-                ))}
               </div>
             </div>
           )}

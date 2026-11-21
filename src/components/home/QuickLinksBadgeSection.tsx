@@ -123,7 +123,7 @@ export default function QuickLinksBadgeSection() {
           <div className="lg:col-span-5 lg:pl-4 flex flex-col justify-between">
             <div className="flex items-center justify-between mb-4">
               <h4 className="text-lg sm:text-xl font-medium text-white tracking-tight">
-                Badge of honor
+                Tata Badge of honor
               </h4>
               <div className="flex items-center gap-1.5">
                 <button

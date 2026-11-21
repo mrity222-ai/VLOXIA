@@ -119,21 +119,21 @@ export default function GreenAlliesSection() {
     ALLIES_TABS.find((t) => t.id === activeTab) || ALLIES_TABS[0];
 
   return (
-    <section className="bg-white text-slate-900 py-12 sm:py-16 font-sans select-none border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section className="bg-white text-slate-900 py-10 sm:py-16 font-sans select-none border-b border-gray-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         
-        {/* ── TOP SECTION: MEET OUR GREEN ALLIES ── */}
-        <div className="mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950 mb-2">
-            Meet our green <span className="text-[#0055b8]">allies</span>
+        {/* ── TOP SECTION: MEET GREEN ALLIES OF TATA ── */}
+        <div className="mb-10 sm:mb-14">
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-950 mb-2">
+            Meet Green Allies of <span className="text-[#0055b8]">TATA</span>
           </h2>
           <p className="text-slate-600 text-xs sm:text-sm mb-6">
             Powering up with big brands across industries to ensure the best EV charging experience for our customers
           </p>
 
           {/* Category Tabs with continuous border line */}
-          <div className="border-b border-gray-200/90 mb-10 overflow-x-auto no-scrollbar">
-            <div className="flex items-center gap-8 sm:gap-12 min-w-max">
+          <div className="border-b border-gray-200/90 mb-8 sm:mb-10 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-6 sm:gap-12 min-w-max">
               {ALLIES_TABS.map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -157,20 +157,22 @@ export default function GreenAlliesSection() {
             </div>
           </div>
 
-          {/* 5 Brand Logos Row separated by vertical dividers (No boxed borders) */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 items-center justify-center py-4">
-            {currentTab.partners.map((partner) => (
+          {/* 5 Brand Logos Row separated by vertical dividers */}
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-0 sm:divide-x divide-gray-200 items-center justify-center py-2 sm:py-4">
+            {currentTab.partners.map((partner, pIdx) => (
               <div
                 key={partner.name}
-                className="h-28 flex items-center justify-center p-4 px-6 group"
+                className={`h-20 sm:h-28 flex items-center justify-center p-3 sm:p-4 sm:px-6 bg-gray-50/60 sm:bg-transparent rounded-xs sm:rounded-none group ${
+                  pIdx === 4 ? "col-span-2 sm:col-span-1 max-w-[200px] mx-auto w-full sm:max-w-none" : ""
+                }`}
               >
-                <div className="relative w-full h-full max-h-16 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <div className="relative w-full h-full max-h-12 sm:max-h-16 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                   <Image
                     src={partner.image}
                     alt={partner.name}
                     width={130}
                     height={70}
-                    className="max-h-14 sm:max-h-16 w-auto object-contain"
+                    className="max-h-11 sm:max-h-16 w-auto object-contain"
                   />
                 </div>
               </div>

@@ -29,28 +29,28 @@ export default function BlogsListingPage() {
       {/* ─────────────────────────────────────────────────────────────
           HERO BANNER
           ───────────────────────────────────────────────────────────── */}
-      <section className="bg-gradient-to-b from-[#011B20] to-[#042A32] text-white py-16 sm:py-20 border-b border-[#0A3842]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#00AABB] mb-3 block">
+      <section className="bg-gradient-to-b from-[#011B20] to-[#042A32] text-white py-12 sm:py-20 border-b border-[#0A3842]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#00AABB] mb-2 sm:mb-3 block">
             Tata Power EZ CHARGE Knowledge Hub
           </span>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-3xl mx-auto leading-tight mb-4">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white max-w-3xl mx-auto leading-tight mb-3 sm:mb-4">
             Insights, Stories & Records from the EV Frontier
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          <p className="text-slate-300 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
             Explore comprehensive highway road trip records, charging technology breakdowns, franchise business models, and policy updates shaping clean mobility in India.
           </p>
 
           {/* Search bar */}
-          <div className="max-w-md mx-auto mt-8 relative">
+          <div className="max-w-md mx-auto mt-6 sm:mt-8 relative">
             <input
               type="text"
               placeholder="Search articles, guides, policies..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm px-4 py-3 pl-10 focus:outline-none focus:border-[#00AABB] rounded-none"
+              className="w-full bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-slate-400 text-xs sm:text-sm px-4 py-2.5 sm:py-3 pl-10 focus:outline-none focus:border-[#00AABB] rounded-none"
             />
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3 sm:top-3.5" />
           </div>
         </div>
       </section>
@@ -58,7 +58,7 @@ export default function BlogsListingPage() {
       {/* ─────────────────────────────────────────────────────────────
           MAIN CONTENT AREA
           ───────────────────────────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 lg:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 sm:py-12 lg:py-16">
         
         {/* Category Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 border-b border-gray-100 no-scrollbar">

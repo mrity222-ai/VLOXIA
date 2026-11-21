@@ -3,7 +3,9 @@ import ServicePageTemplate, { ServicePageData } from "../../../components/Servic
 export const metadata = {
   title: "EV Charging Infrastructure Services | VLOXIA Systems LLP",
   description:
-    "End-to-end AC and DC fast EV charging solutions, CMS cloud billing, and turnkey commercial depot infrastructure by VLOXIA Systems LLP.",
+    "Turnkey commercial AC and DC fast EV charging solutions, CMS cloud billing, and highway charging corridors across Delhi, Ghaziabad, Noida, Faridabad, Sonipat, Panipat, Karnal, Kurukshetra, Ambala, Yamuna Nagar, Chandigarh, Jaipur, Ajmer, Meerut, Baghpat, Saharanpur, Haridwar, Dehradun, Jalandhar, Ludhiana, Expressways, and Highways.",
+  keywords:
+    "EV Charging Stations Delhi, EV Charging Ghaziabad Noida Faridabad, Fast EV Chargers Sonipat Panipat Karnal, EV Hub Kurukshetra Ambala Yamuna Nagar, Chandigarh EV Fast Charging, Jaipur Ajmer EV Corridor, Meerut Baghpat Saharanpur Haridwar Dehradun EV Stations, Jalandhar Ludhiana EV Chargers, Highway EV Charging Expressways India",
 };
 
 const evChargingData: ServicePageData = {

@@ -14,6 +14,7 @@ import GreenAlliesSection from "@/components/home/GreenAlliesSection";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import WatchDiscoverSection from "@/components/home/WatchDiscoverSection";
 import ChargingSolutionsGrid from "@/components/home/ChargingSolutionsGrid";
+import Calculator from "@/components/home/Calculator";
 import AppDownloadSection from "@/components/home/AppDownloadSection";
 import RelatedBlogsSection from "@/components/home/RelatedBlogsSection";
 import FaqAndBlogSection from "@/components/home/FaqAndBlogSection";
@@ -136,26 +137,26 @@ export default function HomePage() {
               </div>
 
               {/* Slide Content Container */}
-              <div className="max-w-7xl mx-auto px-6 lg:px-12 w-full h-full flex flex-col justify-between py-12 sm:py-16 relative z-10">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full h-full flex flex-col justify-between py-10 sm:py-16 relative z-10">
                 
                 {/* Left Column Content */}
-                <div className="max-w-2xl flex flex-col justify-center my-auto pt-6 sm:pt-10">
-                  <span className="text-xs font-semibold tracking-wider text-slate-300 uppercase mb-4 block">
+                <div className="max-w-2xl flex flex-col justify-center my-auto pt-4 sm:pt-10">
+                  <span className="text-[11px] sm:text-xs font-semibold tracking-wider text-slate-300 uppercase mb-3 sm:mb-4 block">
                     {slide.breadcrumb}
                   </span>
 
-                  <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.14] mb-5">
+                  <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold tracking-tight text-white leading-[1.14] mb-4 sm:mb-5">
                     {slide.title}
                   </h1>
 
-                  <p className="text-slate-200 text-xs sm:text-sm leading-relaxed mb-8 max-w-xl">
+                  <p className="text-slate-200 text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8 max-w-xl">
                     {slide.subtitle}
                   </p>
 
                   <div>
                     <Link
                       href={slide.btnHref}
-                      className="inline-flex items-center gap-2.5 px-6 py-2.5 sm:py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:bg-white/5 transition-all group"
+                      className="inline-flex items-center gap-2 sm:gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:bg-white/5 transition-all group"
                     >
                       <span>{slide.btnText}</span>
                       <span className="text-[#00F2C2] font-bold text-sm sm:text-base transition-transform group-hover:translate-x-1">
@@ -166,35 +167,35 @@ export default function HomePage() {
                 </div>
 
                 {/* Bottom Row Controls matching Image 1 & 2 */}
-                <div className="flex items-center justify-between pt-6">
-                  <div className="flex items-center gap-5">
+                <div className="flex items-center justify-between pt-4 sm:pt-6">
+                  <div className="flex items-center gap-2.5 sm:gap-5">
                     {/* 01 / 03 Counter */}
-                    <span className="text-xs sm:text-sm font-mono tracking-widest text-slate-300">
+                    <span className="text-[11px] sm:text-sm font-mono tracking-widest text-slate-300">
                       {slide.number} / 03
                     </span>
 
                     {/* Slider Buttons [ < ] [ > ] */}
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1 sm:gap-1.5">
                       <button
                         type="button"
                         onClick={handlePrevSlide}
-                        className="w-8 h-8 rounded-none border border-slate-700 bg-black/60 flex items-center justify-center hover:border-[#00F2C2] hover:text-[#00F2C2] text-slate-300 transition-colors cursor-pointer"
+                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-none border border-slate-700 bg-black/60 flex items-center justify-center hover:border-[#00F2C2] hover:text-[#00F2C2] text-slate-300 transition-colors cursor-pointer"
                         aria-label="Previous slide"
                       >
-                        <ChevronLeft className="w-4 h-4" />
+                        <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </button>
                       <button
                         type="button"
                         onClick={handleNextSlide}
-                        className="w-8 h-8 rounded-none border border-slate-700 bg-black/60 flex items-center justify-center hover:border-[#00F2C2] hover:text-[#00F2C2] text-slate-300 transition-colors cursor-pointer"
+                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-none border border-slate-700 bg-black/60 flex items-center justify-center hover:border-[#00F2C2] hover:text-[#00F2C2] text-slate-300 transition-colors cursor-pointer"
                         aria-label="Next slide"
                       >
-                        <ChevronRight className="w-4 h-4" />
+                        <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </button>
                     </div>
 
                     {/* Segmented Line Progress Indicator with dot */}
-                    <div className="flex items-center gap-2 max-w-[160px] w-28 sm:w-36">
+                    <div className="flex items-center gap-1.5 sm:gap-2 max-w-[160px] w-16 sm:w-28 md:w-36">
                       {HERO_SLIDES.map((s, dotIdx) => (
                         <div
                           key={s.id}
@@ -292,6 +293,12 @@ export default function HomePage() {
           SECTION 12: "FIND THE BEST EV CHARGING SOLUTION" (IMAGE 12)
           ───────────────────────────────────────────────────────────── */}
       <ChargingSolutionsGrid />
+
+      {/* ─────────────────────────────────────────────────────────────
+          SECTION 12B: SOLAR SAVINGS & SUBSIDY CALCULATOR (EMBEDDED)
+          Interactive estimation with PM Surya Ghar Subsidy
+          ───────────────────────────────────────────────────────────── */}
+      <Calculator />
 
       {/* ─────────────────────────────────────────────────────────────
           SECTION 13: "CONNECT WITH OUR EXPERTS & APP DOWNLOAD" (IMAGE 13)

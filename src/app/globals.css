@@ -2,10 +2,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 @layer base {
   body {
+    overflow-x: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -192,4 +194,13 @@ html {
 /* 9. COLOR CHANGE: Smooth color morphing for typography, badges & borders */
 .color-change-effect {
   transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* 10. NO SCROLLBAR UTILITY FOR CLEAN TOUCH-SWIPING */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

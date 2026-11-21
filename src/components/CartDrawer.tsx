@@ -187,7 +187,7 @@ export default function CartDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div className="fixed inset-0 z-50 flex justify-end overflow-hidden">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
@@ -195,9 +195,9 @@ export default function CartDrawer() {
       />
 
       {/* Sliding Side Drawer Panel */}
-      <div className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between z-10 overflow-hidden font-sans">
+      <div className="relative w-full max-w-full sm:max-w-md bg-white h-full max-h-[100dvh] shadow-2xl flex flex-col justify-between z-10 overflow-hidden font-sans">
         {/* Header */}
-        <div className="p-5 border-b border-gray-100 flex items-center justify-between bg-slate-50/50">
+        <div className="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between bg-slate-50/50">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
               <Zap className="w-5 h-5" />
@@ -347,7 +347,7 @@ export default function CartDrawer() {
 
         {/* Footer & Razorpay Checkout */}
         {cart.length > 0 && (
-          <div className="p-5 border-t border-gray-100 bg-slate-50/50 space-y-3">
+          <div className="p-4 sm:p-5 pb-6 sm:pb-5 border-t border-gray-100 bg-slate-50/50 space-y-3">
             <div className="space-y-1.5 text-xs text-gray-600">
               <div className="flex justify-between">
                 <span>Subtotal</span>

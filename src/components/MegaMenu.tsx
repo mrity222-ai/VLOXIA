@@ -386,12 +386,12 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
           illustration: VisionIllustration,
         },
         {
-          title: "About VLOXIA",
+          title: "About TATA EZ Power",
           href: "/about",
           illustration: AboutIllustration,
         },
         {
-          title: "Our approach",
+          title: "TATA Approach",
           href: "/approach",
           illustration: ApproachIllustration,
         },
@@ -471,6 +471,27 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
       ],
     },
     {
+      id: "calculators-tools",
+      label: "Calculators & Tools",
+      cards: [
+        {
+          title: "Solar Savings Calculator",
+          href: "/solar-savings-calculator",
+          illustration: SolarIllustration,
+        },
+        {
+          title: "Solar ROI Calculator",
+          href: "/solar-roi-calculator",
+          illustration: EVIllustration,
+        },
+        {
+          title: "Carbon Footprint Calculator",
+          href: "/carbon-footprint-calculator",
+          illustration: StorageIllustration,
+        },
+      ],
+    },
+    {
       id: "connect-support",
       label: "Connect & Support",
       cards: [
@@ -498,29 +519,29 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
       className="fixed inset-0 z-[100] bg-[#011915] text-white flex flex-col overflow-hidden animate-in fade-in duration-200 select-none"
     >
       {/* ── 1. TOP HEADER BAR (MATCHES SCREENSHOT EXACTLY) ── */}
-      <header className="shrink-0 w-full border-b border-[#05322B] px-6 lg:px-12 h-18 sm:h-20 flex items-center justify-between">
+      <header className="shrink-0 w-full border-b border-[#05322B] px-4 sm:px-6 lg:px-12 h-18 sm:h-22 md:h-24 flex items-center justify-between">
         {/* Left: VLOXIA & TATA POWER Logos */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-4 md:gap-5">
           <Link href="/" onClick={onClose} className="flex items-center gap-2 group">
             <Image
               src="/vloxia-logo.png"
               alt="VLOXIA Systems LLP"
-              width={170}
-              height={45}
-              className="h-8 sm:h-10 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+              width={240}
+              height={64}
+              className="h-8 sm:h-11 md:h-13 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
               priority
             />
           </Link>
 
-          <span className="h-6 sm:h-7 w-[1px] bg-[#054D40]" />
+          <span className="h-6 sm:h-8 md:h-10 w-[1.5px] bg-[#055E4F]" />
 
-          <div className="relative h-8 sm:h-9 w-auto flex items-center">
+          <div className="relative h-8 sm:h-11 md:h-13 w-auto flex items-center">
             <Image
               src="/logos/tata-power-white.png"
               alt="Tata Power"
-              width={60}
-              height={36}
-              className="h-6 sm:h-8 w-auto object-contain"
+              width={85}
+              height={52}
+              className="h-7 sm:h-10 md:h-11 w-auto object-contain"
               priority
             />
           </div>
@@ -576,7 +597,7 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
         {/* LEFT COLUMN: CATEGORY LIST SIDEBAR */}
         <nav
           aria-label="Mega menu categories"
-          className="w-full md:w-72 lg:w-80 shrink-0 border-b md:border-b-0 md:border-r border-[#05322B] overflow-y-auto pt-2 pb-6"
+          className="w-full md:w-72 lg:w-80 shrink-0 border-b md:border-b-0 md:border-r border-[#05322B] flex md:flex-col overflow-x-auto md:overflow-y-auto no-scrollbar p-2 md:p-0 md:pt-2 md:pb-6 gap-1.5 md:gap-0"
         >
           {MENU_CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
@@ -586,15 +607,15 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
                 onMouseEnter={() => setActiveCategory(cat.id)}
-                className={`w-full flex items-center justify-between px-6 sm:px-8 py-4 sm:py-5 text-left text-base sm:text-lg font-semibold tracking-tight transition-all cursor-pointer ${
+                className={`whitespace-nowrap md:whitespace-normal shrink-0 md:shrink flex items-center justify-between px-4 sm:px-6 md:px-8 py-2.5 md:py-5 text-left text-xs sm:text-sm md:text-lg font-semibold tracking-tight transition-all cursor-pointer rounded-xs md:rounded-none ${
                   isActive
                     ? "bg-[#005952] text-[#00F2C2] shadow-sm"
-                    : "text-slate-200 hover:text-[#00F2C2] hover:bg-[#032620]/50 border-b border-[#05322B]/60"
+                    : "text-slate-200 hover:text-[#00F2C2] hover:bg-[#032620]/50 md:border-b md:border-[#05322B]/60"
                 }`}
               >
                 <span>{cat.label}</span>
                 {isActive && (
-                  <ArrowRight className="w-5 h-5 text-[#00F2C2] shrink-0" />
+                  <ArrowRight className="hidden md:block w-5 h-5 text-[#00F2C2] shrink-0 ml-2" />
                 )}
               </button>
             );
@@ -602,8 +623,8 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
         </nav>
 
         {/* RIGHT COLUMN: VISUAL TILE CARDS GRID */}
-        <main className="flex-1 overflow-y-auto p-6 sm:p-8 lg:p-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6 max-w-7xl">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 lg:p-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 max-w-7xl">
             {currentCategoryData.cards.map((card, idx) => (
               <Link
                 key={card.title || idx}

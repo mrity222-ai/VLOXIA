@@ -59,12 +59,12 @@ const BLOG_POSTS: BlogCard[] = [
 
 export default function RelatedBlogsSection() {
   return (
-    <section className="bg-white text-slate-900 py-14 sm:py-16 lg:py-20 select-none">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section className="bg-white text-slate-900 py-10 sm:py-16 lg:py-20 select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         
         {/* ── SECTION HEADER (MATCHES SCREENSHOT EXACTLY) ── */}
-        <div className="flex items-center justify-between mb-8 sm:mb-10">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+        <div className="flex items-center justify-between mb-6 sm:mb-10">
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-950">
             Related <span className="text-[#1E65B5]">blogs</span>
           </h2>
 
@@ -78,7 +78,7 @@ export default function RelatedBlogsSection() {
         </div>
 
         {/* ── 5-CARD RESPONSIVE GRID (MATCHES SCREENSHOT EXACTLY) ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 lg:gap-6">
           {BLOG_POSTS.map((post) => (
             <Link
               key={post.id}
