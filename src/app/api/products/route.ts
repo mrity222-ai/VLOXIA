@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { PRODUCTS } from "@/data/products";
 
 export const dynamic = "force-dynamic";
 
@@ -11,36 +12,53 @@ export async function GET(req: Request) {
     const limitParam = searchParams.get("limit");
     const limit = limitParam ? parseInt(limitParam, 10) : undefined;
 
-    const where: any = { isPublished: true };
-    if (category && category !== "all") {
-      where.category = category;
-    }
-    if (featured === "true") {
-      where.isFeatured = true;
-    }
+    let products: any[] = [];
+    try {
+      const where: any = { isPublished: true };
+      if (category && category !== "all") {
+        where.category = category;
+      }
+      if (featured === "true") {
+        where.isFeatured = true;
+      }
 
-    let products = await prisma.product.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      take: limit,
-    });
-
-    // Fallback: If featured=true was asked but returned fewer items than requested limit,
-    // fill the remaining slots with latest active published products from DB
-    if (featured === "true" && limit && products.length < limit) {
-      const existingIds = products.map((p) => p.id);
-      const remainingSlots = limit - products.length;
-
-      const additional = await prisma.product.findMany({
-        where: {
-          isPublished: true,
-          id: { notIn: existingIds },
-        },
+      products = await prisma.product.findMany({
+        where,
         orderBy: { createdAt: "desc" },
-        take: remainingSlots,
+        take: limit,
       });
 
-      products = [...products, ...additional];
+      // Fallback: If featured=true was asked but returned fewer items than requested limit,
+      // fill the remaining slots with latest active published products from DB
+      if (featured === "true" && limit && products.length < limit) {
+        const existingIds = products.map((p) => p.id);
+        const remainingSlots = limit - products.length;
+
+        const additional = await prisma.product.findMany({
+          where: {
+            isPublished: true,
+            id: { notIn: existingIds },
+          },
+          orderBy: { createdAt: "desc" },
+          take: remainingSlots,
+        });
+
+        products = [...products, ...additional];
+      }
+    } catch (dbError) {
+      console.warn("DB fetch failed in /api/products, using static PRODUCTS fallback:", dbError);
+      let filtered = [...PRODUCTS];
+      if (category && category !== "all") {
+        filtered = filtered.filter((p) => p.category === category);
+      }
+      return NextResponse.json({
+        success: true,
+        products: filtered.map((p) => ({
+          ...p,
+          images: [p.image],
+        })),
+        source: "fallback",
+      });
     }
 
     const parsed = products.map((p) => {
@@ -99,8 +117,8 @@ export async function GET(req: Request) {
   } catch (error: any) {
     console.error("Public /api/products error:", error);
     return NextResponse.json(
-      { success: false, error: error.message, products: [] },
-      { status: 500 }
+      { success: true, products: PRODUCTS.map((p) => ({ ...p, images: [p.image] })) },
+      { status: 200 }
     );
   }
 }

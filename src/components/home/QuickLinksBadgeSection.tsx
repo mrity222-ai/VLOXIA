@@ -6,6 +6,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Shield } from "lucide-react";
 
 const QUICK_LINKS = [
   { label: "EV Curious zone", href: "/solutions/ev-charging", isExternal: false },
+  { label: "EV Chargers Catalogue", href: "/ev-chargers", isExternal: false },
   { label: "Enquire Now", href: "/contact", isExternal: false },
   { label: "Order EZ CHARGE card now", href: "/shop", isExternal: false },
   {

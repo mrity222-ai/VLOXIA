@@ -407,6 +407,11 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
           illustration: EVIllustration,
         },
         {
+          title: "Tata Power EV Chargers",
+          href: "/ev-chargers",
+          illustration: EVIllustration,
+        },
+        {
           title: "Solar Energy & Rooftops",
           href: "/solutions/solar-energy",
           illustration: SolarIllustration,

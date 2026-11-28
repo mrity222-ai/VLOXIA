@@ -19,6 +19,7 @@ const FOOTER_SECTIONS = [
     title: "SOLUTIONS",
     links: [
       { label: "EV Charging Infrastructure", href: "/solutions/ev-charging" },
+      { label: "Tata Power EV Chargers", href: "/ev-chargers" },
       { label: "Solar Energy & Rooftops", href: "/solutions/solar-energy" },
       { label: "Battery Energy Storage (BESS)", href: "/solutions/energy-storage" },
       { label: "Power & Hybrid Inverters", href: "/solutions/power-solutions" },

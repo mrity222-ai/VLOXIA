@@ -23,6 +23,7 @@ const navItems = [
   { label: "TATA Vision", href: "/our-vision" },
   { label: "About TATA EZ Power", href: "/about" },
   { label: "EV Charging Infrastructure", href: "/solutions/ev-charging" },
+  { label: "Tata Power EV Chargers", href: "/ev-chargers" },
   { label: "Solar Energy & Captive Parks", href: "/solutions/solar-energy" },
   { label: "Battery Energy Storage (BESS)", href: "/solutions/energy-storage" },
   { label: "Hybrid Inverters & Power", href: "/solutions/power-solutions" },
