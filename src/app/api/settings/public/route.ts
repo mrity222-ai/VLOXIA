@@ -16,12 +16,12 @@ export async function GET() {
           facebook: settings.socialFacebook || "",
           youtube: settings.socialYoutube || "",
           twitter: settings.socialTwitter || "",
-          whatsapp: settings.socialWhatsapp || "+918178810456",
+          whatsapp: settings.socialWhatsapp || "+919217900529",
         },
         widgets: {
           enableWhatsApp: settings.enableWhatsAppWidget,
           enableAiBot: settings.enableAiBotWidget,
-          whatsappNumber: settings.socialWhatsapp || "+918178810456",
+          whatsappNumber: settings.socialWhatsapp || "+919217900529",
           whatsappGreeting:
             settings.whatsappGreeting ||
             "Hi VLOXIA Team, I would like to inquire about clean energy solutions.",

@@ -144,7 +144,7 @@ export default function CookiePolicyPage() {
               If you have any questions regarding our use of cookies or session security, please contact our web engineering desk:<br />
               <strong>VLOXIA Systems LLP</strong><br />
               Email: <a href="mailto:vloxiasystems@gmail.com" className="underline font-semibold">vloxiasystems@gmail.com</a><br />
-              Helpline: +91 81788 104 56
+              Helpline: +91 9217900529
             </p>
           </div>
 

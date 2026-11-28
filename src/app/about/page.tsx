@@ -466,7 +466,7 @@ export default function AboutPage() {
                   <span>Direct Inquiries</span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
-                  +91 8178810456 <br />
+                  +91 9217900529 <br />
                   <span className="text-slate-500">vloxiasystems@gmail.com</span>
                 </p>
               </div>

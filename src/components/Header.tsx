@@ -81,32 +81,37 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-18 sm:h-22 md:h-24 flex items-center justify-between">
           
           {/* Left: VLOXIA & TATA POWER Co-Branded Logos */}
-          <div className="shrink-0 flex items-center gap-2.5 sm:gap-4 md:gap-5">
-            <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group">
-              <div className="relative h-9 sm:h-12 md:h-14 w-auto flex items-center">
+          <div className="shrink-0 flex flex-col justify-center">
+            <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+              <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group">
+                <div className="relative h-8 sm:h-10 md:h-12 w-auto flex items-center">
+                  <Image
+                    src="/vloxia-logo.png"
+                    alt="VLOXIA Systems LLP"
+                    width={240}
+                    height={64}
+                    className="h-7 sm:h-9 md:h-11 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+                    priority
+                  />
+                </div>
+              </Link>
+
+              <span className="h-5 sm:h-7 md:h-8 w-[1.5px] bg-slate-700/80" />
+
+              <div className="relative h-7 sm:h-9 md:h-10 w-auto flex items-center">
                 <Image
-                  src="/vloxia-logo.png"
-                  alt="VLOXIA Systems LLP"
-                  width={240}
-                  height={64}
-                  className="h-8 sm:h-11 md:h-13 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+                  src="/logos/tata-power-white.png"
+                  alt="Tata Power"
+                  width={85}
+                  height={52}
+                  className="h-6 sm:h-8 md:h-9 w-auto object-contain transition-transform duration-300 hover:scale-105"
                   priority
                 />
               </div>
-            </Link>
-
-            <span className="h-6 sm:h-8 md:h-10 w-[1.5px] bg-slate-700/80" />
-
-            <div className="relative h-8 sm:h-11 md:h-13 w-auto flex items-center">
-              <Image
-                src="/logos/tata-power-white.png"
-                alt="Tata Power"
-                width={85}
-                height={52}
-                className="h-7 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-300 hover:scale-105"
-                priority
-              />
             </div>
+            <span className="text-[9px] sm:text-[10px] md:text-[11px] font-semibold text-[#00F2C2] tracking-wider uppercase block mt-0.5 select-none">
+              Authorised Channel Partner
+            </span>
           </div>
 
           {/* Right: Search | Enquire Now | Accessibility | Menu */}

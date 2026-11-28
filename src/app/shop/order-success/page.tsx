@@ -74,9 +74,9 @@ async function OrderSuccessContent({
         <div className="text-xs text-gray-500 space-y-1">
           <p>Our dispatch executive will call you to confirm site delivery location.</p>
           <div className="flex items-center justify-center gap-3 pt-1">
-            <a href="tel:+918178810456" className="text-blue-600 font-semibold hover:underline flex items-center gap-1">
+            <a href="tel:+919217900529" className="text-blue-600 font-semibold hover:underline flex items-center gap-1">
               <Phone className="w-3.5 h-3.5" />
-              +91 8178810456
+              +91 9217900529
             </a>
             <span>•</span>
             <a href="mailto:vloxiasystems@gmail.com" className="text-blue-600 font-semibold hover:underline flex items-center gap-1">

@@ -122,7 +122,7 @@ export default function CopyrightPolicyPage() {
               Legal &amp; IP Protection Desk<br />
               A3/55, Sector 15, Rohini, Delhi 110089, India<br />
               Email: <a href="mailto:vloxiasystems@gmail.com" className="underline font-semibold">vloxiasystems@gmail.com</a><br />
-              Phone: +91 81788 104 56
+              Phone: +91 9217900529
             </p>
           </div>
 

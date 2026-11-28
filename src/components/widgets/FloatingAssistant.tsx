@@ -80,7 +80,7 @@ const KNOWLEDGE_BASE = [
   {
     keywords: ["contact", "phone", "number", "email", "office", "address", "location", "delhi", "call"],
     response:
-      "You can connect directly with our central engineering desk:\n• Phone: +91 81788 104 56 (Mon–Sat 9AM–7PM)\n• Email: vloxiasystems@gmail.com\n• Corporate Office: A3/55, Sector 15, Rohini, Delhi 110089\n• Metro Access: Red Line (Rohini West) & Yellow Line (Samaypur Badli).",
+      "You can connect directly with our central engineering desk:\n• Phone: +91 9217900529 (Mon–Sat 9AM–7PM)\n• Email: vloxiasystems@gmail.com\n• Corporate Office: A3/55, Sector 15, Rohini, Delhi 110089\n• Metro Access: Red Line (Rohini West) & Yellow Line (Samaypur Badli).",
     action: {
       label: "Open Contact Us Page →",
       href: "/contact#enquiry-form",
@@ -101,7 +101,7 @@ export default function FloatingAssistant() {
   const [config, setConfig] = useState<PublicWidgetsConfig>({
     enableWhatsApp: true,
     enableAiBot: true,
-    whatsappNumber: "+918178810456",
+    whatsappNumber: "+919217900529",
     whatsappGreeting: "Hi VLOXIA Team, I would like to inquire about clean energy solutions.",
     aiBotWelcomeMsg: "Hello! I am VLOXIA's AI Energy Assistant. How can I assist you with Solar, EV Charging, or Batteries today?",
   });
@@ -128,7 +128,7 @@ export default function FloatingAssistant() {
           setConfig({
             enableWhatsApp: data.widgets.enableWhatsApp ?? true,
             enableAiBot: data.widgets.enableAiBot ?? true,
-            whatsappNumber: data.widgets.whatsappNumber || "+918178810456",
+            whatsappNumber: data.widgets.whatsappNumber || "+919217900529",
             whatsappGreeting:
               data.widgets.whatsappGreeting ||
               "Hi VLOXIA Team, I would like to inquire about clean energy solutions.",
@@ -149,7 +149,7 @@ export default function FloatingAssistant() {
   }, [messages, isTyping, isOpen, leadSubmitted]);
 
   // Clean phone number for WhatsApp
-  const cleanPhone = (config.whatsappNumber || "918178810456").replace(/[^0-9]/g, "");
+  const cleanPhone = (config.whatsappNumber || "919217900529").replace(/[^0-9]/g, "");
   const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
     config.whatsappGreeting
   )}`;

@@ -76,7 +76,7 @@ export default function AdminSettingsPage() {
     socialFacebook: "",
     socialYoutube: "",
     socialTwitter: "",
-    socialWhatsapp: "+918178810456",
+    socialWhatsapp: "+919217900529",
   });
 
   // Floating Widgets & AI Bot State
@@ -153,7 +153,7 @@ export default function AdminSettingsPage() {
             socialFacebook: s.socialFacebook || "",
             socialYoutube: s.socialYoutube || "",
             socialTwitter: s.socialTwitter || "",
-            socialWhatsapp: s.socialWhatsapp || "+918178810456",
+            socialWhatsapp: s.socialWhatsapp || "+919217900529",
           });
 
           setWidgetSettings({
@@ -1177,7 +1177,7 @@ export default function AdminSettingsPage() {
                       socialWhatsapp: e.target.value,
                     })
                   }
-                  placeholder="+918178810456"
+                  placeholder="+919217900529"
                   className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-blue-500"
                 />
               </div>

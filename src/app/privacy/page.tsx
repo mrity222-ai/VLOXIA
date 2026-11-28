@@ -145,7 +145,7 @@ export default function PrivacyPolicyPage() {
               Attention: Compliance &amp; Grievance Officer<br />
               A3/55, Sector 15, Rohini, Delhi 110089, India<br />
               Email: <a href="mailto:vloxiasystems@gmail.com" className="underline font-semibold">vloxiasystems@gmail.com</a><br />
-              Central Helpline: +91 81788 104 56 (Monday – Saturday, 9:00 AM – 7:00 PM IST)
+              Central Helpline: +91 9217900529 (Monday – Saturday, 9:00 AM – 7:00 PM IST)
             </p>
           </div>
 

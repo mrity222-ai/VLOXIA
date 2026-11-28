@@ -30,10 +30,10 @@ export default function ThankYouPage() {
           <p className="font-semibold text-slate-900">For urgent queries, call or write to us directly:</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
             <a
-              href="tel:+918178810456"
+              href="tel:+919217900529"
               className="text-blue-600 font-bold hover:underline flex items-center gap-1.5"
             >
-              <Phone className="w-3.5 h-3.5" aria-hidden="true" /> +91 8178810456
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" /> +91 9217900529
             </a>
             <span className="hidden sm:inline text-slate-300">•</span>
             <a

@@ -77,7 +77,7 @@ export async function getSystemSettings(): Promise<SystemSettingsData> {
     socialFacebook: dbSettings?.socialFacebook || "",
     socialYoutube: dbSettings?.socialYoutube || "",
     socialTwitter: dbSettings?.socialTwitter || "",
-    socialWhatsapp: dbSettings?.socialWhatsapp || "+918178810456",
+    socialWhatsapp: dbSettings?.socialWhatsapp || "+919217900529",
     enableWhatsAppWidget:
       dbSettings?.enableWhatsAppWidget !== undefined && dbSettings?.enableWhatsAppWidget !== null
         ? Boolean(dbSettings.enableWhatsAppWidget)

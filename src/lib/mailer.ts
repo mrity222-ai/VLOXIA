@@ -247,7 +247,7 @@ export async function sendOrderConfirmationEmail({
         </div>
 
         <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 24px 0;" />
-        <p style="color: #475569; font-size: 11px; text-align: center; margin: 0;">© 2026 VLOXIA Systems LLP. Customer Support: +91 8178810456 | vloxiasystems@gmail.com</p>
+        <p style="color: #475569; font-size: 11px; text-align: center; margin: 0;">© 2026 VLOXIA Systems LLP. Customer Support: +91 9217900529 | vloxiasystems@gmail.com</p>
       </div>
     `,
   };

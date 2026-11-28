@@ -32,8 +32,8 @@ export interface ServicePageData {
   categoryEyebrow: string;
   heroTitle: string;
   heroSubtitle: string;
-  heroImage: string;
-  heroImageAlt: string;
+  heroImage?: string;
+  heroImageAlt?: string;
   quoteLink: string;
   whyPartnerTitle?: string;
   whyPartnerSubtitle?: string;
@@ -63,20 +63,24 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
           1. HERO SECTION (HOMEPAGE FULL-BLEED CINEMATIC DARK STYLE)
           ───────────────────────────────────────────────────────────── */}
       <section className="relative w-full min-h-[380px] sm:min-h-[460px] lg:min-h-[500px] flex items-center bg-black overflow-hidden select-none border-b border-[#082434]">
-        {/* Full-bleed background image aligned to right */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={data.heroImage}
-            alt={data.heroImageAlt || data.heroTitle}
-            fill
-            priority
-            className="object-cover object-right md:object-right"
-            sizes="100vw"
-          />
-          {/* Cinematic Left Vignette Overlay ensuring text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 lg:via-black/75 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
-        </div>
+        {/* Full-bleed background image aligned to right or plain dark background */}
+        {data.heroImage ? (
+          <div className="absolute inset-0 z-0">
+            <Image
+              src={data.heroImage}
+              alt={data.heroImageAlt || data.heroTitle}
+              fill
+              priority
+              className="object-cover object-right md:object-right"
+              sizes="100vw"
+            />
+            {/* Cinematic Left Vignette Overlay ensuring text readability */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 lg:via-black/75 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+          </div>
+        ) : (
+          <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#020b14] via-[#04101A] to-black" />
+        )}
 
         {/* Hero Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-24 w-full">

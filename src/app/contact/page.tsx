@@ -29,9 +29,9 @@ const CONTACT_CHANNELS = [
   {
     icon: Phone,
     title: "Phone & WhatsApp Desk",
-    desc: "+91 8178810456. Direct technical desk for site audits, hardware inquiries, and vendor alliances.",
-    action: "Call +91 8178810456",
-    href: "tel:+918178810456",
+    desc: "+91 9217900529. Direct technical desk for site audits, hardware inquiries, and vendor alliances.",
+    action: "Call +91 9217900529",
+    href: "tel:+919217900529",
   },
   {
     icon: Mail,
@@ -749,10 +749,10 @@ export default function ContactPage() {
               </p>
               <div className="pt-3">
                 <a
-                  href="tel:+918178810456"
+                  href="tel:+919217900529"
                   className="btn-hover-effect inline-flex items-center gap-3 bg-[#005952] hover:bg-[#00F2C2] hover:text-[#032B28] text-white font-bold uppercase tracking-wider px-8 py-3.5 rounded-xs transition-all text-xs sm:text-sm shadow-lg active:scale-95 group"
                 >
-                  <span>Call +91 81788 104 56</span>
+                  <span>Call +91 9217900529</span>
                   <ArrowRight className="w-4 h-4 text-[#00F2C2] group-hover:text-[#032B28]" />
                 </a>
               </div>

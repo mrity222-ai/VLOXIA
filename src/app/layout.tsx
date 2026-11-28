@@ -34,7 +34,7 @@ const organizationSchema = {
   logo: "https://vloxia.com/vloxia-logo.png",
   description:
     "Turnkey EV Charging Infrastructure, Solar Rooftop EPC, and Lithium Battery Energy Storage Systems (BESS) across North India.",
-  telephone: "+91-8178810456",
+  telephone: "+91-9217900529",
   email: "vloxiasystems@gmail.com",
   address: {
     "@type": "PostalAddress",

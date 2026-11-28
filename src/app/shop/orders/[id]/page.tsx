@@ -261,8 +261,8 @@ export default async function OrderTrackingPage({
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
-                <a href="tel:+918178810456" className="text-blue-600 font-semibold hover:underline">
-                  +91 8178810456 (Dispatch Support)
+                <a href="tel:+919217900529" className="text-blue-600 font-semibold hover:underline">
+                  +91 9217900529 (Dispatch Support)
                 </a>
               </div>
               <div className="flex items-center gap-2">
