@@ -35,6 +35,7 @@ export async function GET() {
           trustBadge1: settings.shopTrustBadge1 || "Free Doorstep Delivery",
           trustBadge2: settings.shopTrustBadge2 || "Dispatches in 24-48 Hours",
           trustBadge3: settings.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
+          showShopPrices: Boolean(settings.shopShowPrices),
         },
       }),
       {

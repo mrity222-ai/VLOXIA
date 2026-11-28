@@ -162,5 +162,6 @@ model SystemSetting {
   shopTrustBadge1       String?   @default("Free Doorstep Delivery")
   shopTrustBadge2       String?   @default("Dispatches in 24-48 Hours")
   shopTrustBadge3       String?   @default("100% Authentic VLOXIA Certified")
+  shopShowPrices        Boolean?  @default(false)
   updatedAt             DateTime  @updatedAt
 }

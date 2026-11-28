@@ -52,6 +52,7 @@ export default function ProductDetailPage() {
     trustBadge1: "Free Doorstep Delivery",
     trustBadge2: "Dispatches in 24-48 Hours",
     trustBadge3: "100% Authentic VLOXIA Certified",
+    showShopPrices: false,
   });
 
   useEffect(() => {
@@ -65,6 +66,7 @@ export default function ProductDetailPage() {
             trustBadge1: data.shopBadges.trustBadge1 || "Free Doorstep Delivery",
             trustBadge2: data.shopBadges.trustBadge2 || "Dispatches in 24-48 Hours",
             trustBadge3: data.shopBadges.trustBadge3 || "100% Authentic VLOXIA Certified",
+            showShopPrices: Boolean(data.shopBadges.showShopPrices),
           });
         }
       })
@@ -392,27 +394,41 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Price Box */}
-              <div className="bg-[#F2F4FA] rounded-3xl p-6 space-y-2 border border-gray-100">
-                <div className="flex items-baseline gap-4">
-                  <span className="text-3xl sm:text-4xl font-bold text-blue-600 font-mono tracking-tight">
-                    ₹{product.price.toLocaleString("en-IN")}
-                  </span>
-                  {product.originalPrice && (
-                    <span className="text-base text-gray-400 line-through">
-                      ₹{product.originalPrice.toLocaleString("en-IN")}
+              {shopBadges.showShopPrices ? (
+                <div className="bg-[#F2F4FA] rounded-3xl p-6 space-y-2 border border-gray-100">
+                  <div className="flex items-baseline gap-4">
+                    <span className="text-3xl sm:text-4xl font-bold text-blue-600 font-mono tracking-tight">
+                      ₹{product.price.toLocaleString("en-IN")}
                     </span>
-                  )}
-                  {product.originalPrice && (
-                    <span className="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">
-                      Save ₹{(product.originalPrice - product.price).toLocaleString("en-IN")}
+                    {product.originalPrice && (
+                      <span className="text-base text-gray-400 line-through">
+                        ₹{product.originalPrice.toLocaleString("en-IN")}
+                      </span>
+                    )}
+                    {product.originalPrice && (
+                      <span className="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">
+                        Save ₹{(product.originalPrice - product.price).toLocaleString("en-IN")}
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xs text-gray-500 flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+                    <span>Inclusive of 18% GST • Doorstep Insured Transport Across India</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="bg-[#F2F4FA] rounded-3xl p-6 space-y-2 border border-gray-100">
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-xl sm:text-2xl font-bold text-[#005952] tracking-tight">
+                      Price on Request (Authorised OEM Quote)
                     </span>
-                  )}
+                  </div>
+                  <div className="text-xs text-gray-500 flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#005952]" />
+                    <span>Custom B2B, Housing Society &amp; Turnkey Installation Pricing • Pan-India Delivery</span>
+                  </div>
                 </div>
-                <div className="text-xs text-gray-500 flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-                  <span>Inclusive of 18% GST • Doorstep Insured Transport Across India</span>
-                </div>
-              </div>
+              )}
 
               {/* Stock & Warranty Highlights */}
               <div className="grid grid-cols-2 gap-4 text-xs font-semibold">
@@ -433,56 +449,77 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Quantity Stepper & Dual Action Buttons */}
-              <div className="space-y-4 pt-2">
-                <div className="flex items-center gap-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-gray-600">Quantity:</span>
-                  <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
+              {shopBadges.showShopPrices ? (
+                <div className="space-y-4 pt-2">
+                  <div className="flex items-center gap-4">
+                    <span className="text-xs font-bold uppercase tracking-wider text-gray-600">Quantity:</span>
+                    <div className="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
+                      <button
+                        type="button"
+                        onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                        className="px-3.5 py-2 hover:bg-gray-100 text-gray-700 font-bold transition-colors"
+                      >
+                        -
+                      </button>
+                      <span className="px-5 py-2 text-sm font-bold text-gray-900 font-mono">
+                        {quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setQuantity(quantity + 1)}
+                        className="px-3.5 py-2 hover:bg-gray-100 text-gray-700 font-bold transition-colors"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* DUAL ACTION BUTTONS: "Add to Cart" & "Buy Now" */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {/* OPTION 1: ADD TO CART */}
                     <button
                       type="button"
-                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="px-3.5 py-2 hover:bg-gray-100 text-gray-700 font-bold transition-colors"
+                      onClick={() => {
+                        addToCart(product, quantity);
+                        setIsCartOpen(true);
+                      }}
+                      className="py-4 px-6 rounded-2xl border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm cursor-pointer"
                     >
-                      -
+                      <ShoppingCart className="w-4 h-4" />
+                      <span>{shopBadges.addToCartText || "Add to Cart"}</span>
                     </button>
-                    <span className="px-5 py-2 text-sm font-bold text-gray-900 font-mono">
-                      {quantity}
-                    </span>
+
+                    {/* OPTION 2: BUY NOW (Direct Checkout) */}
                     <button
                       type="button"
-                      onClick={() => setQuantity(quantity + 1)}
-                      className="px-3.5 py-2 hover:bg-gray-100 text-gray-700 font-bold transition-colors"
+                      onClick={() => setIsBuyNowOpen(true)}
+                      className="py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold tracking-tight text-sm flex items-center justify-center gap-2 shadow-xl shadow-blue-500/25 transition-all active:scale-95 cursor-pointer"
                     >
-                      +
+                      <Zap className="w-4 h-4" />
+                      <span>{shopBadges.buyNowText || "Buy Now (Instant Checkout)"}</span>
                     </button>
                   </div>
                 </div>
-
-                {/* DUAL ACTION BUTTONS: "Add to Cart" & "Buy Now" */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {/* OPTION 1: ADD TO CART */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      addToCart(product, quantity);
-                      setIsCartOpen(true);
-                    }}
-                    className="py-4 px-6 rounded-2xl border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm cursor-pointer"
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                  <Link
+                    href={`/contact?product=${encodeURIComponent(product.name)}`}
+                    className="py-4 px-6 rounded-2xl bg-[#032B28] hover:bg-[#005952] text-white font-bold tracking-tight text-sm flex items-center justify-center gap-2 shadow-xl transition-all active:scale-95"
                   >
-                    <ShoppingCart className="w-4 h-4" />
-                    <span>{shopBadges.addToCartText || "Add to Cart"}</span>
-                  </button>
-
-                  {/* OPTION 2: BUY NOW (Direct Checkout) */}
-                  <button
-                    type="button"
-                    onClick={() => setIsBuyNowOpen(true)}
-                    className="py-4 px-6 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold tracking-tight text-sm flex items-center justify-center gap-2 shadow-xl shadow-blue-500/25 transition-all active:scale-95 cursor-pointer"
+                    <span>Request Custom Quote</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <a
+                    href={`https://wa.me/919217900529?text=${encodeURIComponent("Hi VLOXIA, please share the price and quotation for " + product.name)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-4 px-6 rounded-2xl border-2 border-[#005952] text-[#005952] hover:bg-teal-50 font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-95"
                   >
-                    <Zap className="w-4 h-4" />
-                    <span>{shopBadges.buyNowText || "Buy Now (Instant Checkout)"}</span>
-                  </button>
+                    <Phone className="w-4 h-4" />
+                    <span>WhatsApp Desk (+91 9217900529)</span>
+                  </a>
                 </div>
-              </div>
+              )}
 
               {/* Quick Guarantees */}
               <div className="pt-2 flex flex-wrap items-center gap-6 text-xs text-gray-500">

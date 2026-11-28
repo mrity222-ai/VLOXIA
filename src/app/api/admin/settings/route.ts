@@ -39,6 +39,7 @@ export async function GET() {
         shopTrustBadge1: settings.shopTrustBadge1 || "Free Doorstep Delivery",
         shopTrustBadge2: settings.shopTrustBadge2 || "Dispatches in 24-48 Hours",
         shopTrustBadge3: settings.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
+        shopShowPrices: Boolean(settings.shopShowPrices),
       },
     });
   } catch (error: any) {
@@ -83,6 +84,7 @@ export async function POST(req: Request) {
       shopTrustBadge1: body.shopTrustBadge1,
       shopTrustBadge2: body.shopTrustBadge2,
       shopTrustBadge3: body.shopTrustBadge3,
+      shopShowPrices: body.shopShowPrices,
     });
 
     return NextResponse.json({
@@ -112,6 +114,7 @@ export async function POST(req: Request) {
         shopTrustBadge1: updated.shopTrustBadge1 || "Free Doorstep Delivery",
         shopTrustBadge2: updated.shopTrustBadge2 || "Dispatches in 24-48 Hours",
         shopTrustBadge3: updated.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
+        shopShowPrices: Boolean(updated.shopShowPrices),
       },
     });
   } catch (error: any) {

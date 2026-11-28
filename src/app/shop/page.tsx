@@ -148,6 +148,7 @@ export default function ShopPage() {
   const [wishlist, setWishlist] = useState<Set<string>>(new Set());
   const [visibleCount, setVisibleCount] = useState<number>(8);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showShopPrices, setShowShopPrices] = useState<boolean>(false);
 
   // Dynamic Banners & Categories State
   const [banners, setBanners] = useState<ShopBannerItem[]>(DEFAULT_HERO_SLIDES);
@@ -197,6 +198,15 @@ export default function ShopPage() {
       .catch((err) => {
         console.error("Failed to fetch products from /api/products:", err);
       });
+
+    fetch("/api/settings/public")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.shopBadges) {
+          setShowShopPrices(Boolean(data.shopBadges.showShopPrices));
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Auto-scroll Timer for Banners
@@ -614,16 +624,18 @@ export default function ShopPage() {
 
               {/* Dropdowns */}
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 w-full lg:w-auto">
-                <select
-                  value={priceFilter}
-                  onChange={(e) => setPriceFilter(e.target.value)}
-                  className="flex-1 sm:flex-none bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#005952]"
-                >
-                  <option value="all">Price: All Ranges</option>
-                  <option value="under-50k">Under ₹50,000</option>
-                  <option value="50k-150k">₹50,000 - ₹1,50,000</option>
-                  <option value="above-150k">Above ₹1,50,000</option>
-                </select>
+                {showShopPrices && (
+                  <select
+                    value={priceFilter}
+                    onChange={(e) => setPriceFilter(e.target.value)}
+                    className="flex-1 sm:flex-none bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#005952]"
+                  >
+                    <option value="all">Price: All Ranges</option>
+                    <option value="under-50k">Under ₹50,000</option>
+                    <option value="50k-150k">₹50,000 - ₹1,50,000</option>
+                    <option value="above-150k">Above ₹1,50,000</option>
+                  </select>
+                )}
 
                 <select
                   value={sortBy}
@@ -631,8 +643,12 @@ export default function ShopPage() {
                   className="flex-1 sm:flex-none bg-gray-50 border border-gray-200 text-xs font-medium text-gray-700 rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#005952]"
                 >
                   <option value="featured">Featured First</option>
-                  <option value="price-low">Price: Low to High</option>
-                  <option value="price-high">Price: High to Low</option>
+                  {showShopPrices && (
+                    <>
+                      <option value="price-low">Price: Low to High</option>
+                      <option value="price-high">Price: High to Low</option>
+                    </>
+                  )}
                   <option value="rating">Highest Rated</option>
                 </select>
               </div>
@@ -696,11 +712,17 @@ export default function ShopPage() {
                       </div>
                     </div>
 
-                    {/* Price & DUAL ACTION BUTTONS ("Details" & "Add to Cart") */}
+                    {/* Price & DUAL ACTION BUTTONS ("Details" & "Add to Cart" / "Get Quote") */}
                     <div className="mt-4 pt-3 border-t border-gray-100">
-                      <div className="text-gray-900 font-extrabold text-base font-mono tracking-tight mb-3">
-                        ₹{product.price.toLocaleString("en-IN")}
-                      </div>
+                      {showShopPrices ? (
+                        <div className="text-gray-900 font-extrabold text-base font-mono tracking-tight mb-3">
+                          ₹{product.price.toLocaleString("en-IN")}
+                        </div>
+                      ) : (
+                        <div className="text-[#005952] font-bold text-xs uppercase tracking-wider mb-3">
+                          Price on Request · OEM Quote
+                        </div>
+                      )}
 
                       <div className="grid grid-cols-2 gap-2">
                         <Link
@@ -711,17 +733,28 @@ export default function ShopPage() {
                           <span>Details</span>
                         </Link>
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            addToCart(product);
-                          }}
-                          className="btn-hover-effect px-2.5 py-2.5 rounded-xl bg-[#032B28] hover:bg-[#005952] text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-md text-center active:scale-95"
-                        >
-                          <ShoppingCart className="w-3.5 h-3.5" />
-                          <span>Add</span>
-                        </button>
+                        {showShopPrices ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              addToCart(product);
+                            }}
+                            className="btn-hover-effect px-2.5 py-2.5 rounded-xl bg-[#032B28] hover:bg-[#005952] text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-md text-center active:scale-95"
+                          >
+                            <ShoppingCart className="w-3.5 h-3.5" />
+                            <span>Add</span>
+                          </button>
+                        ) : (
+                          <Link
+                            href={`/contact?product=${targetSlug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="btn-hover-effect px-2.5 py-2.5 rounded-xl bg-[#032B28] hover:bg-[#005952] text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-md text-center active:scale-95"
+                          >
+                            <span>Get Quote</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </div>

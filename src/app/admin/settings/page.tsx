@@ -40,6 +40,7 @@ export default function AdminSettingsPage() {
     shopTrustBadge1: "Free Doorstep Delivery",
     shopTrustBadge2: "Dispatches in 24-48 Hours",
     shopTrustBadge3: "100% Authentic VLOXIA Certified",
+    shopShowPrices: false,
   });
 
   // Admin Profile State
@@ -180,6 +181,7 @@ export default function AdminSettingsPage() {
               shopTrustBadge1: s.shopTrustBadge1 || "Free Doorstep Delivery",
               shopTrustBadge2: s.shopTrustBadge2 || "Dispatches in 24-48 Hours",
               shopTrustBadge3: s.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
+              shopShowPrices: Boolean(s.shopShowPrices),
             });
           }
         }
@@ -438,6 +440,7 @@ export default function AdminSettingsPage() {
       shopTrustBadge1: "Free Doorstep Delivery",
       shopTrustBadge2: "Dispatches in 24-48 Hours",
       shopTrustBadge3: "100% Authentic VLOXIA Certified",
+      shopShowPrices: false,
     });
   };
 
@@ -1453,6 +1456,34 @@ export default function AdminSettingsPage() {
 
           {/* EDIT FORM */}
           <form onSubmit={handleSaveShopSettings} className="space-y-6">
+            {/* 0. PUBLIC PRICE VISIBILITY TOGGLE */}
+            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900">
+                  Show Product Prices on Public Marketplace
+                </h3>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  When OFF (Recommended), public visitors see &ldquo;Price on Request&rdquo; and Quote CTAs on /shop. Prices remain visible and editable inside Admin &rarr; Products.
+                </p>
+              </div>
+              <label className="inline-flex items-center gap-2.5 cursor-pointer shrink-0">
+                <input
+                  type="checkbox"
+                  checked={shopSettings.shopShowPrices}
+                  onChange={(e) =>
+                    setShopSettings((prev) => ({
+                      ...prev,
+                      shopShowPrices: e.target.checked,
+                    }))
+                  }
+                  className="w-4 h-4 accent-blue-600 rounded cursor-pointer"
+                />
+                <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${shopSettings.shopShowPrices ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"}`}>
+                  {shopSettings.shopShowPrices ? "PRICES VISIBLE" : "PRICES HIDDEN (QUOTE MODE)"}
+                </span>
+              </label>
+            </div>
+
             {/* 1. BUTTON TEXTS */}
             <div className="space-y-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 pb-2 border-b border-slate-100">

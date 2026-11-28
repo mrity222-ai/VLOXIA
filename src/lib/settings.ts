@@ -25,6 +25,7 @@ export interface SystemSettingsData {
   shopTrustBadge1?: string;
   shopTrustBadge2?: string;
   shopTrustBadge3?: string;
+  shopShowPrices?: boolean;
 }
 
 export async function getSystemSettings(): Promise<SystemSettingsData> {
@@ -102,6 +103,10 @@ export async function getSystemSettings(): Promise<SystemSettingsData> {
       dbSettings?.shopTrustBadge2 || "Dispatches in 24-48 Hours",
     shopTrustBadge3:
       dbSettings?.shopTrustBadge3 || "100% Authentic VLOXIA Certified",
+    shopShowPrices:
+      dbSettings?.shopShowPrices !== undefined && dbSettings?.shopShowPrices !== null
+        ? Boolean(dbSettings.shopShowPrices)
+        : false,
   };
 }
 
@@ -169,6 +174,8 @@ export async function updateSystemSettings(
     payload.shopTrustBadge2 = data.shopTrustBadge2.trim();
   if (data.shopTrustBadge3 !== undefined)
     payload.shopTrustBadge3 = data.shopTrustBadge3.trim();
+  if (data.shopShowPrices !== undefined)
+    payload.shopShowPrices = Boolean(data.shopShowPrices);
 
   return await prisma.systemSetting.upsert({
     where: { id: "global_config" },
