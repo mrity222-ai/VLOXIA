@@ -79,44 +79,44 @@ export default function Header() {
     <>
       {/* ── 1. ULTRA-CLEAN DARK NAVBAR (MATCHES IMAGE 1 EXACTLY) ── */}
       <header className="sticky top-0 z-50 bg-[#04101A] text-white border-b border-slate-800/80 font-sans select-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 h-18 sm:h-22 md:h-24 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-12 min-h-[68px] sm:min-h-[84px] md:min-h-[96px] py-2 flex items-center justify-between gap-2">
           
           {/* Left: VLOXIA & TATA POWER Co-Branded Logos */}
-          <div className="shrink-0 flex flex-col justify-center">
-            <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
-              <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group">
-                <div className="relative h-8 sm:h-10 md:h-12 w-auto flex items-center">
+          <div className="shrink-0 flex flex-col justify-center min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4">
+              <Link href="/" className="flex items-center group">
+                <div className="relative h-6 sm:h-9 md:h-11 w-auto flex items-center">
                   <Image
                     src="/vloxia-logo.png"
                     alt="VLOXIA Systems LLP"
                     width={240}
                     height={64}
-                    className="h-7 sm:h-9 md:h-11 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+                    className="h-6 sm:h-9 md:h-11 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
                     priority
                   />
                 </div>
               </Link>
 
-              <span className="h-5 sm:h-7 md:h-8 w-[1.5px] bg-slate-700/80" />
+              <span className="h-4 sm:h-7 md:h-8 w-[1.5px] bg-slate-700/80 shrink-0" />
 
-              <div className="relative h-7 sm:h-9 md:h-10 w-auto flex items-center">
+              <div className="relative h-5 sm:h-8 md:h-9 w-auto flex items-center">
                 <Image
                   src="/logos/tata-power-white.png"
                   alt="Tata Power"
                   width={85}
                   height={52}
-                  className="h-6 sm:h-8 md:h-9 w-auto object-contain transition-transform duration-300 hover:scale-105"
+                  className="h-5 sm:h-8 md:h-9 w-auto object-contain transition-transform duration-300 hover:scale-105"
                   priority
                 />
               </div>
             </div>
-            <span className="text-[9px] sm:text-[10px] md:text-[11px] font-semibold text-[#00F2C2] tracking-wider uppercase block mt-0.5 select-none">
+            <span className="text-[8px] sm:text-[10px] md:text-[11px] font-semibold text-[#00F2C2] tracking-wider uppercase block mt-0.5 whitespace-nowrap select-none">
               Authorised Channel Partner
             </span>
           </div>
 
-          {/* Right: Search | Enquire Now | Accessibility | Menu */}
-          <div className="flex items-center gap-1.5 sm:gap-3 md:gap-6 text-sm">
+          {/* Right: Search | Enquire Now | Accessibility | Cart | Menu */}
+          <div className="flex items-center gap-1 sm:gap-3 md:gap-5 text-sm shrink-0">
             
             {/* Search Trigger */}
             <button
@@ -220,16 +220,55 @@ export default function Header() {
             </div>
 
             <div className="mt-4 flex items-center gap-3 bg-[#021822] border border-slate-700 px-4 py-3 rounded-xs focus-within:border-[#00F2C2]">
-              <Search className="w-5 h-5 text-slate-400" />
+              <Search className="w-5 h-5 text-slate-400 shrink-0" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search DC Chargers, Solar EPC, BESS, Franchise, RFID..."
-                className="bg-transparent flex-1 text-sm text-white placeholder-slate-400 focus:outline-hidden"
+                placeholder="Search EV Chargers (3.3kW, 7.4kW, 30kW, 60kW), Solar, Contact..."
+                className="bg-transparent flex-1 text-sm text-white placeholder-slate-400 focus:outline-hidden min-w-0"
                 autoFocus
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="text-xs text-slate-400 hover:text-white"
+                >
+                  Clear
+                </button>
+              )}
             </div>
+
+            {searchQuery.trim().length > 0 && (
+              <div className="mt-3 max-h-60 overflow-y-auto divide-y divide-slate-800 border border-slate-800 bg-[#021822]">
+                {[
+                  ...navItems,
+                  { label: "3.3 kW AC Smart Charger", href: "/shop/tata-ez-3-3kw-ac" },
+                  { label: "7.4 kW AC Type 2 Charger", href: "/shop/tata-ez-7-4kw-ac" },
+                  { label: "30 kW DC Fast Charger (CCS-2)", href: "/shop/tata-ez-30kw-dc" },
+                  { label: "60 kW Dual-Gun DC Charger (CCS-2)", href: "/shop/tata-ez-60kw-dc" },
+                ]
+                  .filter((item) =>
+                    item.label.toLowerCase().includes(searchQuery.toLowerCase())
+                  )
+                  .slice(0, 8)
+                  .map((item) => (
+                    <Link
+                      key={item.href + item.label}
+                      href={item.href}
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setSearchQuery("");
+                      }}
+                      className="flex items-center justify-between px-4 py-2.5 text-xs sm:text-sm text-slate-200 hover:bg-[#005952]/40 hover:text-[#00F2C2] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#00F2C2] shrink-0" />
+                    </Link>
+                  ))}
+              </div>
+            )}
 
             <div className="mt-4 flex flex-wrap gap-2 text-xs">
               <span className="text-slate-400">Popular:</span>

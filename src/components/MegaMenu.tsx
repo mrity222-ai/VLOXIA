@@ -524,36 +524,41 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
       className="fixed inset-0 z-[100] bg-[#011915] text-white flex flex-col overflow-hidden animate-in fade-in duration-200 select-none"
     >
       {/* ── 1. TOP HEADER BAR (MATCHES SCREENSHOT EXACTLY) ── */}
-      <header className="shrink-0 w-full border-b border-[#05322B] px-4 sm:px-6 lg:px-12 h-18 sm:h-22 md:h-24 flex items-center justify-between">
+      <header className="shrink-0 w-full border-b border-[#05322B] px-3 sm:px-6 lg:px-12 min-h-[68px] sm:min-h-[84px] md:min-h-[96px] py-2 flex items-center justify-between gap-2">
         {/* Left: VLOXIA & TATA POWER Logos */}
-        <div className="flex items-center gap-2.5 sm:gap-4 md:gap-5">
-          <Link href="/" onClick={onClose} className="flex items-center gap-2 group">
-            <Image
-              src="/vloxia-logo.png"
-              alt="VLOXIA Systems LLP"
-              width={240}
-              height={64}
-              className="h-8 sm:h-11 md:h-13 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
-              priority
-            />
-          </Link>
+        <div className="flex flex-col justify-center shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4">
+            <Link href="/" onClick={onClose} className="flex items-center group">
+              <Image
+                src="/vloxia-logo.png"
+                alt="VLOXIA Systems LLP"
+                width={240}
+                height={64}
+                className="h-6 sm:h-9 md:h-11 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-105"
+                priority
+              />
+            </Link>
 
-          <span className="h-6 sm:h-8 md:h-10 w-[1.5px] bg-[#055E4F]" />
+            <span className="h-4 sm:h-7 md:h-8 w-[1.5px] bg-[#055E4F]" />
 
-          <div className="relative h-8 sm:h-11 md:h-13 w-auto flex items-center">
-            <Image
-              src="/logos/tata-power-white.png"
-              alt="Tata Power"
-              width={85}
-              height={52}
-              className="h-7 sm:h-10 md:h-11 w-auto object-contain"
-              priority
-            />
+            <div className="relative h-5 sm:h-8 md:h-9 w-auto flex items-center">
+              <Image
+                src="/logos/tata-power-white.png"
+                alt="Tata Power"
+                width={85}
+                height={52}
+                className="h-5 sm:h-8 md:h-9 w-auto object-contain"
+                priority
+              />
+            </div>
           </div>
+          <span className="text-[8px] sm:text-[10px] md:text-[11px] font-semibold text-[#00F2C2] tracking-wider uppercase block mt-0.5 whitespace-nowrap">
+            Authorised Channel Partner
+          </span>
         </div>
 
         {/* Right: Search | Accessibility | Close (X) */}
-        <div className="flex items-center gap-4 sm:gap-7">
+        <div className="flex items-center gap-2 sm:gap-6">
           {/* Search Trigger */}
           <button
             type="button"
@@ -628,29 +633,46 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
         </nav>
 
         {/* RIGHT COLUMN: VISUAL TILE CARDS GRID */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 lg:p-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 max-w-7xl">
+        <main className="flex-1 overflow-y-auto p-3.5 sm:p-6 md:p-8 lg:p-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 max-w-7xl">
             {currentCategoryData.cards.map((card, idx) => (
               <Link
                 key={card.title || idx}
                 href={card.href}
                 onClick={onClose}
-                className="group relative aspect-square sm:aspect-4/3 lg:aspect-square bg-[#032620] border border-[#093D33] hover:border-[#00F2C2] p-5 sm:p-6 flex flex-col justify-between rounded-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#00F2C2]/10 overflow-hidden"
+                className="group relative sm:aspect-4/3 lg:aspect-square bg-[#032620] border border-[#093D33] hover:border-[#00F2C2] p-4 sm:p-6 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3 rounded-xs transition-all duration-300 hover:-translate-y-0.5 sm:hover:-translate-y-1 hover:shadow-xl hover:shadow-[#00F2C2]/10 overflow-hidden"
               >
                 {/* Top: Title */}
-                <div className="flex items-start justify-between gap-3">
-                  <h4 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#00F2C2] transition-colors">
+                <div className="flex items-center sm:items-start justify-between gap-2 flex-1 sm:flex-none">
+                  <h4 className="text-sm sm:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#00F2C2] transition-colors">
                     {card.title}
                   </h4>
-                  <ArrowRight className="w-4 h-4 text-transparent group-hover:text-[#00F2C2] transition-all transform group-hover:translate-x-1 shrink-0 mt-0.5" />
+                  <ArrowRight className="w-4 h-4 text-[#00F2C2] sm:text-transparent sm:group-hover:text-[#00F2C2] transition-all transform group-hover:translate-x-1 shrink-0" />
                 </div>
 
                 {/* Bottom: Neon Mint Vector Illustration */}
-                <div className="relative w-full h-28 sm:h-32 flex items-end justify-center">
+                <div className="relative w-20 h-14 sm:w-full sm:h-28 lg:h-32 flex items-center sm:items-end justify-center shrink-0">
                   {card.illustration}
                 </div>
               </Link>
             ))}
+          </div>
+
+          {/* Mobile Quick Contact Bar inside Drawer */}
+          <div className="mt-6 pt-4 border-t border-[#05322B] flex flex-col gap-2.5 md:hidden">
+            <Link
+              href="/contact"
+              onClick={onClose}
+              className="w-full py-3 px-4 bg-[#00AABB] text-[#011915] font-bold text-xs uppercase tracking-wider text-center"
+            >
+              Enquire Now →
+            </Link>
+            <a
+              href="tel:+919217900529"
+              className="w-full py-2.5 px-4 border border-[#00F2C2]/40 text-[#00F2C2] font-semibold text-xs uppercase tracking-wider text-center"
+            >
+              Call +91 9217900529
+            </a>
           </div>
         </main>
 

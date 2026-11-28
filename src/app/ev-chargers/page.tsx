@@ -141,10 +141,10 @@ export default function EvChargersCataloguePage() {
             </p>
 
             {/* Outlined CTA Buttons matching Homepage style */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href="#enquire"
-                className="inline-flex items-center gap-2 sm:gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:bg-white/5 transition-all group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:bg-white/5 transition-all group"
               >
                 <span>GET A CUSTOM QUOTE</span>
                 <span className="text-[#00F2C2] font-bold text-sm sm:text-base transition-transform group-hover:translate-x-1">
@@ -156,7 +156,7 @@ export default function EvChargersCataloguePage() {
                 href="/TP Charger Catalogue by VLOXIA.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 sm:gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 border border-slate-600 text-slate-200 text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-white transition-all group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 py-3 border border-slate-600 text-slate-200 text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-white transition-all group"
               >
                 <FileText className="w-4 h-4 text-[#00F2C2]" />
                 <span>DOWNLOAD BROCHURE</span>
@@ -171,20 +171,20 @@ export default function EvChargersCataloguePage() {
 
       {/* ── 2. CYAN RIBBON BANNER (MATCHING HOMEPAGE CYAN RIBBON) ── */}
       <div className="w-full bg-[#00AABB] text-[#182020] py-4 sm:py-5 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-4 text-xs sm:text-sm font-bold tracking-tight text-[#182020]">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-4 text-xs sm:text-sm font-bold tracking-tight text-[#182020]">
             <span>3.3 kW – 60 kW</span>
             <span className="opacity-40">•</span>
             <span>OCPP 1.6J Certified</span>
             <span className="opacity-40">•</span>
             <span>App + RFID + QR</span>
-            <span className="opacity-40">•</span>
-            <span>Indoor / Outdoor Weatherproof</span>
+            <span className="opacity-40 hidden sm:inline">•</span>
+            <span className="hidden sm:inline">Indoor / Outdoor Weatherproof</span>
           </div>
 
           <Link
             href="/shop?category=ev-charging"
-            className="inline-flex items-center gap-2 px-5 py-2 bg-[#011B20] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#02262E] transition-colors shrink-0 group"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-2 bg-[#011B20] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#02262E] transition-colors shrink-0 group"
           >
             <span>VIEW IN MARKETPLACE</span>
             <span className="text-[#00F2C2] transition-transform group-hover:translate-x-1">→</span>
@@ -215,7 +215,7 @@ export default function EvChargersCataloguePage() {
                 className="border border-[#D9D0BE] bg-white rounded-none flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group"
               >
                 {/* Product Visual Container */}
-                <div className="relative w-full h-64 bg-[#F8FAFC] flex items-center justify-center p-5 border-b border-[#D9D0BE]/60 overflow-hidden">
+                <div className="relative w-full h-52 sm:h-64 bg-[#F8FAFC] flex items-center justify-center p-4 sm:p-5 border-b border-[#D9D0BE]/60 overflow-hidden">
                   <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#011B20] text-[#00F2C2] text-[10px] font-bold uppercase tracking-wider z-10">
                     {charger.badge}
                   </span>
@@ -229,7 +229,7 @@ export default function EvChargersCataloguePage() {
                 </div>
 
                 {/* Card Body */}
-                <div className="p-5 flex flex-col flex-1">
+                <div className="p-4 sm:p-5 flex flex-col flex-1">
                   <div className="mb-3">
                     <div className="text-2xl sm:text-3xl font-bold text-[#005952] tracking-tight">
                       {charger.kw}
@@ -247,9 +247,9 @@ export default function EvChargersCataloguePage() {
                     {charger.specs.map((spec, idx) => (
                       <li
                         key={idx}
-                        className="flex justify-between items-center gap-2 py-1.5 border-t border-slate-200"
+                        className="flex justify-between items-start gap-3 py-1.5 border-t border-slate-200"
                       >
-                        <span className="text-slate-500">{spec.label}</span>
+                        <span className="text-slate-500 shrink-0">{spec.label}</span>
                         <span className="text-slate-900 font-semibold text-right">
                           {spec.value}
                         </span>
@@ -295,11 +295,19 @@ export default function EvChargersCataloguePage() {
             </p>
           </div>
 
+          <div className="flex items-center justify-between mb-2 md:hidden">
+            <span className="text-[11px] font-semibold text-[#005952] uppercase tracking-wider">
+              Swipe left/right to compare all models →
+            </span>
+          </div>
+
           <div className="overflow-x-auto border border-[#D9D0BE] bg-white shadow-xs">
             <table className="w-full text-left text-xs sm:text-sm whitespace-nowrap">
               <thead>
                 <tr className="bg-[#011B20] text-white text-xs uppercase tracking-wider">
-                  <th className="py-3.5 px-5 font-bold">Parameter</th>
+                  <th className="sticky left-0 z-10 bg-[#011B20] py-3.5 px-4 sm:px-5 font-bold shadow-[2px_0_6px_-2px_rgba(0,0,0,0.3)]">
+                    Parameter
+                  </th>
                   <th className="py-3.5 px-4 font-bold text-[#00F2C2]">3.3 kW AC Smart</th>
                   <th className="py-3.5 px-4 font-bold text-[#00F2C2]">7.4 kW AC Type 2</th>
                   <th className="py-3.5 px-4 font-bold text-[#00F2C2]">30 kW DC Fast</th>
@@ -312,7 +320,7 @@ export default function EvChargersCataloguePage() {
                     key={idx}
                     className={idx % 2 === 0 ? "bg-white" : "bg-slate-50/70"}
                   >
-                    <td className="py-3 px-5 font-bold text-slate-900">
+                    <td className={`sticky left-0 z-10 py-3 px-4 sm:px-5 font-bold text-slate-900 shadow-[2px_0_6px_-2px_rgba(0,0,0,0.08)] ${idx % 2 === 0 ? "bg-white" : "bg-slate-50"}`}>
                       {row.parameter}
                     </td>
                     <td className="py-3 px-4 font-medium">{row.c1}</td>
@@ -331,47 +339,47 @@ export default function EvChargersCataloguePage() {
       <section className="bg-[#011B20] text-white py-12 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12">
           {/* Network Scale Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <div className="border border-[#092E36] bg-[#02262E] p-6">
-              <div className="text-2xl sm:text-4xl font-bold text-[#00F2C2] mb-1">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+            <div className="border border-[#092E36] bg-[#02262E] p-4 sm:p-6">
+              <div className="text-xl sm:text-4xl font-bold text-[#00F2C2] mb-1">
                 5,500+
               </div>
-              <div className="text-xs font-semibold text-white uppercase tracking-wider">
+              <div className="text-[11px] sm:text-xs font-semibold text-white uppercase tracking-wider">
                 Charging Points
               </div>
-              <p className="text-xs text-slate-300 mt-1">Across residential &amp; commercial sites</p>
+              <p className="text-[11px] sm:text-xs text-slate-300 mt-1">Across residential &amp; commercial sites</p>
             </div>
-            <div className="border border-[#092E36] bg-[#02262E] p-6">
-              <div className="text-2xl sm:text-4xl font-bold text-[#00F2C2] mb-1">
+            <div className="border border-[#092E36] bg-[#02262E] p-4 sm:p-6">
+              <div className="text-xl sm:text-4xl font-bold text-[#00F2C2] mb-1">
                 550+
               </div>
-              <div className="text-xs font-semibold text-white uppercase tracking-wider">
+              <div className="text-[11px] sm:text-xs font-semibold text-white uppercase tracking-wider">
                 Cities Covered
               </div>
-              <p className="text-xs text-slate-300 mt-1">Metros, Tier-1, Tier-2 &amp; highways</p>
+              <p className="text-[11px] sm:text-xs text-slate-300 mt-1">Metros, Tier-1, Tier-2 &amp; highways</p>
             </div>
-            <div className="border border-[#092E36] bg-[#02262E] p-6">
-              <div className="text-2xl sm:text-4xl font-bold text-[#00F2C2] mb-1">
+            <div className="border border-[#092E36] bg-[#02262E] p-4 sm:p-6">
+              <div className="text-xl sm:text-4xl font-bold text-[#00F2C2] mb-1">
                 3,00,000+
               </div>
-              <div className="text-xs font-semibold text-white uppercase tracking-wider">
+              <div className="text-[11px] sm:text-xs font-semibold text-white uppercase tracking-wider">
                 Active EV Users
               </div>
-              <p className="text-xs text-slate-300 mt-1">Connected on EZ Charge App</p>
+              <p className="text-[11px] sm:text-xs text-slate-300 mt-1">Connected on EZ Charge App</p>
             </div>
-            <div className="border border-[#092E36] bg-[#02262E] p-6">
-              <div className="text-2xl sm:text-4xl font-bold text-[#00F2C2] mb-1">
+            <div className="border border-[#092E36] bg-[#02262E] p-4 sm:p-6">
+              <div className="text-xl sm:text-4xl font-bold text-[#00F2C2] mb-1">
                 24×7
               </div>
-              <div className="text-xs font-semibold text-white uppercase tracking-wider">
+              <div className="text-[11px] sm:text-xs font-semibold text-white uppercase tracking-wider">
                 NOC &amp; Support
               </div>
-              <p className="text-xs text-slate-300 mt-1">Dedicated VLOXIA engineering desk</p>
+              <p className="text-[11px] sm:text-xs text-slate-300 mt-1">Dedicated VLOXIA engineering desk</p>
             </div>
           </div>
 
           {/* Official Tata Power EZ Charge App Banner (Matching AppDownloadSection) */}
-          <div className="border border-[#092E36] bg-[#02262E] p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="border border-[#092E36] bg-[#02262E] p-5 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
             <div className="max-w-2xl">
               <span className="text-xs font-bold tracking-widest text-[#00F2C2] uppercase mb-2 block">
                 DRIVER MOBILITY APP
@@ -384,12 +392,12 @@ export default function EvChargersCataloguePage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 shrink-0">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 w-full lg:w-auto shrink-0">
               <a
                 href="https://play.google.com/store/apps/details?id=com.tatapower.evapp&hl=en"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-2.5 sm:py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-[#00F2C2] hover:bg-white/5 transition-all group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-[#00F2C2] hover:bg-white/5 transition-all group"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>PLAY STORE</span>
@@ -400,7 +408,7 @@ export default function EvChargersCataloguePage() {
                 href="https://apps.apple.com/in/app/tata-power-ez-charge/id1496350476"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-2.5 sm:py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-[#00F2C2] hover:bg-white/5 transition-all group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-[#00F2C2] hover:bg-white/5 transition-all group"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                   <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.89c.63-.78 1.06-1.85.95-2.93-.92.04-2.07.63-2.73 1.4-.58.68-1.09 1.77-.96 2.83 1.04.08 2.11-.53 2.74-1.3" />
