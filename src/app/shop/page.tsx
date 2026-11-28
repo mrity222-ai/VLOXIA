@@ -493,62 +493,64 @@ export default function ShopPage() {
             </div>
           </ScrollReveal>
 
-          {/* Image 2 Style: Visual Photo Cards Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
+          {/* Image 2 Style: Visual Photo Cards — 1 Single Row */}
+          <div className="flex overflow-x-auto gap-3 pb-2 snap-x no-scrollbar lg:grid lg:grid-cols-6 lg:gap-6 lg:overflow-visible lg:pb-0">
             {categoriesList.map((cat, idx) => {
               const isSelected = selectedCategory === cat.slug;
               return (
-                <ScrollReveal key={cat.id || cat.slug} delay={idx * 0.05}>
-                  <div
-                    onClick={() => {
-                      setSelectedCategory(isSelected ? "all" : cat.slug);
-                      const el = document.getElementById("catalog-grid");
-                      if (el) el.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className={`group img-zoom-container lift-effect shadow-hover-effect relative aspect-4/5 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 border-2 select-none h-full ${
-                      isSelected
-                        ? "border-[#005952] shadow-xl shadow-teal-950/25 scale-[1.03] -translate-y-1.5"
-                        : "border-transparent hover:border-[#005952] hover:shadow-xl hover:-translate-y-2"
-                    }`}
-                  >
-                    {/* Photo Background */}
-                    <Image
-                      src={cat.imageUrl}
-                      alt={cat.name}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
-                      className="img-zoom-target object-cover group-hover:scale-115 transition-transform duration-700 ease-out"
-                    />
-
-                    {/* Dark Vignette Overlay for Readability */}
+                <div key={cat.id || cat.slug} className="w-[128px] sm:w-[155px] shrink-0 snap-start lg:w-auto">
+                  <ScrollReveal delay={idx * 0.05}>
                     <div
-                      className={`img-overlay-effect absolute inset-0 transition-colors duration-300 ${
+                      onClick={() => {
+                        setSelectedCategory(isSelected ? "all" : cat.slug);
+                        const el = document.getElementById("catalog-grid");
+                        if (el) el.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className={`group img-zoom-container lift-effect shadow-hover-effect relative aspect-4/5 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 border-2 select-none h-full ${
                         isSelected
-                          ? "bg-[#032B28]/60"
-                          : "bg-black/35 group-hover:bg-[#032B28]/50"
+                          ? "border-[#005952] shadow-xl shadow-teal-950/25 scale-[1.03] -translate-y-1"
+                          : "border-transparent hover:border-[#005952] hover:shadow-xl hover:-translate-y-1.5"
                       }`}
-                    />
+                    >
+                      {/* Photo Background */}
+                      <Image
+                        src={cat.imageUrl}
+                        alt={cat.name}
+                        fill
+                        sizes="(max-width: 640px) 130px, (max-width: 1024px) 160px, 16vw"
+                        className="img-zoom-target object-cover group-hover:scale-115 transition-transform duration-700 ease-out"
+                      />
 
-                    {/* Centered White Bold Category Name (Image 2 Typography) */}
-                    <div className="absolute inset-0 p-3 sm:p-4 flex flex-col items-center justify-center text-center">
-                      <h3 className="text-white font-bold text-sm sm:text-base lg:text-lg tracking-tight drop-shadow-md">
-                        {cat.name}
-                      </h3>
-                      {cat.description && (
-                        <p className="text-[11px] text-white/80 line-clamp-1 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                          {cat.description}
-                        </p>
+                      {/* Dark Vignette Overlay for Readability */}
+                      <div
+                        className={`img-overlay-effect absolute inset-0 transition-colors duration-300 ${
+                          isSelected
+                            ? "bg-[#032B28]/60"
+                            : "bg-black/35 group-hover:bg-[#032B28]/50"
+                        }`}
+                      />
+
+                      {/* Centered White Bold Category Name (Image 2 Typography) */}
+                      <div className="absolute inset-0 p-2.5 sm:p-4 flex flex-col items-center justify-center text-center">
+                        <h3 className="text-white font-bold text-xs sm:text-base lg:text-lg tracking-tight drop-shadow-md leading-snug">
+                          {cat.name}
+                        </h3>
+                        {cat.description && (
+                          <p className="hidden sm:block text-[11px] text-white/80 line-clamp-1 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            {cat.description}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Active Selected Badge */}
+                      {isSelected && (
+                        <div className="absolute top-2 right-2 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#005952] text-white flex items-center justify-center shadow-md">
+                          <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                        </div>
                       )}
                     </div>
-
-                    {/* Active Selected Badge */}
-                    {isSelected && (
-                      <div className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-[#005952] text-white flex items-center justify-center shadow-md">
-                        <Check className="w-3.5 h-3.5" />
-                      </div>
-                    )}
-                  </div>
-                </ScrollReveal>
+                  </ScrollReveal>
+                </div>
               );
             })}
           </div>
@@ -655,24 +657,24 @@ export default function ShopPage() {
             </div>
           </ScrollReveal>
 
-          {/* Product Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Product Grid — 2 Columns on Mobile, 4 on Desktop */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {displayedProducts.map((product, pIdx) => {
               const isWishlisted = wishlist.has(product.id);
               const targetSlug = product.slug || product.id;
               return (
                 <ScrollReveal key={product.id} delay={Math.min(pIdx * 0.05, 0.3)}>
                   <div
-                    className="group rounded-3xl p-5 transition-all duration-300 flex flex-col justify-between border border-gray-200/80 bg-white hover:border-[#005952] hover:shadow-xl cursor-pointer h-full"
+                    className="group rounded-2xl sm:rounded-3xl p-3 sm:p-5 transition-all duration-300 flex flex-col justify-between border border-gray-200/80 bg-white hover:border-[#005952] hover:shadow-xl cursor-pointer h-full"
                   >
                     <div>
                       {/* Photo Box Container with Image Zoom */}
                       <Link
                         href={`/shop/${targetSlug}`}
-                        className="img-zoom-container relative block w-full h-48 rounded-2xl bg-[#F8F9FD] p-3 overflow-hidden mb-4 border border-gray-100"
+                        className="img-zoom-container relative block w-full h-32 sm:h-48 rounded-xl sm:rounded-2xl bg-[#F8F9FD] p-2 sm:p-3 overflow-hidden mb-2.5 sm:mb-4 border border-gray-100"
                       >
                         {product.badge && (
-                          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-[#005952] text-white z-10 shadow-sm">
+                          <span className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 px-1.5 sm:px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold uppercase tracking-wider bg-[#005952] text-white z-10 shadow-sm max-w-[75%] truncate">
                             {product.badge}
                           </span>
                         )}
@@ -680,56 +682,56 @@ export default function ShopPage() {
                         <button
                           type="button"
                           onClick={(e) => toggleWishlist(product.id, e)}
-                          className="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-white/80 hover:bg-white text-gray-400 hover:text-red-500 transition-colors z-10 shadow-sm hover:scale-110 active:scale-90"
+                          className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 p-1 sm:p-1.5 rounded-full bg-white/80 hover:bg-white text-gray-400 hover:text-red-500 transition-colors z-10 shadow-sm hover:scale-110 active:scale-90"
                           title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
                         >
-                          <Heart className={`w-3.5 h-3.5 ${isWishlisted ? "fill-red-500 text-red-500" : ""}`} />
+                          <Heart className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${isWishlisted ? "fill-red-500 text-red-500" : ""}`} />
                         </button>
 
                         <Image
                           src={product.image}
                           alt={product.name}
                           fill
-                          sizes="(max-width: 768px) 100vw, 250px"
-                          className="img-zoom-target object-contain group-hover:scale-110 transition-transform duration-500"
+                          sizes="(max-width: 768px) 45vw, 250px"
+                          className="img-zoom-target object-contain group-hover:scale-110 transition-transform duration-500 p-1 sm:p-2"
                         />
                       </Link>
 
                       {/* Meta */}
-                      <div className="space-y-1">
-                        <span className="text-[10px] uppercase font-bold tracking-wider text-[#005952]">
+                      <div className="space-y-0.5 sm:space-y-1">
+                        <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider text-[#005952] block truncate">
                           {product.categoryLabel || "Hardware"}
                         </span>
                         <Link
                           href={`/shop/${targetSlug}`}
-                          className="block text-sm sm:text-base font-bold text-gray-900 group-hover:text-[#005952] transition-colors line-clamp-1"
+                          className="block text-xs sm:text-base font-bold text-gray-900 group-hover:text-[#005952] transition-colors line-clamp-2 leading-snug"
                         >
                           {product.name}
                         </Link>
-                        <p className="text-xs text-gray-500 line-clamp-1">
+                        <p className="text-[11px] sm:text-xs text-gray-500 line-clamp-1">
                           {product.tagline}
                         </p>
                       </div>
                     </div>
 
                     {/* Price & DUAL ACTION BUTTONS ("Details" & "Add to Cart" / "Get Quote") */}
-                    <div className="mt-4 pt-3 border-t border-gray-100">
+                    <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-gray-100">
                       {showShopPrices ? (
-                        <div className="text-gray-900 font-extrabold text-base font-mono tracking-tight mb-3">
+                        <div className="text-gray-900 font-extrabold text-xs sm:text-base font-mono tracking-tight mb-2 sm:mb-3">
                           ₹{product.price.toLocaleString("en-IN")}
                         </div>
                       ) : (
-                        <div className="text-[#005952] font-bold text-xs uppercase tracking-wider mb-3">
-                          Price on Request · OEM Quote
+                        <div className="text-[#005952] font-bold text-[10px] sm:text-xs uppercase tracking-wider mb-2 sm:mb-3 truncate">
+                          Price on Request
                         </div>
                       )}
 
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
                         <Link
                           href={`/shop/${targetSlug}`}
-                          className="btn-hover-effect px-2.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-gray-200 text-slate-700 text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-2xs text-center active:scale-95"
+                          className="btn-hover-effect px-2 py-1.5 sm:px-2.5 sm:py-2.5 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-slate-200 border border-gray-200 text-slate-700 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-2xs text-center active:scale-95"
                         >
-                          <Eye className="w-3.5 h-3.5 text-slate-500" />
+                          <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-500" />
                           <span>Details</span>
                         </Link>
 
@@ -740,19 +742,19 @@ export default function ShopPage() {
                               e.stopPropagation();
                               addToCart(product);
                             }}
-                            className="btn-hover-effect px-2.5 py-2.5 rounded-xl bg-[#032B28] hover:bg-[#005952] text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-md text-center active:scale-95"
+                            className="btn-hover-effect px-2 py-1.5 sm:px-2.5 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#032B28] hover:bg-[#005952] text-white text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-md text-center active:scale-95"
                           >
-                            <ShoppingCart className="w-3.5 h-3.5" />
+                            <ShoppingCart className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                             <span>Add</span>
                           </button>
                         ) : (
                           <Link
                             href={`/contact?product=${targetSlug}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="btn-hover-effect px-2.5 py-2.5 rounded-xl bg-[#032B28] hover:bg-[#005952] text-white text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-md text-center active:scale-95"
+                            className="btn-hover-effect px-2 py-1.5 sm:px-2.5 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#032B28] hover:bg-[#005952] text-white text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 transition-all shadow-md text-center active:scale-95"
                           >
                             <span>Get Quote</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
+                            <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                           </Link>
                         )}
                       </div>

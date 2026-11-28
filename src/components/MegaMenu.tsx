@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, Accessibility, X, ArrowRight } from "lucide-react";
+import { Search, Accessibility, X, ArrowRight, ChevronDown } from "lucide-react";
 
 interface MegaMenuProps {
   isOpen: boolean;
@@ -25,6 +25,7 @@ interface MenuCategory {
 
 export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProps) {
   const [activeCategory, setActiveCategory] = useState<string>("who-we-are");
+  const [mobileOpenCategory, setMobileOpenCategory] = useState<string | null>("what-we-do");
 
   // Prevent background scrolling while open & allow ESC to close
   useEffect(() => {
@@ -601,13 +602,73 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
         </div>
       </header>
 
-      {/* ── 2. TWO-COLUMN SPLIT BODY LAYOUT (MATCHES SCREENSHOT) ── */}
-      <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
+      {/* ── 2A. MOBILE ACCORDION DROPDOWN VIEW (< md) ── */}
+      <div className="flex-1 overflow-y-auto md:hidden divide-y divide-[#05322B]">
+        {MENU_CATEGORIES.map((cat) => {
+          const isExpanded = mobileOpenCategory === cat.id;
+          return (
+            <div key={cat.id} className="bg-[#011915]">
+              <button
+                type="button"
+                onClick={() => setMobileOpenCategory(isExpanded ? null : cat.id)}
+                className={`w-full flex items-center justify-between px-4 py-4 text-left text-sm font-bold tracking-tight transition-colors ${
+                  isExpanded
+                    ? "bg-[#005952]/30 text-[#00F2C2]"
+                    : "text-white hover:text-[#00F2C2]"
+                }`}
+              >
+                <span>{cat.label}</span>
+                <ChevronDown
+                  className={`w-4 h-4 text-[#00F2C2] transition-transform duration-200 ${
+                    isExpanded ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {isExpanded && (
+                <div className="bg-[#02221D] px-4 py-2.5 space-y-1.5 border-t border-[#05322B]/60">
+                  {cat.cards.map((card, idx) => (
+                    <Link
+                      key={card.title || idx}
+                      href={card.href}
+                      onClick={onClose}
+                      className="flex items-center justify-between py-2.5 px-3 rounded-xs bg-[#032620]/70 border border-[#093D33]/60 hover:border-[#00F2C2] text-xs font-semibold text-slate-100 hover:text-[#00F2C2] transition-colors"
+                    >
+                      <span>{card.title}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#00F2C2] shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+
+        {/* Mobile Quick Contact Bar inside Drawer */}
+        <div className="p-4 flex flex-col gap-2.5 bg-[#011915]">
+          <Link
+            href="/contact"
+            onClick={onClose}
+            className="w-full py-3 px-4 bg-[#00AABB] text-[#011915] font-bold text-xs uppercase tracking-wider text-center"
+          >
+            Enquire Now →
+          </Link>
+          <a
+            href="tel:+919217900529"
+            className="w-full py-2.5 px-4 border border-[#00F2C2]/40 text-[#00F2C2] font-semibold text-xs uppercase tracking-wider text-center"
+          >
+            Call +91 9217900529
+          </a>
+        </div>
+      </div>
+
+      {/* ── 2B. DESKTOP TWO-COLUMN SPLIT BODY LAYOUT (md+) ── */}
+      <div className="hidden md:flex flex-1 flex-row overflow-hidden">
         
         {/* LEFT COLUMN: CATEGORY LIST SIDEBAR */}
         <nav
           aria-label="Mega menu categories"
-          className="w-full md:w-72 lg:w-80 shrink-0 border-b md:border-b-0 md:border-r border-[#05322B] flex md:flex-col overflow-x-auto md:overflow-y-auto no-scrollbar p-2 md:p-0 md:pt-2 md:pb-6 gap-1.5 md:gap-0"
+          className="w-72 lg:w-80 shrink-0 border-r border-[#05322B] flex flex-col overflow-y-auto no-scrollbar pt-2 pb-6"
         >
           {MENU_CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
@@ -617,15 +678,15 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
                 onMouseEnter={() => setActiveCategory(cat.id)}
-                className={`whitespace-nowrap md:whitespace-normal shrink-0 md:shrink flex items-center justify-between px-4 sm:px-6 md:px-8 py-2.5 md:py-5 text-left text-xs sm:text-sm md:text-lg font-semibold tracking-tight transition-all cursor-pointer rounded-xs md:rounded-none ${
+                className={`flex items-center justify-between px-6 lg:px-8 py-5 text-left text-base lg:text-lg font-semibold tracking-tight transition-all cursor-pointer ${
                   isActive
                     ? "bg-[#005952] text-[#00F2C2] shadow-sm"
-                    : "text-slate-200 hover:text-[#00F2C2] hover:bg-[#032620]/50 md:border-b md:border-[#05322B]/60"
+                    : "text-slate-200 hover:text-[#00F2C2] hover:bg-[#032620]/50 border-b border-[#05322B]/60"
                 }`}
               >
                 <span>{cat.label}</span>
                 {isActive && (
-                  <ArrowRight className="hidden md:block w-5 h-5 text-[#00F2C2] shrink-0 ml-2" />
+                  <ArrowRight className="w-5 h-5 text-[#00F2C2] shrink-0 ml-2" />
                 )}
               </button>
             );
@@ -633,46 +694,29 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
         </nav>
 
         {/* RIGHT COLUMN: VISUAL TILE CARDS GRID */}
-        <main className="flex-1 overflow-y-auto p-3.5 sm:p-6 md:p-8 lg:p-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 max-w-7xl">
+        <main className="flex-1 overflow-y-auto p-6 md:p-8 lg:p-12">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6 max-w-7xl">
             {currentCategoryData.cards.map((card, idx) => (
               <Link
                 key={card.title || idx}
                 href={card.href}
                 onClick={onClose}
-                className="group relative sm:aspect-4/3 lg:aspect-square bg-[#032620] border border-[#093D33] hover:border-[#00F2C2] p-4 sm:p-6 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3 rounded-xs transition-all duration-300 hover:-translate-y-0.5 sm:hover:-translate-y-1 hover:shadow-xl hover:shadow-[#00F2C2]/10 overflow-hidden"
+                className="group relative aspect-4/3 lg:aspect-square bg-[#032620] border border-[#093D33] hover:border-[#00F2C2] p-6 flex flex-col justify-between rounded-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#00F2C2]/10 overflow-hidden"
               >
                 {/* Top: Title */}
-                <div className="flex items-center sm:items-start justify-between gap-2 flex-1 sm:flex-none">
-                  <h4 className="text-sm sm:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#00F2C2] transition-colors">
+                <div className="flex items-start justify-between gap-3">
+                  <h4 className="text-lg font-bold text-white tracking-tight leading-snug group-hover:text-[#00F2C2] transition-colors">
                     {card.title}
                   </h4>
-                  <ArrowRight className="w-4 h-4 text-[#00F2C2] sm:text-transparent sm:group-hover:text-[#00F2C2] transition-all transform group-hover:translate-x-1 shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-transparent group-hover:text-[#00F2C2] transition-all transform group-hover:translate-x-1 shrink-0 mt-0.5" />
                 </div>
 
                 {/* Bottom: Neon Mint Vector Illustration */}
-                <div className="relative w-20 h-14 sm:w-full sm:h-28 lg:h-32 flex items-center sm:items-end justify-center shrink-0">
+                <div className="relative w-full h-28 lg:h-32 flex items-end justify-center">
                   {card.illustration}
                 </div>
               </Link>
             ))}
-          </div>
-
-          {/* Mobile Quick Contact Bar inside Drawer */}
-          <div className="mt-6 pt-4 border-t border-[#05322B] flex flex-col gap-2.5 md:hidden">
-            <Link
-              href="/contact"
-              onClick={onClose}
-              className="w-full py-3 px-4 bg-[#00AABB] text-[#011915] font-bold text-xs uppercase tracking-wider text-center"
-            >
-              Enquire Now →
-            </Link>
-            <a
-              href="tel:+919217900529"
-              className="w-full py-2.5 px-4 border border-[#00F2C2]/40 text-[#00F2C2] font-semibold text-xs uppercase tracking-wider text-center"
-            >
-              Call +91 9217900529
-            </a>
           </div>
         </main>
 
