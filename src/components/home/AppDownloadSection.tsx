@@ -106,7 +106,7 @@ export default function AppDownloadSection() {
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <a
-                href="https://play.google.com/store/apps"
+                href="https://play.google.com/store/apps/details?id=com.tatapower.evapp&hl=en"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-2.5 sm:py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-[#00F2C2] hover:bg-white/5 transition-all group"
@@ -117,7 +117,7 @@ export default function AppDownloadSection() {
               </a>
 
               <a
-                href="https://apps.apple.com"
+                href="https://apps.apple.com/in/app/tata-power-ez-charge/id1496350476"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 sm:gap-2.5 px-5 sm:px-7 py-2.5 sm:py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-[#00F2C2] hover:bg-white/5 transition-all group"

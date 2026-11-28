@@ -405,6 +405,35 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
                   <p key={i}>{para}</p>
                 ))}
 
+                {sec.id === "getting-started" && (
+                  <div className="flex flex-wrap items-center gap-3 my-4">
+                    <a
+                      href="https://play.google.com/store/apps/details?id=com.tatapower.evapp&hl=en"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#04101A] text-white hover:text-[#00F2C2] text-xs font-bold border border-slate-700 hover:border-[#00F2C2] transition-all shadow-sm"
+                    >
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M3.609 1.814L13.792 12 3.61 22.186a1.98 1.98 0 0 1-.61-1.428V3.242c0-.555.226-1.057.609-1.428zm11.235 11.238l2.083-2.084-11.83-6.83 9.747 8.914zm0 .003l-9.75 8.917 11.83-6.83-2.08-2.087zm1.053-1.054l2.802 1.618a1.2 1.2 0 0 0 1.2 0l-2.084-2.084-1.918.466z"/>
+                      </svg>
+                      <span>Google Play Store</span>
+                      <span className="text-[#00F2C2]">→</span>
+                    </a>
+                    <a
+                      href="https://apps.apple.com/in/app/tata-power-ez-charge/id1496350476"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#04101A] text-white hover:text-[#00F2C2] text-xs font-bold border border-slate-700 hover:border-[#00F2C2] transition-all shadow-sm"
+                    >
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.89c.63-.78 1.06-1.85.95-2.93-.92.04-2.07.63-2.73 1.4-.58.68-1.09 1.77-.96 2.83 1.04.08 2.11-.53 2.74-1.3" />
+                      </svg>
+                      <span>Apple App Store</span>
+                      <span className="text-[#00F2C2]">→</span>
+                    </a>
+                  </div>
+                )}
+
                 {sec.bulletPoints && (
                   <ul className="list-disc pl-5 space-y-2">
                     {sec.bulletPoints.map((bp, i) => (
