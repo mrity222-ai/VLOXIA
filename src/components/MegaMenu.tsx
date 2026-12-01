@@ -413,6 +413,16 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
           illustration: EVIllustration,
         },
         {
+          title: "BPE Power Products",
+          href: "/bpe-products",
+          illustration: PowerIllustration,
+        },
+        {
+          title: "BESS Storage Products",
+          href: "/bess-products",
+          illustration: StorageIllustration,
+        },
+        {
           title: "Solar Energy & Rooftops",
           href: "/solutions/solar-energy",
           illustration: SolarIllustration,

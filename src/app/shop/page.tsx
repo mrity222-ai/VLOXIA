@@ -606,7 +606,8 @@ export default function ShopPage() {
                 {[
                   { id: "all", label: "All Items" },
                   { id: "ev-charging", label: "EV Chargers" },
-                  { id: "battery-storage", label: "Lithium Batteries" },
+                  { id: "battery-storage", label: "BESS Storage" },
+                  { id: "bpe-power", label: "BPE Power" },
                   { id: "power-solar", label: "Solar Inverters" },
                 ].map((c) => (
                   <button

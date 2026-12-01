@@ -24,6 +24,8 @@ const navItems = [
   { label: "About TATA EZ Power", href: "/about" },
   { label: "EV Charging Infrastructure", href: "/solutions/ev-charging" },
   { label: "Tata Power EV Chargers", href: "/ev-chargers" },
+  { label: "BPE Power Products", href: "/bpe-products" },
+  { label: "BESS Storage Products", href: "/bess-products" },
   { label: "Solar Energy & Captive Parks", href: "/solutions/solar-energy" },
   { label: "Battery Energy Storage (BESS)", href: "/solutions/energy-storage" },
   { label: "Hybrid Inverters & Power", href: "/solutions/power-solutions" },

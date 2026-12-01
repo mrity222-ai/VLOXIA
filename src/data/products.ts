@@ -2,7 +2,7 @@ export interface Product {
   id: string;
   name: string;
   tagline: string;
-  category: "ev-charging" | "battery-storage" | "power-solar";
+  category: "ev-charging" | "battery-storage" | "power-solar" | "bpe-power";
   categoryLabel: string;
   price: number;
   originalPrice?: number;
@@ -316,5 +316,61 @@ export const PRODUCTS: Product[] = [
     ],
     image: "https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80",
     badge: "Smart Hybrid",
+  },
+  {
+    id: "bpe-online-ups-10kva",
+    name: "BPE High-Frequency Online UPS 10 kVA",
+    tagline: "True double-conversion online UPS for servers, medical equipment & offices",
+    category: "bpe-power",
+    categoryLabel: "BPE Power Systems",
+    price: 92000,
+    originalPrice: 108000,
+    rating: 4.9,
+    reviewsCount: 22,
+    inStock: true,
+    warranty: "2 Years On-Site OEM Warranty",
+    specs: {
+      "Capacity": "10 kVA / 9 kW (0.9 Power Factor)",
+      "Topology": "True Double-Conversion Online",
+      "Input / Output": "1-Phase / 3-Phase Configurable",
+      "Transfer Time": "0 ms (Zero Interrupt)",
+      "Efficiency": "Up to 94% Online Mode (98% ECO)",
+    },
+    highlights: [
+      "DSP-controlled high-frequency double conversion for pure sine wave output",
+      "Wide input voltage window with active power factor correction (PFC)",
+      "SNMP / USB / RS232 intelligent monitoring & emergency power off (EPO)",
+      "Compatible with external VRLA and LiFePO4 battery banks",
+    ],
+    image: "https://images.unsplash.com/photo-1548611716-ad01fbf9df24?auto=format&fit=crop&w=800&q=80",
+    badge: "BPE Enterprise",
+  },
+  {
+    id: "bpe-online-ups-30kva",
+    name: "BPE 3-Phase Modular Online UPS 30 kVA",
+    tagline: "Industrial 3-Phase/3-Phase online UPS for data centers, plants & hospitals",
+    category: "bpe-power",
+    categoryLabel: "BPE Power Systems",
+    price: 265000,
+    originalPrice: 298000,
+    rating: 5.0,
+    reviewsCount: 14,
+    inStock: true,
+    warranty: "2 Years Comprehensive Warranty + AMC",
+    specs: {
+      "Capacity": "30 kVA / 30 kW (Unity Power Factor)",
+      "Phase": "3-Phase In / 3-Phase Out (415V)",
+      "THDi": "< 3% Ultra-Low Harmonic Distortion",
+      "Parallel Support": "Up to 4 Units Redundant Parallel",
+      "Display": "7-inch Color Touch LCD HMI",
+    },
+    highlights: [
+      "Unity 1.0 Output Power Factor delivers full 30 kW active power",
+      "Hot-swappable modular architecture for minimal MTTR downtime",
+      "Dual-input power feed and intelligent battery health management",
+      "Engineered for industrial automation, healthcare & IT server rooms",
+    ],
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+    badge: "Industrial 3-Ph",
   },
 ];

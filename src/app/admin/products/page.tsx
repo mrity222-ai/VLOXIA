@@ -253,7 +253,8 @@ export default function AdminProductsPage() {
             : [
                 { id: "all", label: "All Items" },
                 { id: "ev-charging", label: "EV Chargers" },
-                { id: "battery-storage", label: "Lithium Batteries" },
+                { id: "battery-storage", label: "BESS Storage" },
+                { id: "bpe-power", label: "BPE Power" },
                 { id: "power-solar", label: "Solar Inverters" },
               ]
           ).map((cat) => (
@@ -485,8 +486,9 @@ export default function AdminProductsPage() {
                     ) : (
                       <>
                         <option value="ev-charging">EV Charging</option>
-                        <option value="battery-storage">Lithium Storage</option>
-                        <option value="power-solar">Power & Solar</option>
+                        <option value="battery-storage">BESS &amp; Lithium Storage</option>
+                        <option value="bpe-power">BPE Power Systems</option>
+                        <option value="power-solar">Power &amp; Solar</option>
                       </>
                     )}
                   </select>
