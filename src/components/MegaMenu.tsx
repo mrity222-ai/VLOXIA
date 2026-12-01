@@ -372,17 +372,17 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
       label: "Who we are",
       cards: [
         {
-          title: "Our legacy",
+          title: "Tata Legacy",
           href: "/our-legacy",
           illustration: LegacyIllustration,
         },
         {
-          title: "Our story",
+          title: "Tata Story",
           href: "/our-story",
           illustration: StoryIllustration,
         },
         {
-          title: "Our vision",
+          title: "Tata Vision",
           href: "/our-vision",
           illustration: VisionIllustration,
         },
