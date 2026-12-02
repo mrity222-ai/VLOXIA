@@ -75,13 +75,13 @@ export default function Footer() {
                 />
               </Link>
               <span className="h-7 sm:h-10 lg:h-11 w-[1.5px] bg-slate-700/80" />
-              <div className="relative h-8 sm:h-11 lg:h-12 w-auto flex items-center">
+              <div className="relative h-9 sm:h-11 lg:h-12 w-auto flex items-center bg-white px-2 py-1 sm:px-2.5 sm:py-1 rounded-xs">
                 <Image
-                  src="/logos/tata-power-white.png"
-                  alt="Tata Power"
-                  width={85}
-                  height={52}
-                  className="h-8 sm:h-10 lg:h-12 w-auto object-contain"
+                  src="/logos/tata-power-ez-charge.png"
+                  alt="Tata Power EZ Charge"
+                  width={234}
+                  height={106}
+                  className="h-7 sm:h-9 lg:h-10 w-auto object-contain"
                 />
               </div>
             </div>

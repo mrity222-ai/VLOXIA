@@ -552,13 +552,13 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
 
             <span className="h-4 sm:h-7 md:h-8 w-[1.5px] bg-[#055E4F]" />
 
-            <div className="relative h-5 sm:h-8 md:h-9 w-auto flex items-center">
+            <div className="relative h-6 sm:h-9 md:h-10 w-auto flex items-center bg-white px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-xs">
               <Image
-                src="/logos/tata-power-white.png"
-                alt="Tata Power"
-                width={85}
-                height={52}
-                className="h-5 sm:h-8 md:h-9 w-auto object-contain"
+                src="/logos/tata-power-ez-charge.png"
+                alt="Tata Power EZ Charge"
+                width={234}
+                height={106}
+                className="h-5 sm:h-7 md:h-8 w-auto object-contain"
                 priority
               />
             </div>
