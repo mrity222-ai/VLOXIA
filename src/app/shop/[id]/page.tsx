@@ -8,7 +8,6 @@ import { PRODUCTS, Product as StaticProduct } from "../../../data/products";
 import { useCart } from "../../../context/CartContext";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import {
-  Star,
   ShieldCheck,
   Truck,
   Heart,

@@ -9,7 +9,6 @@ import ScrollReveal from "../../components/animations/ScrollReveal";
 import {
   Heart,
   ShoppingCart,
-  Star,
   ShieldCheck,
   Truck,
   Sparkles,
@@ -135,12 +134,8 @@ const DEFAULT_CATEGORIES: ShopCategoryItem[] = [
 ];
 
 export default function ShopPage() {
-  const [products, setProducts] = useState<ShopProduct[]>(
-    PRODUCTS.map((p) => ({
-      ...p,
-      images: [p.image],
-    }))
-  );
+  const [products, setProducts] = useState<ShopProduct[]>([]);
+  const [isLoadingProducts, setIsLoadingProducts] = useState<boolean>(true);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [priceFilter, setPriceFilter] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("featured");
@@ -193,10 +188,16 @@ export default function ShopPage() {
       .then((data) => {
         if (data?.success && Array.isArray(data.products)) {
           setProducts(data.products);
+        } else {
+          setProducts(PRODUCTS.map((p) => ({ ...p, images: [p.image] })));
         }
       })
       .catch((err) => {
         console.error("Failed to fetch products from /api/products:", err);
+        setProducts(PRODUCTS.map((p) => ({ ...p, images: [p.image] })));
+      })
+      .finally(() => {
+        setIsLoadingProducts(false);
       });
 
     fetch("/api/settings/public")
@@ -250,7 +251,6 @@ export default function ShopPage() {
     .sort((a, b) => {
       if (sortBy === "price-low") return a.price - b.price;
       if (sortBy === "price-high") return b.price - a.price;
-      if (sortBy === "rating") return b.rating - a.rating;
       return 0; // featured
     });
 
@@ -652,7 +652,6 @@ export default function ShopPage() {
                       <option value="price-high">Price: High to Low</option>
                     </>
                   )}
-                  <option value="rating">Highest Rated</option>
                 </select>
               </div>
             </div>

@@ -35,10 +35,10 @@ const KNOWLEDGE_BASE = [
   {
     keywords: ["ev", "charger", "charging", "wallbox", "tata", "fast charger", "dc charger", "ac charger"],
     response:
-      "VLOXIA provides turnkey commercial & residential EV charging infrastructure:\n• Smart Home Wallbox 7.4 kW (₹38,500)\n• Commercial AC Dual Guns 22 kW\n• Ultra-Fast DC Chargers (30 kW – 120 kW+)\n• OCPP 2.0.1 compliant cloud billing CMS & Dynamic Load Balancing (DLB).",
+      "VLOXIA is an Authorised Partner of Tata Power EZ Charge, delivering certified EV charging infrastructure:\n• 3.3 kW & 7.4 kW AC Smart Wallboxes (Villas, Societies, Offices)\n• 30 kW & 60 kW Dual-Gun DC Fast Chargers (Highways, Depots, Fleets)\n• OCPP 1.6J compliant cloud CMS, RFID/QR access & Dynamic Load Sharing.",
     action: {
-      label: "Explore EV Charging Solutions →",
-      href: "/solutions/ev-charging",
+      label: "Explore Tata Power EV Chargers →",
+      href: "/ev-chargers",
     },
   },
   {
@@ -51,18 +51,18 @@ const KNOWLEDGE_BASE = [
     },
   },
   {
-    keywords: ["battery", "storage", "bess", "lifepo4", "lithium", "power backup", "ups"],
+    keywords: ["battery", "storage", "bess", "lifepo4", "lithium", "power backup", "ups", "bpe"],
     response:
-      "VLOXIA manufactures utility-grade modular LiFePO4 battery energy storage systems (BESS):\n• Compact Pack: 2.56 kWh (₹58,000)\n• Wall-Mount Pack: 5.12 kWh (₹1,15,000)\n• Industrial Modular Rack: 10.24 kWh – 1 MWh+\n• 10-year / 6,000 cycles warranty with sub-10ms UPS switchover.",
+      "VLOXIA & BPE provide utility-grade LiFePO4 Battery Energy Storage Systems (BESS) & Online UPS:\n• Indoor BESS: 1 kVA – 60 kVA (Wall-Mount & Stackable)\n• Outdoor Containerized BESS: 50 kW – 4 MWh\n• BPE Industrial Online UPS (10 kVA – 30 kVA+) with smart BMS.",
     action: {
-      label: "Explore Energy Storage →",
-      href: "/solutions/energy-storage",
+      label: "Explore BESS Storage Products →",
+      href: "/bess-products",
     },
   },
   {
-    keywords: ["price", "cost", "rates", "how much", "buy", "purchase", "order", "catalog", "store"],
+    keywords: ["price", "cost", "rates", "how much", "buy", "purchase", "order", "catalog", "store", "quote"],
     response:
-      "Live pricing in our Hardware Marketplace:\n• Smart Home EV Wallbox 7.4 kW: ₹38,500\n• LiFePO4 Battery Pack 2.56 kWh: ₹58,000\n• Wall-Mount Battery 5.12 kWh: ₹1,15,000\nAll units ship with OEM warranty & online checkout via Razorpay.",
+      "Pricing is customized based on your kW/kWh capacity, site load, and turnkey installation scope.\n• Browse all EV Chargers, BPE UPS & BESS models in our Marketplace\n• Request an official OEM quotation directly from our technical desk: +91 9217900529.",
     action: {
       label: "View Hardware Marketplace →",
       href: "/shop",
@@ -71,10 +71,10 @@ const KNOWLEDGE_BASE = [
   {
     keywords: ["partner", "dealer", "distributor", "contractor", "installer", "alliance"],
     response:
-      "We invite regional electrical contractors, solar installers, and dealers to join the VLOXIA Channel Network. Benefits include:\n• Guaranteed OEM warehouse inventory\n• Tier-1 wholesale volume pricing\n• Single-line CAD engineering support\n• Qualified local turnkey leads in your city.",
+      "VLOXIA is an Authorised Partner of Tata Power & Strategic Partner of BPE, delivering certified clean energy, solar, BESS & EV charging solutions across India with OEM pricing, turnkey execution, and 24×7 NOC support.",
     action: {
-      label: "Apply as Channel Partner →",
-      href: "/partners#partner-application",
+      label: "View Authorised Alliance →",
+      href: "/partners",
     },
   },
   {

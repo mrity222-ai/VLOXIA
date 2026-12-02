@@ -6,8 +6,6 @@ export interface Product {
   categoryLabel: string;
   price: number;
   originalPrice?: number;
-  rating: number;
-  reviewsCount: number;
   inStock: boolean;
   warranty: string;
   specs: { [key: string]: string };
@@ -23,10 +21,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Compact wall-mount AC smart charger with RFID and QR authentication",
     category: "ev-charging",
     categoryLabel: "EV Charging",
-    price: 24999,
-    originalPrice: 29999,
-    rating: 4.9,
-    reviewsCount: 42,
+    price: 0,
     inStock: true,
     warranty: "3 Years Comprehensive OEM Warranty",
     specs: {
@@ -55,10 +50,7 @@ export const PRODUCTS: Product[] = [
     tagline: "High-speed residential & society AC charger with tethered Type-2 gun",
     category: "ev-charging",
     categoryLabel: "EV Charging",
-    price: 54999,
-    originalPrice: 65000,
-    rating: 5.0,
-    reviewsCount: 86,
+    price: 0,
     inStock: true,
     warranty: "3 Years Comprehensive OEM Warranty",
     specs: {
@@ -87,10 +79,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Rapid DC commercial fast charger with CCS-2 gun and 1-hour battery backup",
     category: "ev-charging",
     categoryLabel: "EV Charging",
-    price: 599000,
-    originalPrice: 650000,
-    rating: 5.0,
-    reviewsCount: 24,
+    price: 0,
     inStock: true,
     warranty: "3 Years Comprehensive OEM Warranty + AMC Support",
     specs: {
@@ -121,10 +110,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Ultra-fast dual-gun DC station with dynamic load sharing for highways & hubs",
     category: "ev-charging",
     categoryLabel: "EV Charging",
-    price: 1149000,
-    originalPrice: 1250000,
-    rating: 5.0,
-    reviewsCount: 37,
+    price: 0,
     inStock: true,
     warranty: "3 Years Comprehensive OEM Warranty + AMC Support",
     specs: {
@@ -156,10 +142,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Intelligent residential AC fast charger with app & RFID access",
     category: "ev-charging",
     categoryLabel: "EV Charging",
-    price: 38500,
-    originalPrice: 45000,
-    rating: 4.9,
-    reviewsCount: 38,
+    price: 0,
     inStock: true,
     warranty: "3 Years Comprehensive Warranty",
     specs: {
@@ -184,10 +167,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Heavy-duty commercial charging station for fleets, offices & malls",
     category: "ev-charging",
     categoryLabel: "EV Charging",
-    price: 85000,
-    originalPrice: 98000,
-    rating: 4.8,
-    reviewsCount: 19,
+    price: 0,
     inStock: true,
     warranty: "3 Years Warranty + AMC Support",
     specs: {
@@ -212,10 +192,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Rapid DC charging unit for commercial hubs and fleet corridors",
     category: "ev-charging",
     categoryLabel: "EV Charging",
-    price: 345000,
-    originalPrice: 380000,
-    rating: 5.0,
-    reviewsCount: 12,
+    price: 0,
     inStock: true,
     warranty: "2 Years OEM Warranty",
     specs: {
@@ -240,10 +217,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Ultra-long life lithium battery system with smart BMS for homes and offices",
     category: "battery-storage",
     categoryLabel: "Lithium Storage",
-    price: 115000,
-    originalPrice: 130000,
-    rating: 4.9,
-    reviewsCount: 44,
+    price: 0,
     inStock: true,
     warranty: "10 Years Lifespan / 5 Years Replacement",
     specs: {
@@ -268,10 +242,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Compact 24V lithium battery pack for modern home inverters & backup",
     category: "battery-storage",
     categoryLabel: "Lithium Storage",
-    price: 58000,
-    originalPrice: 65000,
-    rating: 4.8,
-    reviewsCount: 27,
+    price: 0,
     inStock: true,
     warranty: "5 Years Full Warranty",
     specs: {
@@ -295,10 +266,7 @@ export const PRODUCTS: Product[] = [
     tagline: "All-in-one smart inverter with dual MPPT and lithium battery auto-sync",
     category: "power-solar",
     categoryLabel: "Power & Solar",
-    price: 64000,
-    originalPrice: 72000,
-    rating: 4.9,
-    reviewsCount: 31,
+    price: 0,
     inStock: true,
     warranty: "5 Years Standard Warranty",
     specs: {
@@ -323,10 +291,7 @@ export const PRODUCTS: Product[] = [
     tagline: "True double-conversion online UPS for servers, medical equipment & offices",
     category: "bpe-power",
     categoryLabel: "BPE Power Systems",
-    price: 92000,
-    originalPrice: 108000,
-    rating: 4.9,
-    reviewsCount: 22,
+    price: 0,
     inStock: true,
     warranty: "2 Years On-Site OEM Warranty",
     specs: {
@@ -351,10 +316,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Industrial 3-Phase/3-Phase online UPS for data centers, plants & hospitals",
     category: "bpe-power",
     categoryLabel: "BPE Power Systems",
-    price: 265000,
-    originalPrice: 298000,
-    rating: 5.0,
-    reviewsCount: 14,
+    price: 0,
     inStock: true,
     warranty: "2 Years Comprehensive Warranty + AMC",
     specs: {
