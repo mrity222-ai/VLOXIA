@@ -118,11 +118,12 @@ export default function CategoryProductsShowcase({
     if (activeFilter === "all") return products;
     return products.filter((p) => {
       const badge = (p.badge || "").toLowerCase();
-      const phase = (p.specs?.["Phase Configuration"] || p.tagline || "").toLowerCase();
+      const specsText = JSON.stringify(p.specs || {}).toLowerCase();
+      const searchText = `${badge} ${p.tagline.toLowerCase()} ${specsText}`;
       if (activeFilter === "indoor") return badge.includes("indoor");
       if (activeFilter === "outdoor") return badge.includes("outdoor");
-      if (activeFilter === "1-phase") return phase.includes("single phase");
-      if (activeFilter === "3-phase") return phase.includes("three phase") || badge.includes("3-ph");
+      if (activeFilter === "1-phase") return searchText.includes("single phase") || searchText.includes("1-phase");
+      if (activeFilter === "3-phase") return searchText.includes("three phase") || searchText.includes("3-phase") || badge.includes("3-ph");
       if (activeFilter === "ups") return p.category === "bpe-power";
       return true;
     });

@@ -3,9 +3,9 @@ import { Metadata } from "next";
 import CategoryProductsShowcase from "@/components/CategoryProductsShowcase";
 
 export const metadata: Metadata = {
-  title: "BPE Power Systems & BESS Solutions | VLOXIA Systems",
+  title: "BPE Power Systems & Online UPS Catalogue | VLOXIA Systems",
   description:
-    "Explore BPE (Best Power Equipments) strategic partnership portfolio: Online UPS, Indoor BESS (1kVA–60kVA), and Outdoor Commercial Containerized BESS (50kW–4000kWh).",
+    "Explore BPE (Best Power Equipments) true double-conversion Online UPS, modular industrial power backup, and power conditioning solutions by VLOXIA Systems.",
 };
 
 export default function BpeProductsPage() {
@@ -13,47 +13,43 @@ export default function BpeProductsPage() {
     <CategoryProductsShowcase
       config={{
         categorySlug: "bpe-power",
-        categories: ["bpe-power", "battery-storage"],
         partnerLogo: "/BPE_BESS_Products/bpe_logo.png",
         partnerLogoAlt: "BPE - Best Power Equipments",
-        eyebrow: "Home / BPE STRATEGIC PARTNERSHIP",
-        heroTitle: "Enterprise power & BESS by BPE",
+        eyebrow: "Home / BPE POWER SYSTEMS",
+        heroTitle: "Enterprise Online UPS & power systems by BPE",
         heroSubtitle:
-          "Complete Best Power Equipments (BPE) product range: Indoor BESS (1 kVA – 60 kVA), Outdoor Commercial Containerized BESS (50 kW – 4 MWh), and Industrial Online UPS.",
+          "True double-conversion Online UPS, modular 3-phase industrial power backup, and critical power conditioning systems for data centers, hospitals, factories, and corporate offices.",
         ribbonHighlights: [
-          "10 Indoor BESS Models",
-          "11 Outdoor BESS Models",
-          "Industrial 3-Ph Online UPS",
-          "Microgrid & EMS Ready",
+          "10 kVA – 30 kVA+ Online UPS",
+          "Unity Power Factor",
+          "0 ms Transfer Time",
+          "SNMP & Smart BMS Ready",
         ],
         sectionEyebrow: "BPE (BEST POWER EQUIPMENTS) PORTFOLIO",
-        sectionTitle: "Explore BPE Power & BESS Range",
+        sectionTitle: "Explore BPE Power Systems",
         sectionSubtitle:
-          "Filter across Indoor BESS, Outdoor Commercial BESS, and Industrial Online UPS. Live-synced with our inventory and Admin Panel.",
+          "Dedicated BPE Online UPS and power backup hardware catalogue. Live-synced with our inventory and Admin Panel.",
         filterTabs: [
           { id: "all", label: "All BPE Products" },
-          { id: "indoor", label: "Indoor BESS (10)" },
-          { id: "outdoor", label: "Outdoor BESS (11)" },
-          { id: "ups", label: "Online UPS" },
           { id: "1-phase", label: "1-Phase" },
           { id: "3-phase", label: "3-Phase" },
         ],
         inquiryType: "BPE_PRODUCT",
-        inquiryHeading: "Request a BPE Systems Quote",
+        inquiryHeading: "Request a BPE Power Systems Quote",
         inquirySubheading:
-          "Submit your kVA / kWh capacity or industrial backup requirements for an official BPE x VLOXIA quotation.",
+          "Submit your kVA load capacity or critical backup requirements for an official BPE x VLOXIA quotation.",
         turnkeyPoints: [
           {
             title: "Official BPE Strategic Partner",
-            desc: "Genuine BPE power electronics & BESS hardware with OEM warranty and factory spares.",
+            desc: "Genuine BPE power electronics with OEM warranty and factory spares support.",
           },
           {
-            title: "1 kVA to 4 MWh Scalability",
-            desc: "From wall-mount residential ESS to multi-megawatt containerized outdoor BESS.",
+            title: "Site Audit & Load Sizing",
+            desc: "Complete electrical harmonic analysis, load balancing, and battery bank sizing.",
           },
           {
             title: "Pan-India EPC & 24×7 AMC",
-            desc: "Site load audit, installation, EMS integration, and preventive maintenance across India.",
+            desc: "Dedicated field engineers for commissioning, preventive maintenance, and 24×7 uptime.",
           },
         ],
       }}
