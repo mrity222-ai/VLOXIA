@@ -1,0 +1,71 @@
+========================================================================
+ONS SUSTAINABLE ENERGY SOLUTIONS - BPE & BESS PRODUCTS COMPLETE DETAILS
+========================================================================
+Partner Brand: BPE (Best Power Equipments)
+Partner Logo: bpe.png
+Total Product Models Listed on Website: 21 (10 Indoor + 11 Outdoor)
+Available Image Files: 20 BESS images + 1 BPE Partner Logo (BESS6251250C.webp missing)
+
+------------------------------------------------------------------------
+1. BPE STRATEGIC PARTNERSHIP CATEGORIES (4 Main Categories)
+------------------------------------------------------------------------
+1. Indoor BESS Solutions (1kVA ~ 30kVA Stackable & Wall Mount)
+   - Website Page: /bess-indoor-solution
+2. Outdoor Commercial BESS (50kW to 4000C Containerized ESS)
+   - Website Page: /bess-outdoor-solution
+3. Industrial UPS Systems (High-capacity 3-Phase UPS for critical loads)
+4. Microgrids & Hybrid EMS (Smart energy management)
+
+------------------------------------------------------------------------
+2. INDOOR BESS SOLUTIONS (/bess-indoor-solution) - Total 10 Products
+------------------------------------------------------------------------
+[A] Single Phase In - Single Phase Out (6 Products):
+  1. Name: NRGX-M (Wall Mount ESS) - 1kVA
+     Image File: Indoor_BESS\NRGX-M (Wall Mount ESS) - 1kVA.webp
+  2. Name: NRGX-M (Wall Mount ESS) - 2kVA
+     Image File: Indoor_BESS\NRGX-M (Wall Mount ESS) - 2kVA.webp
+  3. Name: NRGXSeries 1~7.5kVA
+     Image File: Indoor_BESS\NRGXSeries 1~7.5kVA.webp
+  4. Name: NRGX -M 5 kVA
+     Image File: Indoor_BESS\NRGX -M 5 kVA.webp
+  5. Name: ESS Stackable 2kVA ~30kVA
+     Image File: Indoor_BESS\ESS Stackable 2kVA ~30kVA.webp
+  6. Name: NRGX-ESS Lithium
+     Image File: Indoor_BESS\NRGX-ESS Lithium.webp
+
+[B] Three Phase In - Three Phase Out (4 Products):
+  7. Name: ESS20
+     Image File: Indoor_BESS\ESS20.webp
+  8. Name: BESS30
+     Image File: Indoor_BESS\BESS30.webp
+  9. Name: BESS65
+     Image File: Indoor_BESS\BESS65.webp
+ 10. Name: BESS 20~60kVA
+     Image File: Indoor_BESS\BESS 20~60kVA.webp
+
+------------------------------------------------------------------------
+3. OUTDOOR BESS SOLUTIONS (/bess-outdoor-solution) - Total 11 Products
+------------------------------------------------------------------------
+Three Phase In - Three Phase Out (11 Products):
+  1. Name: BESS5075C
+     Image File: Outdoor_BESS\BESS5075C.webp
+  2. Name: BESS125240C
+     Image File: Outdoor_BESS\BESS125240C.webp
+  3. Name: BESS500960C
+     Image File: Outdoor_BESS\BESS500960C.webp
+  4. Name: BESS5001075C
+     Image File: Outdoor_BESS\BESS5001075C.webp
+  5. Name: BESS6251040C
+     Image File: Outdoor_BESS\BESS6251040C.webp
+  6. Name: BESS6251250C
+     Image File: Outdoor_BESS\BESS6251250C.webp  [MISSING in public/product/bess/]
+  7. Name: BESS10001560C
+     Image File: Outdoor_BESS\BESS10001560C.webp
+  8. Name: BESS10001920C
+     Image File: Outdoor_BESS\BESS10001920C.webp
+  9. Name: BESS10002080C
+     Image File: Outdoor_BESS\BESS10002080C.webp
+ 10. Name: BESS10002400C
+     Image File: Outdoor_BESS\BESS10002400C.webp
+ 11. Name: BESS15004000C
+     Image File: Outdoor_BESS\BESS15004000C.webp

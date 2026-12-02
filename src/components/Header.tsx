@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Search,
-  Accessibility,
   Menu,
   X,
   ChevronDown,
@@ -44,7 +43,6 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [contrastHigh, setContrastHigh] = useState(false);
   const { totalItems, setIsCartOpen } = useCart();
 
   // Close menus on Escape key
@@ -67,15 +65,6 @@ export default function Header() {
       document.body.style.overflow = "";
     }
   }, [menuOpen, searchOpen]);
-
-  const toggleAccessibility = () => {
-    setContrastHigh((prev) => !prev);
-    if (!contrastHigh) {
-      document.documentElement.classList.add("high-contrast-mode");
-    } else {
-      document.documentElement.classList.remove("high-contrast-mode");
-    }
-  };
 
   return (
     <>
@@ -140,20 +129,6 @@ export default function Header() {
             >
               Enquire Now
             </Link>
-
-            {/* Divider */}
-            <span className="hidden sm:block h-5 w-[1px] bg-slate-700/60" />
-
-            {/* Accessibility Trigger */}
-            <button
-              type="button"
-              onClick={toggleAccessibility}
-              className="p-1.5 text-slate-300 hover:text-[#00F2C2] transition-colors cursor-pointer"
-              aria-label="Toggle accessibility mode"
-              title="Toggle High Contrast"
-            >
-              <Accessibility className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
-            </button>
 
             {/* Divider */}
             <span className="hidden sm:block h-5 w-[1px] bg-slate-700/60" />

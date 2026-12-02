@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, Accessibility, X, ArrowRight, ChevronDown } from "lucide-react";
+import { Search, X, ArrowRight, ChevronDown } from "lucide-react";
 
 interface MegaMenuProps {
   isOpen: boolean;
@@ -568,7 +568,7 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
           </span>
         </div>
 
-        {/* Right: Search | Accessibility | Close (X) */}
+        {/* Right: Search | Close (X) */}
         <div className="flex items-center gap-2 sm:gap-6">
           {/* Search Trigger */}
           <button
@@ -582,21 +582,6 @@ export default function MegaMenu({ isOpen, onClose, onOpenSearch }: MegaMenuProp
             title="Search"
           >
             <Search className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.75]" />
-          </button>
-
-          {/* Accessibility Indicator */}
-          <button
-            type="button"
-            onClick={() => {
-              if (typeof document !== "undefined") {
-                document.documentElement.classList.toggle("high-contrast-mode");
-              }
-            }}
-            className="p-1.5 text-white/80 hover:text-[#00F2C2] transition-colors cursor-pointer"
-            aria-label="Accessibility"
-            title="Accessibility Mode"
-          >
-            <Accessibility className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.75]" />
           </button>
 
           {/* Close (X) Button */}
