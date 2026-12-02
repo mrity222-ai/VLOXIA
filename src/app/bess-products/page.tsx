@@ -5,7 +5,7 @@ import CategoryProductsShowcase from "@/components/CategoryProductsShowcase";
 export const metadata: Metadata = {
   title: "BESS & Lithium Battery Energy Storage Catalogue | VLOXIA Systems",
   description:
-    "Explore Grade-A LiFePO4 Battery Energy Storage Systems (BESS) for residential backup, solar integration, and commercial peak-shaving by VLOXIA Systems.",
+    "Explore 21 Indoor & Outdoor Commercial BESS models (1 kVA to 4,000 kWh Containerized ESS) by BPE & VLOXIA Systems.",
 };
 
 export default function BessProductsPage() {
@@ -13,36 +13,45 @@ export default function BessProductsPage() {
     <CategoryProductsShowcase
       config={{
         categorySlug: "battery-storage",
+        partnerLogo: "/BPE_BESS_Products/bpe_logo.png",
+        partnerLogoAlt: "BPE - Best Power Equipments",
         eyebrow: "Home / BESS & LITHIUM STORAGE",
-        heroTitle: "Automotive-grade BESS energy storage",
+        heroTitle: "Indoor & Outdoor BESS energy storage",
         heroSubtitle:
-          "6,000+ cycle Grade-A LiFePO4 battery packs with active smart BMS, zero-maintenance indoor safety, and modular scalability for homes, solar plants, and commercial hubs.",
+          "Complete range of 21 Indoor Stackable/Wall-Mount ESS (1 kVA–60 kVA) and Outdoor Commercial Containerized BESS (50 kW–4 MWh) powered by Grade-A LiFePO4 chemistry.",
         ribbonHighlights: [
-          "2.56 kWh – 80+ kWh Scalable",
-          "6,000+ Cycle Life",
-          "Smart Active BMS",
-          "10-Year Design Lifespan",
+          "10 Indoor BESS (1–60 kVA)",
+          "11 Outdoor BESS (50kW–4MWh)",
+          "Grade-A LiFePO4 + Smart BMS",
+          "Solar & Microgrid Ready",
         ],
-        sectionEyebrow: "BESS & LITHIUM STORAGE PORTFOLIO",
+        sectionEyebrow: "INDOOR & OUTDOOR BESS PORTFOLIO",
         sectionTitle: "Explore BESS Storage Products",
         sectionSubtitle:
-          "Live lithium battery storage catalogue synced directly with our inventory desk. Inspect technical specs, order directly when enabled, or submit an instant enquiry.",
+          "Browse all Indoor (1-Phase & 3-Phase) and Outdoor Containerized BESS models. View technical specs or submit a direct project enquiry.",
+        filterTabs: [
+          { id: "all", label: "All BESS Models" },
+          { id: "indoor", label: "Indoor BESS (10)" },
+          { id: "outdoor", label: "Outdoor BESS (11)" },
+          { id: "1-phase", label: "1-Phase" },
+          { id: "3-phase", label: "3-Phase" },
+        ],
         inquiryType: "BESS_PRODUCT",
         inquiryHeading: "Request a BESS Energy Storage Quote",
         inquirySubheading:
-          "Share your backup kWh requirement or solar hybrid setup details for custom sizing, OEM pricing, and installation.",
+          "Share your backup kWh requirement, peak-shaving load, or solar hybrid setup for custom sizing and OEM pricing.",
         turnkeyPoints: [
           {
-            title: "Grade-A LiFePO4 Safety",
-            desc: "Zero acid fumes, thermal runaway protection, and multi-layer smart BMS balancing.",
+            title: "Indoor & Outdoor Certified",
+            desc: "Wall-mount & rack-mount indoor units plus IP-rated containerized outdoor BESS.",
           },
           {
             title: "Modular Parallel Expansion",
-            desc: "Start with 2.56 kWh or 5.12 kWh and expand seamlessly up to commercial kWh/MWh banks.",
+            desc: "Scale seamlessly from 1 kVA home backup to 4,000 kWh industrial & utility plants.",
           },
           {
-            title: "Hybrid Inverter Compatible",
-            desc: "Seamless CAN/RS485 communication with leading solar hybrid inverters and microgrids.",
+            title: "Smart EMS & Hybrid Ready",
+            desc: "CAN/RS485/Modbus communication with solar PV inverters and diesel-hybrid microgrids.",
           },
         ],
       }}

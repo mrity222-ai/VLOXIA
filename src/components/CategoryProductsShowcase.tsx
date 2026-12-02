@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -30,8 +30,16 @@ export interface ShowcaseProduct {
   badge?: string;
 }
 
+export interface FilterTab {
+  id: string;
+  label: string;
+}
+
 export interface CategoryShowcaseConfig {
   categorySlug: string;
+  categories?: string[];
+  partnerLogo?: string;
+  partnerLogoAlt?: string;
   eyebrow: string;
   heroTitle: string;
   heroSubtitle: string;
@@ -39,6 +47,7 @@ export interface CategoryShowcaseConfig {
   sectionEyebrow: string;
   sectionTitle: string;
   sectionSubtitle: string;
+  filterTabs?: FilterTab[];
   inquiryType: string;
   inquiryHeading: string;
   inquirySubheading: string;
@@ -53,6 +62,7 @@ export default function CategoryProductsShowcase({
   const [products, setProducts] = useState<ShowcaseProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [showShopPrices, setShowShopPrices] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<string>("all");
 
   // Enquiry Form State
   const [selectedProduct, setSelectedProduct] = useState("");
@@ -69,18 +79,25 @@ export default function CategoryProductsShowcase({
 
   useEffect(() => {
     let active = true;
+    const allowedCategories = config.categories || [config.categorySlug];
+    const url =
+      allowedCategories.length === 1
+        ? `/api/products?category=${encodeURIComponent(allowedCategories[0])}`
+        : "/api/products";
+
     Promise.all([
-      fetch(`/api/products?category=${encodeURIComponent(config.categorySlug)}`).then(
-        (r) => r.json()
-      ),
+      fetch(url).then((r) => r.json()),
       fetch("/api/settings/public").then((r) => r.json()),
     ])
       .then(([prodData, settingsData]) => {
         if (!active) return;
         if (prodData?.success && Array.isArray(prodData.products)) {
-          setProducts(prodData.products);
-          if (prodData.products.length > 0) {
-            setSelectedProduct(prodData.products[0].name);
+          const filtered = prodData.products.filter((p: ShowcaseProduct) =>
+            allowedCategories.includes(p.category)
+          );
+          setProducts(filtered);
+          if (filtered.length > 0) {
+            setSelectedProduct(filtered[0].name);
           }
         }
         if (settingsData?.shopBadges) {
@@ -95,7 +112,21 @@ export default function CategoryProductsShowcase({
     return () => {
       active = false;
     };
-  }, [config.categorySlug]);
+  }, [config.categorySlug, config.categories]);
+
+  const filteredProducts = useMemo(() => {
+    if (activeFilter === "all") return products;
+    return products.filter((p) => {
+      const badge = (p.badge || "").toLowerCase();
+      const phase = (p.specs?.["Phase Configuration"] || p.tagline || "").toLowerCase();
+      if (activeFilter === "indoor") return badge.includes("indoor");
+      if (activeFilter === "outdoor") return badge.includes("outdoor");
+      if (activeFilter === "1-phase") return phase.includes("single phase");
+      if (activeFilter === "3-phase") return phase.includes("three phase") || badge.includes("3-ph");
+      if (activeFilter === "ups") return p.category === "bpe-power";
+      return true;
+    });
+  }, [products, activeFilter]);
 
   const handleQuickEnquire = (productName: string) => {
     setSelectedProduct(productName);
@@ -149,41 +180,58 @@ export default function CategoryProductsShowcase({
       {/* ── 1. HERO SECTION (EXACT HOMEPAGE STYLE) ── */}
       <section className="relative overflow-hidden bg-black text-white border-b border-[#082434] py-12 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-          <div className="max-w-3xl">
-            <span className="text-[11px] sm:text-xs font-semibold tracking-wider text-slate-300 uppercase mb-2.5 block">
-              {config.eyebrow}
-            </span>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-3xl">
+              <span className="text-[11px] sm:text-xs font-semibold tracking-wider text-slate-300 uppercase mb-2.5 block">
+                {config.eyebrow}
+              </span>
 
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold tracking-tight text-white leading-[1.14] mb-3 sm:mb-4">
-              {config.heroTitle}
-            </h1>
+              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold tracking-tight text-white leading-[1.14] mb-3 sm:mb-4">
+                {config.heroTitle}
+              </h1>
 
-            <p className="text-slate-200 text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8 max-w-2xl">
-              {config.heroSubtitle}
-            </p>
+              <p className="text-slate-200 text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8 max-w-2xl">
+                {config.heroSubtitle}
+              </p>
 
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-              <a
-                href="#enquire"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:bg-white/5 transition-all group"
-              >
-                <span>REQUEST A QUOTE</span>
-                <span className="text-[#00F2C2] font-bold text-sm sm:text-base transition-transform group-hover:translate-x-1">
-                  →
-                </span>
-              </a>
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+                <a
+                  href="#enquire"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 py-3 border border-white text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:bg-white/5 transition-all group"
+                >
+                  <span>REQUEST A QUOTE</span>
+                  <span className="text-[#00F2C2] font-bold text-sm sm:text-base transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </a>
 
-              <Link
-                href={`/shop?category=${config.categorySlug}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 py-3 border border-slate-600 text-slate-200 text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-white transition-all group"
-              >
-                <ShoppingBag className="w-4 h-4 text-[#00F2C2]" />
-                <span>OPEN IN MARKETPLACE</span>
-                <span className="text-[#00F2C2] font-bold text-sm sm:text-base transition-transform group-hover:translate-x-1">
-                  →
-                </span>
-              </Link>
+                <Link
+                  href={`/shop?category=${config.categorySlug}`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 py-3 border border-slate-600 text-slate-200 text-xs sm:text-sm font-semibold tracking-wider uppercase hover:border-[#00F2C2] hover:text-white transition-all group"
+                >
+                  <ShoppingBag className="w-4 h-4 text-[#00F2C2]" />
+                  <span>OPEN IN MARKETPLACE</span>
+                  <span className="text-[#00F2C2] font-bold text-sm sm:text-base transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
+              </div>
             </div>
+
+            {config.partnerLogo && (
+              <div className="bg-white/95 px-5 py-3.5 border border-slate-700 self-start md:self-center shrink-0">
+                <span className="block text-[9px] font-bold uppercase tracking-widest text-slate-500 mb-1">
+                  Strategic Partner
+                </span>
+                <Image
+                  src={config.partnerLogo}
+                  alt={config.partnerLogoAlt || "BPE Partner"}
+                  width={150}
+                  height={48}
+                  className="h-9 sm:h-11 w-auto object-contain"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -204,7 +252,7 @@ export default function CategoryProductsShowcase({
             href="#products-grid"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-2 bg-[#011B20] text-white text-xs font-bold tracking-wider uppercase hover:bg-[#02262E] transition-colors shrink-0 group"
           >
-            <span>EXPLORE MODELS</span>
+            <span>EXPLORE MODELS ({products.length})</span>
             <span className="text-[#00F2C2] transition-transform group-hover:translate-x-1">
               →
             </span>
@@ -218,7 +266,7 @@ export default function CategoryProductsShowcase({
         className="bg-white text-slate-900 py-10 sm:py-16 lg:py-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="max-w-4xl mb-10 sm:mb-12">
+          <div className="max-w-4xl mb-8 sm:mb-10">
             <span className="text-[11px] sm:text-xs font-bold tracking-widest text-[#005952] uppercase mb-2 block">
               {config.sectionEyebrow}
             </span>
@@ -230,25 +278,45 @@ export default function CategoryProductsShowcase({
             </p>
           </div>
 
+          {/* Interactive Sub-Category Filter Tabs */}
+          {config.filterTabs && config.filterTabs.length > 0 && (
+            <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar">
+              {config.filterTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveFilter(tab.id)}
+                  className={`px-4 py-2 text-xs font-bold uppercase tracking-wider whitespace-nowrap shrink-0 border transition-colors cursor-pointer ${
+                    activeFilter === tab.id
+                      ? "bg-[#011B20] text-[#00F2C2] border-[#011B20]"
+                      : "bg-white text-slate-700 border-[#D9D0BE] hover:border-[#005952]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
+
           {loading ? (
             <div className="py-16 text-center text-slate-500 text-sm flex items-center justify-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin text-[#005952]" />
               <span>Loading live products from catalogue...</span>
             </div>
-          ) : products.length === 0 ? (
+          ) : filteredProducts.length === 0 ? (
             <div className="border border-[#D9D0BE] bg-[#F8FAFC] p-10 text-center">
               <p className="text-sm font-semibold text-slate-700">
-                No products published in this category yet.
+                No products match this filter.
               </p>
               <p className="text-xs text-slate-500 mt-1">
-                Admin can add products anytime from Admin Panel &rarr; Products.
+                Try selecting &ldquo;All&rdquo; or add products from Admin Panel &rarr; Products.
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-              {products.map((product) => {
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
+              {filteredProducts.map((product) => {
                 const targetSlug = product.slug || product.id;
-                const specEntries = Object.entries(product.specs || {}).slice(0, 5);
+                const specEntries = Object.entries(product.specs || {}).slice(0, 4);
 
                 return (
                   <div
@@ -256,9 +324,9 @@ export default function CategoryProductsShowcase({
                     className="border border-[#D9D0BE] bg-white rounded-none flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 group"
                   >
                     {/* Visual Frame */}
-                    <div className="relative w-full h-56 sm:h-64 bg-[#F8FAFC] flex items-center justify-center p-5 border-b border-[#D9D0BE]/60 overflow-hidden">
+                    <div className="relative w-full h-36 sm:h-52 bg-[#F8FAFC] flex items-center justify-center p-3 sm:p-5 border-b border-[#D9D0BE]/60 overflow-hidden">
                       {product.badge && (
-                        <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#011B20] text-[#00F2C2] text-[10px] font-bold uppercase tracking-wider z-10">
+                        <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#011B20] text-[#00F2C2] text-[9px] sm:text-[10px] font-bold uppercase tracking-wider z-10 max-w-[85%] truncate">
                           {product.badge}
                         </span>
                       )}
@@ -266,55 +334,55 @@ export default function CategoryProductsShowcase({
                         src={product.image}
                         alt={product.name}
                         fill
-                        sizes="(max-width: 768px) 100vw, 400px"
-                        className="object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+                        sizes="(max-width: 768px) 45vw, 320px"
+                        className="object-contain p-2 sm:p-4 transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
 
                     {/* Body */}
-                    <div className="p-5 flex flex-col flex-1">
-                      <div className="mb-3">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#005952] block">
+                    <div className="p-3 sm:p-5 flex flex-col flex-1">
+                      <div className="mb-2 sm:mb-3">
+                        <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#005952] block truncate">
                           {product.categoryLabel}
                         </span>
-                        <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug mt-1">
+                        <h3 className="text-xs sm:text-base font-bold text-slate-900 leading-snug mt-0.5 sm:mt-1 line-clamp-2">
                           {product.name}
                         </h3>
-                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                        <p className="hidden sm:block text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
                           {product.tagline}
                         </p>
                       </div>
 
                       {/* Dynamic Price (Controlled by Admin Settings toggle) */}
-                      <div className="mb-4 pb-3 border-b border-slate-200">
+                      <div className="mb-2.5 sm:mb-4 pb-2 sm:pb-3 border-b border-slate-200">
                         {showShopPrices ? (
-                          <div className="flex items-baseline gap-2.5">
-                            <span className="text-xl sm:text-2xl font-bold text-[#011B20] font-mono">
+                          <div className="flex items-baseline gap-2">
+                            <span className="text-sm sm:text-xl font-bold text-[#011B20] font-mono">
                               ₹{product.price.toLocaleString("en-IN")}
                             </span>
                             {product.originalPrice && (
-                              <span className="text-xs text-slate-400 line-through">
+                              <span className="hidden sm:inline text-xs text-slate-400 line-through">
                                 ₹{product.originalPrice.toLocaleString("en-IN")}
                               </span>
                             )}
                           </div>
                         ) : (
-                          <span className="text-xs font-bold uppercase tracking-wider text-[#005952]">
-                            Price on Request · OEM Quote
+                          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#005952] block truncate">
+                            Price on Request
                           </span>
                         )}
                       </div>
 
-                      {/* Specs List */}
+                      {/* Specs List (Desktop / Tablet) */}
                       {specEntries.length > 0 && (
-                        <ul className="space-y-1.5 mb-5 flex-1 text-xs">
+                        <ul className="hidden sm:block space-y-1.5 mb-5 flex-1 text-xs">
                           {specEntries.map(([k, v]) => (
                             <li
                               key={k}
-                              className="flex justify-between items-start gap-3 py-1.5 border-t border-slate-100"
+                              className="flex justify-between items-start gap-2 py-1 border-t border-slate-100"
                             >
                               <span className="text-slate-500 shrink-0">{k}</span>
-                              <span className="text-slate-900 font-semibold text-right">
+                              <span className="text-slate-900 font-semibold text-right line-clamp-1">
                                 {v}
                               </span>
                             </li>
@@ -323,15 +391,13 @@ export default function CategoryProductsShowcase({
                       )}
 
                       {/* Action Buttons */}
-                      <div className="space-y-2 pt-2 border-t border-slate-200 mt-auto">
+                      <div className="space-y-1.5 sm:space-y-2 pt-1.5 sm:pt-2 border-t border-slate-200 mt-auto">
                         <Link
                           href={`/shop/${targetSlug}`}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-[#011B20] hover:bg-[#005952] text-white font-semibold text-xs uppercase tracking-wider transition-colors group/btn"
+                          className="w-full flex items-center justify-center gap-1.5 py-2 sm:py-2.5 px-2.5 sm:px-4 bg-[#011B20] hover:bg-[#005952] text-white font-semibold text-[10px] sm:text-xs uppercase tracking-wider transition-colors group/btn"
                         >
                           <span>
-                            {showShopPrices
-                              ? "BUY / VIEW IN SHOP"
-                              : "VIEW SPECS IN SHOP"}
+                            {showShopPrices ? "BUY / VIEW" : "VIEW SPECS"}
                           </span>
                           <span className="text-[#00F2C2] transition-transform group-hover/btn:translate-x-1">
                             →
@@ -340,9 +406,9 @@ export default function CategoryProductsShowcase({
                         <button
                           type="button"
                           onClick={() => handleQuickEnquire(product.name)}
-                          className="w-full flex items-center justify-center gap-1.5 py-2 px-4 border border-slate-300 hover:border-[#011B20] text-slate-700 hover:text-slate-900 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                          className="w-full flex items-center justify-center gap-1 py-1.5 sm:py-2 px-2.5 sm:px-4 border border-slate-300 hover:border-[#011B20] text-slate-700 hover:text-slate-900 text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                         >
-                          <span>QUICK ENQUIRE</span>
+                          <span>ENQUIRE</span>
                         </button>
                       </div>
                     </div>
